@@ -1,0 +1,27 @@
+indicator_id,observation_date,value,unit,source_name,freshness_status
+brent,2026-12-01,89.44,USD/thùng,Yahoo Finance,FRESH
+china_hrc,2026-11-29,515.0,USD/tấn,Mysteel / TradingEconomics,MANUAL
+china_stimulus_index,2026-11-28,0.5,điểm,PBOC / Bộ Tài chính TQ,MANUAL
+coking_coal,2026-11-29,205.0,USD/tấn,TradingEconomics,MANUAL
+copper,2026-12-01,5.608,USD/lb,Yahoo Finance,FRESH
+corn,2026-12-01,457.0,USc/bushel,Yahoo Finance,FRESH
+dxy,2026-12-01,104.14,điểm,Yahoo Finance,FRESH
+gold,2026-12-01,3678.0,USD/oz,Yahoo Finance,FRESH
+iron_ore_62,2026-11-29,104.0,USD/tấn,TradingEconomics,MANUAL
+shipping_wci,2026-11-28,3280.0,USD/FEU,Drewry WCI,MANUAL
+urea_fertilizer,2026-11-29,365.0,USD/tấn,TradingEconomics,MANUAL
+us10y,2026-11-30,4.92,%,Yahoo Finance,FRESH
+us_tariff_risk_index,2026-11-30,1.0,điểm,USTR / Tổng hợp Thương mại,MANUAL
+usd_vnd_buy_cash,2026-12-01,25760.0,VND,Vietcombank XML,FRESH
+usd_vnd_buy_transfer,2026-12-01,25790.0,VND,Vietcombank XML,FRESH
+usd_vnd_sell,2026-12-01,26170.0,VND,Vietcombank XML,FRESH
+vn_cpi_yoy,2026-11-30,3.88,%,Tổng cục Thống kê (GSO),MANUAL
+vn_credit_growth_ytd,2026-11-25,12.8,%,Ngân hàng Nhà nước (SBV),MANUAL
+vn_gdp_yoy,2026-09-30,7.4,%,Tổng cục Thống kê (GSO),MANUAL
+vn_interbank_1w,2026-12-01,4.25,%,Ngân hàng Nhà nước (SBV),MANUAL
+vn_interbank_on,2026-12-01,3.85,%,Ngân hàng Nhà nước (SBV),MANUAL
+vn_omo_net,2026-12-01,45000.0,tỷ VND,NHNN / Thị trường mở,MANUAL
+vn_pmi,2026-11-30,52.1,điểm,S&P Global,MANUAL
+vn_policy_refinancing,2026-11-30,4.5,%,Ngân hàng Nhà nước (SBV),MANUAL
+vn_property_policy_index,2026-11-30,1.0,điểm,Tổng hợp Chính sách (Luật Đất đai/Nhà ở),MANUAL
+vn_public_inv_pct,2026-11-30,68.5,% KH,Bộ Tài chính (MOF),MANUAL

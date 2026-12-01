@@ -1,0 +1,375 @@
+{
+  "version": "2.5",
+  "quick_sliders": [
+    {
+      "id": "slider_vn_monetary",
+      "label": "Tiền tệ VN (Lãi suất & OMO)",
+      "left_label": "Nới lỏng mạnh (-2)",
+      "right_label": "Thắt chặt mạnh (+2)",
+      "maps_to": [
+        {"factor_id": "vn_policy_rate", "scale": 1.0},
+        {"factor_id": "vn_omo_liquidity", "scale": -0.8},
+        {"factor_id": "vn_credit_growth", "scale": -0.5}
+      ]
+    },
+    {
+      "id": "slider_fx_usd",
+      "label": "Áp lực USD / Tỷ giá & US10Y",
+      "left_label": "USD suy yếu (-2)",
+      "right_label": "USD mạnh / Áp lực FX (+2)",
+      "maps_to": [
+        {"factor_id": "usd_index", "scale": 1.0},
+        {"factor_id": "usdvnd_pressure", "scale": 1.0},
+        {"factor_id": "us_yield_10y", "scale": 0.7}
+      ]
+    },
+    {
+      "id": "slider_oil_brent",
+      "label": "Giá Dầu Brent",
+      "left_label": "Giảm sâu (-2)",
+      "right_label": "Tăng sốc (+2)",
+      "maps_to": [
+        {"factor_id": "oil_brent", "scale": 1.0}
+      ]
+    },
+    {
+      "id": "slider_china_hrc",
+      "label": "HRC & Kích thích Trung Quốc",
+      "left_label": "Suy yếu sâu (-2)",
+      "right_label": "Phục hồi mạnh (+2)",
+      "maps_to": [
+        {"factor_id": "steel_hrc", "scale": 1.0},
+        {"factor_id": "china_stimulus", "scale": 0.9},
+        {"factor_id": "steel_input_cost", "scale": 0.4}
+      ]
+    },
+    {
+      "id": "slider_public_inv",
+      "label": "Đầu tư công & Chính sách BĐS",
+      "left_label": "Chậm trễ (-2)",
+      "right_label": "Đẩy mạnh (+2)",
+      "maps_to": [
+        {"factor_id": "vn_public_investment", "scale": 1.0},
+        {"factor_id": "vn_property_policy", "scale": 0.6}
+      ]
+    },
+    {
+      "id": "slider_us_tariff",
+      "label": "Thuế quan Mỹ & Địa chính trị",
+      "left_label": "Hạ nhiệt (-2)",
+      "right_label": "Căng thẳng cao (+2)",
+      "maps_to": [
+        {"factor_id": "us_tariff_geopolitics", "scale": 1.0},
+        {"factor_id": "shipping_freight", "scale": 0.5}
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "id": "vn_policy_rate",
+      "name": "Lãi suất điều hành & Liên ngân hàng VN",
+      "group": "Tiền tệ VN",
+      "indicator_ids": ["vn_interbank_on", "vn_policy_refinancing"],
+      "polarity_note": "+2: Lãi suất cao/thắt chặt; -2: Lãi suất thấp/nới lỏng",
+      "mapping": {
+        "type": "composite_thresholds",
+        "primary": "vn_interbank_on",
+        "secondary": "vn_policy_refinancing",
+        "breakpoints": [
+          {"max": 2.0, "score": -2.0},
+          {"max": 3.5, "score": -1.0},
+          {"max": 4.5, "score": 0.5},
+          {"max": 5.5, "score": 1.2},
+          {"max": 999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "vn_omo_liquidity",
+      "name": "Thanh khoản OMO & Tín phiếu NHNN",
+      "group": "Tiền tệ VN",
+      "indicator_ids": ["vn_omo_net"],
+      "polarity_note": "+2: Bơm ròng mạnh hỗ trợ thanh khoản; -2: Hút ròng mạnh",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "vn_omo_net",
+        "breakpoints": [
+          {"max": -30000, "score": -2.0},
+          {"max": -5000, "score": -1.0},
+          {"max": 5000, "score": 0.0},
+          {"max": 30000, "score": 1.0},
+          {"max": 9999999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "vn_credit_growth",
+      "name": "Tăng trưởng Tín dụng VN",
+      "group": "Tiền tệ VN",
+      "indicator_ids": ["vn_credit_growth_ytd"],
+      "polarity_note": "+2: Tín dụng tăng tốc mạnh; -2: Tín dụng suy yếu",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "vn_credit_growth_ytd",
+        "breakpoints": [
+          {"max": 4.0, "score": -1.5},
+          {"max": 7.0, "score": -0.5},
+          {"max": 10.5, "score": 0.5},
+          {"max": 13.5, "score": 1.2},
+          {"max": 999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "us_yield_10y",
+      "name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
+      "group": "Ngoại hối & Quốc tế",
+      "indicator_ids": ["us10y", "fred_dgs10"],
+      "polarity_note": "+2: US10Y rất cao gây áp lực định giá; -2: US10Y thấp hỗ trợ định giá",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "us10y",
+        "fallback": "fred_dgs10",
+        "breakpoints": [
+          {"max": 3.5, "score": -2.0},
+          {"max": 4.0, "score": -1.0},
+          {"max": 4.4, "score": 0.0},
+          {"max": 4.8, "score": 1.2},
+          {"max": 999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "usd_index",
+      "name": "Chỉ số sức mạnh USD (DXY)",
+      "group": "Ngoại hối & Quốc tế",
+      "indicator_ids": ["dxy", "fred_dtwexbgs"],
+      "polarity_note": "+2: USD rất mạnh; -2: USD suy yếu hỗ trợ dòng vốn EM",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "dxy",
+        "breakpoints": [
+          {"max": 99.0, "score": -2.0},
+          {"max": 102.0, "score": -1.0},
+          {"max": 104.0, "score": 0.0},
+          {"max": 106.5, "score": 1.0},
+          {"max": 999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "usdvnd_pressure",
+      "name": "Áp lực Tỷ giá USD/VND (VCB)",
+      "group": "Ngoại hối & Quốc tế",
+      "indicator_ids": ["usd_vnd_sell"],
+      "polarity_note": "+2: Tỷ giá sát trần gây áp lực lớn; -2: VND ổn định/mạnh lên",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "usd_vnd_sell",
+        "breakpoints": [
+          {"max": 24500, "score": -1.5},
+          {"max": 25000, "score": -0.5},
+          {"max": 25450, "score": 0.5},
+          {"max": 25850, "score": 1.2},
+          {"max": 999999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "us_eu_demand",
+      "name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
+      "group": "Ngoại hối & Quốc tế",
+      "indicator_ids": ["yield_spread_10y_2y", "copper"],
+      "polarity_note": "+2: Cầu toàn cầu mở rộng khỏe; -2: Rủi ro suy thoái Mỹ/EU",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "yield_spread_10y_2y",
+        "breakpoints": [
+          {"max": -0.5, "score": -2.0},
+          {"max": 0.0, "score": -1.0},
+          {"max": 0.35, "score": 0.5},
+          {"max": 1.0, "score": 1.2},
+          {"max": 999, "score": 1.8}
+        ]
+      }
+    },
+    {
+      "id": "vn_growth_pmi",
+      "name": "Tăng trưởng thực & PMI Việt Nam",
+      "group": "Vĩ mô thực & Chính sách VN",
+      "indicator_ids": ["vn_pmi", "vn_gdp_yoy"],
+      "polarity_note": "+2: PMI & GDP mở rộng mạnh; -2: Sản xuất thu hẹp sâu",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "vn_pmi",
+        "breakpoints": [
+          {"max": 47.0, "score": -2.0},
+          {"max": 49.8, "score": -1.0},
+          {"max": 51.0, "score": 0.5},
+          {"max": 53.0, "score": 1.3},
+          {"max": 999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "vn_cpi_inflation",
+      "name": "Lạm phát CPI Việt Nam",
+      "group": "Vĩ mô thực & Chính sách VN",
+      "indicator_ids": ["vn_cpi_yoy"],
+      "polarity_note": "+2: Lạm phát vượt mục tiêu (>4.5%); -2: Lạm phát rất thấp",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "vn_cpi_yoy",
+        "breakpoints": [
+          {"max": 2.5, "score": -1.5},
+          {"max": 3.5, "score": -0.5},
+          {"max": 4.1, "score": 0.5},
+          {"max": 4.6, "score": 1.3},
+          {"max": 999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "vn_public_investment",
+      "name": "Giải ngân Đầu tư công VN",
+      "group": "Vĩ mô thực & Chính sách VN",
+      "indicator_ids": ["vn_public_inv_pct"],
+      "polarity_note": "+2: Đẩy mạnh giải ngân; -2: Chậm tiến độ nghiêm trọng",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "vn_public_inv_pct",
+        "breakpoints": [
+          {"max": 30.0, "score": -1.5},
+          {"max": 45.0, "score": -0.5},
+          {"max": 60.0, "score": 0.5},
+          {"max": 75.0, "score": 1.3},
+          {"max": 999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "vn_property_policy",
+      "name": "Chính sách Pháp lý & Tín dụng BĐS",
+      "group": "Vĩ mô thực & Chính sách VN",
+      "indicator_ids": ["vn_property_policy_index"],
+      "polarity_note": "+2: Tháo gỡ pháp lý mạnh; -2: Siết chặt pháp lý/tín dụng BĐS",
+      "mapping": {
+        "type": "direct_clamped",
+        "primary": "vn_property_policy_index"
+      }
+    },
+    {
+      "id": "oil_brent",
+      "name": "Giá Dầu thô Brent",
+      "group": "Hàng hóa & Biên lợi nhuận",
+      "indicator_ids": ["brent", "fred_brent"],
+      "polarity_note": "+2: Dầu Brent cao (>90 USD); -2: Dầu Brent thấp (<65 USD)",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "brent",
+        "fallback": "fred_brent",
+        "breakpoints": [
+          {"max": 65.0, "score": -2.0},
+          {"max": 74.0, "score": -0.8},
+          {"max": 84.0, "score": 0.5},
+          {"max": 94.0, "score": 1.4},
+          {"max": 999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "steel_hrc",
+      "name": "Giá Thép HRC đầu ra",
+      "group": "Hàng hóa & Biên lợi nhuận",
+      "indicator_ids": ["china_hrc"],
+      "polarity_note": "+2: Giá HRC tăng mạnh; -2: Giá HRC rơi sâu",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "china_hrc",
+        "breakpoints": [
+          {"max": 450.0, "score": -2.0},
+          {"max": 495.0, "score": -1.0},
+          {"max": 540.0, "score": 0.5},
+          {"max": 600.0, "score": 1.3},
+          {"max": 9999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "steel_input_cost",
+      "name": "Chi phí Quặng sắt & Than cốc đầu vào",
+      "group": "Hàng hóa & Biên lợi nhuận",
+      "indicator_ids": ["iron_ore_62", "coking_coal"],
+      "polarity_note": "+2: Chi phí nguyên liệu thép tăng cao; -2: Nguyên liệu thép rẻ hỗ trợ biên",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "iron_ore_62",
+        "breakpoints": [
+          {"max": 85.0, "score": -1.5},
+          {"max": 98.0, "score": -0.5},
+          {"max": 110.0, "score": 0.5},
+          {"max": 125.0, "score": 1.3},
+          {"max": 9999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "urea_fertilizer",
+      "name": "Giá Phân bón Ure thế giới",
+      "group": "Hàng hóa & Biên lợi nhuận",
+      "indicator_ids": ["urea_fertilizer"],
+      "polarity_note": "+2: Giá Ure tăng mạnh; -2: Giá Ure suy giảm sâu",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "urea_fertilizer",
+        "breakpoints": [
+          {"max": 280.0, "score": -1.8},
+          {"max": 330.0, "score": -0.8},
+          {"max": 385.0, "score": 0.5},
+          {"max": 440.0, "score": 1.3},
+          {"max": 9999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "shipping_freight",
+      "name": "Cước Vận tải biển (Drewry WCI)",
+      "group": "Hàng hóa & Biên lợi nhuận",
+      "indicator_ids": ["shipping_wci"],
+      "polarity_note": "+2: Cước tàu biển tăng mạnh; -2: Cước biển lao dốc",
+      "mapping": {
+        "type": "thresholds",
+        "primary": "shipping_wci",
+        "breakpoints": [
+          {"max": 1600.0, "score": -1.8},
+          {"max": 2400.0, "score": -0.6},
+          {"max": 3200.0, "score": 0.5},
+          {"max": 4200.0, "score": 1.3},
+          {"max": 99999, "score": 2.0}
+        ]
+      }
+    },
+    {
+      "id": "china_stimulus",
+      "name": "Kích thích Kinh tế Trung Quốc",
+      "group": "Thương mại & Địa chính trị",
+      "indicator_ids": ["china_stimulus_index"],
+      "polarity_note": "+2: TQ tung gói kích thích lớn; -2: Cầu nội địa & BĐS TQ suy yếu",
+      "mapping": {
+        "type": "direct_clamped",
+        "primary": "china_stimulus_index"
+      }
+    },
+    {
+      "id": "us_tariff_geopolitics",
+      "name": "Thuế quan Mỹ & Rủi ro Địa chính trị",
+      "group": "Thương mại & Địa chính trị",
+      "indicator_ids": ["us_tariff_risk_index"],
+      "polarity_note": "+2: Căng thẳng thuế quan cao; -2: Thương mại ổn định/hạ nhiệt",
+      "mapping": {
+        "type": "direct_clamped",
+        "primary": "us_tariff_risk_index"
+      }
+    }
+  ]
+}

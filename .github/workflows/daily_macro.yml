@@ -1,18 +1,27 @@
-name: Daily VN Macro Update
+name: Daily VN Macro Update & Deploy (V2.5)
 
 on:
   schedule:
-    - cron: '30 0 * * 1-5'   # 07:30 sáng giờ VN (UTC+7)
-    - cron: '0 5 * * 1-5'    # 12:00 trưa giờ VN (UTC+7)
-    - cron: '0 9 * * 1-5'    # 16:00 chiều giờ VN (UTC+7)
+    - cron: '37 0 * * 1-5'   # 07:37 sáng giờ VN (UTC+7)
+    - cron: '17 5 * * 1-5'   # 12:17 trưa giờ VN (UTC+7)
+    - cron: '17 13 * * 1-5'  # 20:17 tối giờ VN (UTC+7)
+    - cron: '17 13 * * 0'    # 20:17 tối Chủ nhật giờ VN (đón tin tuần mới)
   workflow_dispatch:
+
+concurrency:
+  group: vn-macro-daily-pages
+  cancel-in-progress: false
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
-  update-macro:
+  update-and-build:
     runs-on: ubuntu-latest
+    outputs:
+      snapshot_id: ${{ steps.read-snap.outputs.snapshot_id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,24 +35,97 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt pytest
 
-      - name: Fetch daily macro data
+      - name: Run unit and resilience tests
+        run: pytest -v
+
+      - name: Fetch daily macro data (V2.5 Data-First)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_ENABLE_GROUNDING: 'false'
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python fetch_macro_daily.py
+        run: python -u fetch_macro_daily.py
+
+      - name: Read generated snapshot_id
+        id: read-snap
+        run: |
+          SID=$(python -c "import json; print(json.load(open('data/macro_latest.json', encoding='utf-8'))['snapshot_id'])")
+          echo "snapshot_id=$SID" >> "$GITHUB_OUTPUT"
+          echo "Generated snapshot_id: $SID"
 
       - name: Commit and push updated data
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/macro_latest.json
+          git add data/macro_latest.json data/history/indicators_history.csv data/ai_cache.json
           if git diff --staged --quiet; then
-            echo "No changes to data/macro_latest.json"
+            echo "No data changes to commit"
           else
-            git commit -m "chore(data): update daily macro snapshot [skip ci]"
+            git commit -m "chore(data): update V2.5 macro snapshot [skip ci]"
             git push
           fi
+
+      - name: Assemble clean public _site directory
+        run: |
+          rm -rf _site
+          mkdir -p _site/assets _site/config _site/data/history
+          cp index.html _site/index.html
+          cp -r assets/* _site/assets/
+          cp config/factors.json config/transmission_matrix.json _site/config/
+          cp data/macro_latest.json _site/data/macro_latest.json
+          cp data/history/indicators_history.csv _site/data/history/indicators_history.csv
+          touch _site/.nojekyll
+          ls -la _site
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy-and-verify:
+    needs: update-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify live HTTP 200 and snapshot_id parity
+        env:
+          EXPECTED_SNAPSHOT_ID: ${{ needs.update-and-build.outputs.snapshot_id }}
+          LIVE_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          python - <<'EOF'
+          import json, os, sys, time, urllib.request
+
+          expected = os.environ["EXPECTED_SNAPSHOT_ID"]
+          base = os.environ["LIVE_BASE_URL"].rstrip("/")
+
+          for attempt in range(1, 7):
+              try:
+                  with urllib.request.urlopen(f"{base}/?t={int(time.time())}", timeout=15) as r1:
+                      html_code = r1.getcode()
+                  with urllib.request.urlopen(f"{base}/data/macro_latest.json?t={int(time.time())}", timeout=15) as r2:
+                      json_code = r2.getcode()
+                      live_data = json.loads(r2.read().decode("utf-8"))
+                  live_id = live_data.get("snapshot_id")
+                  print(f"[Attempt {attempt}] HTML={html_code}, JSON={json_code}, live_id={live_id}, expected={expected}")
+                  if html_code == 200 and json_code == 200 and live_id == expected:
+                      print("SUCCESS: Live dashboard verified with matching snapshot_id!")
+                      sys.exit(0)
+              except Exception as exc:
+                  print(f"[Attempt {attempt}] Waiting for Pages propagation: {exc}")
+              time.sleep(8)
+
+          print("ERROR: Live snapshot_id did not match expected after retries.")
+          sys.exit(1)
+          EOF
