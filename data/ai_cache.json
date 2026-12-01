@@ -1,118 +1,48 @@
 {
-  "input_hash": "a4069f37447d97c07ab7069f1ee4d9782a1e2a0266a2ac82fcd0af8af1e8f5cc",
+  "input_hash": "9166694ec8338f550482e849841a5af2014c93058f8b35c0e3371453eb022f6f",
   "ai_model": "gemini-3.5-flash-lite",
   "result": {
     "daily_brief": [
-      "Thanh khoản hệ thống duy trì tích cực với lãi suất liên ngân hàng qua đêm (ON) ở mức 3.85% (giảm -0.25%) và NHNN hút ròng 45,000 tỷ VND qua kênh OMO/tín phiếu tuần qua.",
-      "Tăng trưởng tín dụng YTD đạt 12.8% (tính đến 25/11), trong khi giải ngân đầu tư công đạt 68.5% kế hoạch năm, tạo động lực mạnh cho nhóm xây dựng và hạ tầng.",
-      "Tỷ giá trung tâm và giao dịch tại VCB ổn định (USD/VND bán ra ở mức 26,170), chỉ số DXY lùi nhẹ về 104.14 điểm trong bối cảnh lợi suất TPCP Mỹ 10Y ở mức 4.92%.",
-      "Thị trường hàng hóa ghi nhận giá dầu thô Brent điều chỉnh về 89.44 USD/thùng (-6.5%), trong khi quặng sắt và thép HRC Trung Quốc duy trì sắc xanh nhẹ."
+      "Thanh khoản hệ thống ổn định với lãi suất liên ngân hàng ON ở mức 3.85% (giảm 0.25%) và 1W ở mức 4.25% (giảm 0.15%), trong khi NHNN thực hiện bơm ròng 45,000 tỷ VND qua kênh OMO & Tín phiếu tuần qua.",
+      "Tăng trưởng tín dụng YTD đạt 12.8% (tăng 1.7% so với kỳ trước), PMI sản xuất đứng ở mức 52.1 điểm và giải ngân đầu tư công đạt 68.5% kế hoạch năm, củng cố chu kỳ mở rộng kinh tế.",
+      "Tỷ giá USD/VND bán ra tại VCB neo ở mức 26,170 VND trong bối cảnh chỉ số DXY lùi về 104.16 điểm, còn giá dầu Brent điều chỉnh giảm sâu xuống 89.41 USD/thùng.",
+      "Thị trường tài chính ghi nhận thêm các điểm tựa tích cực khi Moody's nâng xếp hạng tín nhiệm cho VPBank và SeABank lên mức Ba2 với triển vọng Ổn định."
     ],
-    "ai_commentary": "Pha kinh tế đang ở mức expansion với PMI mở rộng (52.1 điểm) và lạm phát kiểm soát ở 3.88%. Cần lưu ý rủi ro từ thị trường ngoại tệ tự do và áp lực chuỗi cung ứng toàn cầu.",
+    "ai_commentary": "Nền kinh tế đang trong pha mở rộng với động lực từ tín dụng (12.8%) và đầu tư công (68.5% KH). Rủi ro cần theo dõi sát là áp lực phân kỳ tỷ giá tự do so với ngân hàng thương mại và biến động giá năng lượng toàn cầu.",
     "news": [
       {
-        "news_id": "N001",
-        "title": "Lãi suất giảm và đàm phán thương mại hỗ trợ thị trường tháng 12",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/lai-suat-giam-dam-phan-thuong-mai-ho-tro-thi-truong-thang-12-mot-co-phieu-duoc-du-bao-tang-manh-72.htm",
-        "published_at": "Tue, 01 Dec 2026 08:43:12 GMT",
+        "news_id": "N031",
+        "title": "Moody’s nâng xếp hạng tín nhiệm của VPBank lên Ba2",
+        "source": "CafeF",
+        "link": "https://cafef.vn/moodys-nang-xep-hang-tin-nhiem-cua-vpbank-len-ba2-cung-co-vi-the-tren-thi-truong-tai-chinh-quoc-te-188261201171934818.chn",
+        "published_at": "Tue, 01 Dec 26 18:00:00 +0700",
         "category": "monetary",
         "impact": "high",
-        "event_summary": "Lãi suất liên ngân hàng hạ nhiệt và kỳ vọng đàm phán thương mại hỗ trợ mốc kháng cự kỹ thuật của thị trường chứng khoán.",
-        "transmission_mechanism": "Lãi suất giảm làm giảm chi phí vốn của các tổ chức tài chính, lan tỏa dòng tiền vào thị trường chứng khoán.",
+        "event_summary": "Tổ chức xếp hạng tín nhiệm Moody's chính thức nâng xếp hạng tín nhiệm của VPBank lên mức Ba2 với triển vọng Ổn định.",
+        "transmission_mechanism": "Nâng hạng tín nhiệm quốc tế giúp ngân hàng giảm chi phí huy động vốn ngoại và củng cố niềm tin của nhà đầu tư tổ chức.",
         "beneficiaries": [
-          "Chứng khoán",
-          "Ngân hàng"
-        ],
-        "pressured_sectors": [],
-        "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Thanh khoản khớp lệnh toàn thị trường và diễn biến lãi suất liên ngân hàng các kỳ hạn tiếp theo."
-      },
-      {
-        "news_id": "N002",
-        "title": "Khơi thông dòng tiền kinh doanh với giải pháp bảo lãnh doanh nghiệp linh hoạt",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/khoi-thong-dong-tien-kinh-doanh-voi-giai-phap-bao-lanh-doanh-nghiep-linh-hoat.htm",
-        "published_at": "Tue, 01 Dec 2026 08:30:00 GMT",
-        "category": "policy",
-        "impact": "medium",
-        "event_summary": "Nhu cầu thư bảo lãnh ngân hàng tăng cao trong các giai đoạn hợp đồng và đầu tư công cuối năm.",
-        "transmission_mechanism": "Cải thiện khả năng tiếp cận vốn và giảm tỷ lệ ký quỹ giúp giải phóng dòng tiền lưu động cho doanh nghiệp hạ tầng.",
-        "beneficiaries": [
-          "Xây dựng/Đầu tư công",
           "Ngân hàng"
         ],
         "pressured_sectors": [],
         "expected_lag": "1–2 quý",
-        "watch_confirmation": "Tốc độ giải ngân đầu tư công thực tế và tăng trưởng tín dụng chung của hệ thống."
+        "watch_confirmation": "Chi phí vốn (COF) và biên lãi ròng (NIM) trong các báo cáo tài chính quý tới."
       },
       {
-        "news_id": "N003",
-        "title": "Đòn bẩy tài chính từ SeABank với đặc quyền miễn phí bảo lãnh dự thầu trực tuyến",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/don-bay-tai-chinh-tu-seabank-voi-dac-quyen-mien-phi-bao-lanh-du-thau-truc-tuyen.htm",
-        "published_at": "Tue, 01 Dec 2026 08:04:49 GMT",
-        "category": "policy",
+        "news_id": "N032",
+        "title": "SeABank được nâng xếp hạng Tiền gửi dài hạn lên Ba2",
+        "source": "CafeF",
+        "link": "https://cafef.vn/seabank-duoc-moodys-nang-xep-hang-tien-gui-dai-han-va-nha-phat-hanh-len-ba2-trien-vong-on-dinh-188261201164027358.chn",
+        "published_at": "Tue, 01 Dec 26 17:00:00 +0700",
+        "category": "monetary",
         "impact": "medium",
-        "event_summary": "Các ngân hàng thương mại đẩy mạnh gói ưu đãi bảo lãnh dự thầu để đón đầu các gói thầu đầu tư công cuối năm.",
-        "transmission_mechanism": "Giảm chi phí tài chính ngắn hạn cho nhà thầu, thúc đẩy tiến độ thi công các dự án trọng điểm.",
+        "event_summary": "Moody's công bố nâng xếp hạng Tiền gửi dài hạn và Nhà phát hành của SeABank lên mức Ba2, triển vọng Ổn định.",
+        "transmission_mechanism": "Cải thiện năng lực huy động vốn quy mô lớn và mở rộng hạn mức tín dụng quốc tế cho ngân hàng.",
         "beneficiaries": [
-          "Xây dựng/Đầu tư công",
           "Ngân hàng"
         ],
         "pressured_sectors": [],
-        "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Số lượng gói thầu đầu tư công được khởi công và trao thầu."
-      },
-      {
-        "news_id": "N004",
-        "title": "Chênh lệch giá mua, bán vàng miếng SJC dần thu hẹp",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/chenh-lech-gia-mua-ban-vang-mieng-sjc-dan-thu-hep-1309397.htm",
-        "published_at": "Tue, 01 Dec 2026 06:42:23 GMT",
-        "category": "commodity",
-        "impact": "medium",
-        "event_summary": "Chênh lệch giá mua và bán vàng miếng SJC tại phần lớn doanh nghiệp lùi về mức 4.5 triệu đồng/lượng.",
-        "transmission_mechanism": "Biên độ giá thu hẹp làm giảm rủi ro ngắn hạn cho nhà đầu tư nắm giữ vàng vật chất, ảnh hưởng một phần dòng tiền đầu cơ.",
-        "beneficiaries": [],
-        "pressured_sectors": [],
-        "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Biến động giá vàng quốc tế (COMEX đang ở mức 3678 USD/oz) và động thái quản lý thị trường vàng."
-      },
-      {
-        "news_id": "N007",
-        "title": "Thị trường bitcoin mất 350 tỷ USD vốn hóa trong tháng 11",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/thi-truong-bitcoin-mat-350-ty-usd-von-hoa-trong-thang-11.htm",
-        "published_at": "Tue, 01 Dec 2026 04:12:54 GMT",
-        "category": "commodity",
-        "impact": "medium",
-        "event_summary": "Bitcoin hoàn tất tháng giảm giá mạnh nhất trong 4 năm qua với hơn 350 tỷ USD bốc hơi.",
-        "transmission_mechanism": "Tâm lý thận trọng từ thị trường tài sản rủi ro toàn cầu có thể lan sang khẩu vị rủi ro của nhà đầu tư cá nhân trong nước.",
-        "beneficiaries": [],
-        "pressured_sectors": [
-          "Chứng khoán"
-        ],
-        "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Dòng tiền đầu tư vào các kênh tài sản rủi ro cao tại thị trường nội địa."
-      },
-      {
-        "news_id": "N008",
-        "title": "Washington cảnh báo doanh nghiệp Mỹ về rủi ro khi làm ăn với Trung Quốc",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/washington-canh-bao-doanh-nghiep-my-ve-rui-ro-khi-lam-an-voi-trung-quoc.htm",
-        "published_at": "Tue, 01 Dec 2026 03:10:29 GMT",
-        "category": "geopolitics",
-        "impact": "high",
-        "event_summary": "Chính quyền Mỹ phát cảnh báo về rủi ro pháp lý và thương mại đối với doanh nghiệp hoạt động tại Trung Quốc.",
-        "transmission_mechanism": "Gia tăng rủi ro địa chính trị toàn cầu, thúc đẩy làn sóng dịch chuyển chuỗi cung ứng ra khỏi Trung Quốc.",
-        "beneficiaries": [
-          "Cảng biển/Logistics",
-          "Bất động sản"
-        ],
-        "pressured_sectors": [],
         "expected_lag": "1–2 quý",
-        "watch_confirmation": "Dòng vốn FDI đăng ký và thực hiện vào Việt Nam trong các tháng tới."
+        "watch_confirmation": "Tăng trưởng huy động vốn và các dòng vốn đối파트 quốc tế."
       },
       {
         "news_id": "N010",
@@ -122,33 +52,104 @@
         "published_at": "Tue, 01 Dec 2026 00:36:36 GMT",
         "category": "fx",
         "impact": "high",
-        "event_summary": "Giá USD tự do tăng mạnh với tốc độ nhanh hơn đáng kể so với tỷ giá niêm yết tại các ngân hàng thương mại.",
-        "transmission_mechanism": "Áp lực tỷ giá tự do nới rộng phản ánh nhu cầu ngoại tệ ngắn hạn, đòi hỏi NHNN duy trì linh hoạt các công cụ hút/bơm tiền.",
-        "beneficiaries": [
-          "Xuất khẩu Dệt may/Thủy sản"
-        ],
+        "event_summary": "Giá USD tự do ghi nhận đà tăng mạnh trong tháng 11, với tốc độ tăng cao gấp nhiều lần so với hệ thống ngân hàng thương mại.",
+        "transmission_mechanism": "Áp lực tỷ giá tự do nới rộng làm gia tăng kỳ vọng lạm phát nhập khẩu và gây sức ép lên biên lợi nhuận của doanh nghiệp có nợ vay USD lớn.",
+        "beneficiaries": [],
         "pressured_sectors": [
-          "Ngân hàng"
+          "Điện/Nước",
+          "Hàng không"
         ],
         "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Diễn biến chỉ số DXY (đang ở mức 104.14) và can thiệp tỷ giá của NHNN."
+        "watch_confirmation": "Biến động tỷ giá USD/VND tại VCB (hiện 26,170 VND) và động thái can thiệp của NHNN."
       },
       {
-        "news_id": "N031",
-        "title": "Moody’s nâng xếp hạng tín nhiệm của VPBank lên Ba2",
-        "source": "CafeF",
-        "link": "https://cafef.vn/moodys-nang-xep-hang-tin-nhiem-cua-vpbank-len-ba2-cung-co-vi-the-tren-thi-truong-tai-chinh-quoc-te-188261201171934818.chn",
-        "published_at": "Tue, 01 Dec 26 18:00:00 +0700",
+        "news_id": "N003",
+        "title": "SeABank miễn phí bảo lãnh dự thầu trực tuyến đón đầu đầu tư công",
+        "source": "VnEconomy",
+        "link": "https://vneconomy.vn/don-bay-tai-chinh-tu-seabank-voi-dac-quyen-mien-phi-bao-lanh-du-thau-truc-tuyen.htm",
+        "published_at": "Tue, 01 Dec 2026 08:04:49 GMT",
         "category": "policy",
-        "impact": "high",
-        "event_summary": "Moody’s nâng xếp hạng tín nhiệm của VPBank lên Ba2 với triển vọng Ổn định sau đợt nâng hạng quốc gia.",
-        "transmission_mechanism": "Cải thiện uy tín quốc tế giúp ngân hàng giảm chi phí huy động vốn ngoại và mở rộng hạn mức tín dụng quốc tế.",
+        "impact": "medium",
+        "event_summary": "Các dịch vụ bảo lãnh ngân hàng được đẩy mạnh nhằm tháo gỡ chi phí vốn cho doanh nghiệp trong bối cảnh đầu tư công tăng tốc cuối năm.",
+        "transmission_mechanism": "Hỗ trợ giảm chi phí tài chính ngắn hạn cho các nhà thầu thi công hạ tầng, đẩy nhanh tiến độ dòng tiền dự án.",
         "beneficiaries": [
+          "Xây dựng/Đầu tư công",
           "Ngân hàng"
         ],
         "pressured_sectors": [],
+        "expected_lag": "Ngay lập tức",
+        "watch_confirmation": "Tiến độ giải ngân vốn đầu tư công thực tế (% kế hoạch năm hiện đạt 68.5%)."
+      },
+      {
+        "news_id": "N008",
+        "title": "Washington cảnh báo doanh nghiệp Mỹ về rủi ro kinh doanh tại Trung Quốc",
+        "source": "VnEconomy",
+        "link": "https://vneconomy.vn/washington-canh-bao-doanh-nghiep-my-ve-rui-ro-khi-lam-an-voi-trung-quoc.htm",
+        "published_at": "Tue, 01 Dec 2026 03:10:29 GMT",
+        "category": "geopolitics",
+        "impact": "medium",
+        "event_summary": "Chính quyền Mỹ đưa ra cảnh báo đối với các doanh nghiệp và cá nhân Mỹ hoạt động kinh doanh, thương mại tại thị trường Trung Quốc.",
+        "transmission_mechanism": "Gia tăng rủi ro chuỗi cung ứng toàn cầu, thúc đẩy xu hướng dịch chuyển nhà máy và dòng vốn FDI sang các quốc gia ASEAN thay thế như Việt Nam.",
+        "beneficiaries": [
+          "Cảng biển/Logistics",
+          "Bất động sản"
+        ],
+        "pressured_sectors": [],
         "expected_lag": "1–2 quý",
-        "watch_confirmation": "Chi phí huy động vốn và các đợt phát hành trái phiếu quốc tế của các ngân hàng thương mại."
+        "watch_confirmation": "Số liệu dòng vốn FDI đăng ký và giải ngân vào khu vực công nghiệp."
+      },
+      {
+        "news_id": "N007",
+        "title": "Thị trường bitcoin mất 350 tỷ USD vốn hóa trong tháng 11",
+        "source": "VnEconomy",
+        "link": "https://vneconomy.vn/thi-truong-bitcoin-mat-350-ty-usd-von-hoa-trong-thang-11.htm",
+        "published_at": "Tue, 01 Dec 2026 04:12:54 GMT",
+        "category": "commodity",
+        "impact": "medium",
+        "event_summary": "Thị trường tiền mã hóa trải qua tháng sụt giảm mạnh nhất trong bốn năm, khiến hơn 350 tỷ USD vốn hóa toàn cầu bốc hơi.",
+        "transmission_mechanism": "Tâm lý rủi ro trên thị trường tài sản đầu cơ suy yếu có thể ảnh hưởng gián tiếp đến dòng tiền đầu tư vào các tài sản rủi ro cao trong nước.",
+        "beneficiaries": [],
+        "pressured_sectors": [
+          "Chứng khoán"
+        ],
+        "expected_lag": "Ngay lập tức",
+        "watch_confirmation": "Thanh khoản khớp lệnh trên thị trường chứng khoán cơ sở."
+      },
+      {
+        "news_id": "N021",
+        "title": "Phản ánh giá vé xe ô tô biến động theo nhiên liệu",
+        "source": "CafeF",
+        "link": "https://cafef.vn/nguoi-dan-phan-anh-gia-ve-xe-o-to-tang-theo-gia-xang-dau-nhung-van-giu-nguyen-khi-gia-nhien-lieu-giam-cuc-duong-bo-viet-nam-noi-gi-18826120118060649.chn",
+        "published_at": "Tue, 01 Dec 26 18:06:00 +0700",
+        "category": "commodity",
+        "impact": "medium",
+        "event_summary": "Cục Đường bộ Việt Nam tiếp nhận và làm rõ các phản ánh về giá cước vận tải ô tô chưa đồng pha với đà biến động giảm của giá nhiên liệu.",
+        "transmission_mechanism": "Chi phí nhiên liệu đầu vào (giá dầu Brent hiện ở mức 89.41 USD/thùng) tác động trễ đến chi phí logistics và vận tải hành khách.",
+        "beneficiaries": [],
+        "pressured_sectors": [
+          "Hàng không",
+          "Cảng biển/Logistics"
+        ],
+        "expected_lag": "1–2 quý",
+        "watch_confirmation": "Chỉ số giá tiêu dùng (CPI) nhóm giao thông và cước vận tải."
+      },
+      {
+        "news_id": "N023",
+        "title": "Hà Nội vượt dự toán thu ngân sách sau 11 tháng",
+        "source": "CafeF",
+        "link": "https://cafef.vn/ha-noi-vuot-du-toan-thu-ngan-sach-sau-11-thang-188261201161347764.chn",
+        "published_at": "Tue, 01 Dec 26 17:30:00 +0700",
+        "category": "policy",
+        "impact": "medium",
+        "event_summary": "Thu ngân sách nhà nước tại TP Hà Nội ghi nhận mức vượt dự toán, trong đó khu vực công thương nghiệp và dịch vụ ngoài nhà nước tăng trưởng tích cực.",
+        "transmission_mechanism": "Phản ánh sức mua nội địa và hoạt động sản xuất kinh doanh của khu vực tư nhân duy trì đà phục hồi khả quan.",
+        "beneficiaries": [
+          "Bán lẻ",
+          "Ngân hàng"
+        ],
+        "pressured_sectors": [],
+        "expected_lag": "Ngay lập tức",
+        "watch_confirmation": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng cả nước."
       }
     ]
   }
