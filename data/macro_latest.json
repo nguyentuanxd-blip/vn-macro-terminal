@@ -1,15 +1,15 @@
 {
   "schema_version": "2.5",
-  "snapshot_id": "20261201-181704-87a70f",
-  "updated_at": "2026-12-01 18:17:04 ICT (UTC+7)",
-  "generated_at_iso": "2026-12-01T18:17:04+07:00",
+  "snapshot_id": "20261201-223253-8dde8f",
+  "updated_at": "2026-12-01 22:32:53 ICT (UTC+7)",
+  "generated_at_iso": "2026-12-01T22:32:53+07:00",
   "daily_brief": [
-    "Thanh khoản hệ thống duy trì tích cực với lãi suất liên ngân hàng ON giảm -0.25% về mức 3.85% và 1W lùi về 4.25%, dù NHNN thực hiện bơm ròng 45,000 tỷ VND qua kênh OMO & tín phiếu.",
-    "Tăng trưởng tín dụng YTD đạt 12.8% (tính đến 25/11/2026) trong bối cảnh giải ngân đầu tư công đạt 68.5% kế hoạch năm, tạo đà hỗ trợ mạnh mẽ cho nhóm Xây dựng/Đầu tư công.",
-    "Tỷ giá trung tâm và giá bán USD tại VCB ổn định ở mức 26,170 VND/USD, trong khi DXY giảm nhẹ -0.2% xuống 104.18 điểm.",
-    "Áp lực chi phí đầu vào hạ nhiệt khi giá dầu thô Brent giảm mạnh -6.81% xuống 89.15 USD/thùng, trong khi PMI sản xuất duy trì ở mức mở rộng 52.1 điểm."
+    "Tỷ giá & Ngoại hối: USD/VND bán ra VCB ở mức 26170.0 VND; DXY tại 104.66 điểm.",
+    "Hàng hóa năng lượng: Dầu Brent giao dịch quanh 91.96 USD/thùng (-3.87% so với phiên trước).",
+    "Ma trận truyền dẫn (Rule Engine): Nhóm tích cực nhất là Dầu khí (+2.90), Bảo hiểm (+2.51), Ngân hàng (+1.47); nhóm chịu áp lực là Điện/Nước (-1.14), Hàng không (-2.73).",
+    "Chu kỳ kinh tế (expansion): Tăng trưởng thực (PMI/GDP) mở rộng cùng tín dụng và đầu tư công tích cực; lạm phát vẫn trong vùng kiểm soát."
   ],
-  "ai_commentary": "Nền kinh tế đang vận động trong pha mở rộng (expansion) với các động lực từ đầu tư công và tín dụng ổn định. Tuy nhiên, cần theo dõi sát chênh lệch tỷ giá thị trường tự do và diễn biến thương mại quốc tế để phòng ngừa rủi ro lạm phát nhập khẩu.",
+  "ai_commentary": "Hệ thống đang chạy ở chế độ Rule-Based Fallback; toàn bộ điểm Factor, Macro Score và Chu kỳ vẫn được tính đầy đủ từ dữ liệu thực.",
   "indicators": [
     {
       "id": "vn_interbank_on",
@@ -22,7 +22,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Ngân hàng Nhà nước (SBV)",
       "source_url": "https://www.sbv.gov.vn/",
       "freshness_status": "MANUAL",
@@ -45,7 +45,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Ngân hàng Nhà nước (SBV)",
       "source_url": "https://www.sbv.gov.vn/",
       "freshness_status": "MANUAL",
@@ -67,7 +67,7 @@
       "change_unit": "tỷ VND",
       "unit": "tỷ VND",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "NHNN / Thị trường mở",
       "source_url": "https://www.sbv.gov.vn/",
       "freshness_status": "MANUAL",
@@ -89,7 +89,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-25",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Ngân hàng Nhà nước (SBV)",
       "source_url": "https://www.sbv.gov.vn/",
       "freshness_status": "MANUAL",
@@ -112,7 +112,7 @@
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -136,7 +136,7 @@
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -158,7 +158,7 @@
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -174,13 +174,13 @@
       "name": "Chỉ số DXY (USD Index)",
       "pillar": "fx",
       "frequency": "daily",
-      "value": 104.18,
+      "value": 104.66,
       "previous_value": 104.39,
-      "change": -0.2,
+      "change": 0.26,
       "change_unit": "%",
       "unit": "điểm",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
       "freshness_status": "FRESH",
@@ -204,7 +204,7 @@
       "change_unit": "%",
       "unit": "điểm",
       "observation_date": null,
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
       "freshness_status": "UNAVAILABLE",
@@ -226,7 +226,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "S&P Global",
       "source_url": "https://www.pmi.spglobal.com/",
       "freshness_status": "MANUAL",
@@ -249,7 +249,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-09-30",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Tổng cục Thống kê (GSO)",
       "source_url": "https://www.gso.gov.vn/",
       "freshness_status": "MANUAL",
@@ -272,7 +272,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Tổng cục Thống kê (GSO)",
       "source_url": "https://www.gso.gov.vn/",
       "freshness_status": "MANUAL",
@@ -295,7 +295,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Ngân hàng Nhà nước (SBV)",
       "source_url": "https://www.sbv.gov.vn/",
       "freshness_status": "MANUAL",
@@ -318,7 +318,7 @@
       "change_unit": "đpt",
       "unit": "% KH",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Bộ Tài chính (MOF)",
       "source_url": "https://mof.gov.vn/",
       "freshness_status": "MANUAL",
@@ -341,7 +341,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Tổng hợp Chính sách (Luật Đất đai/Nhà ở)",
       "source_url": "https://xaydungchinhsach.chinhphu.vn/",
       "freshness_status": "MANUAL",
@@ -358,13 +358,13 @@
       "name": "Dầu thô Brent",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 89.15,
+      "value": 91.96,
       "previous_value": 95.66,
-      "change": -6.81,
+      "change": -3.87,
       "change_unit": "%",
       "unit": "USD/thùng",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/BZ=F/",
       "freshness_status": "FRESH",
@@ -388,7 +388,7 @@
       "change_unit": "%",
       "unit": "USD/thùng",
       "observation_date": null,
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "freshness_status": "UNAVAILABLE",
@@ -404,13 +404,13 @@
       "name": "Vàng quốc tế (COMEX)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 3680.3,
+      "value": 3634.5,
       "previous_value": 3665.8,
-      "change": 0.4,
+      "change": -0.85,
       "change_unit": "%",
       "unit": "USD/oz",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/GC=F/",
       "freshness_status": "FRESH",
@@ -425,13 +425,13 @@
       "name": "Giá Đồng (COMEX)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 5.619,
+      "value": 5.602,
       "previous_value": 5.462,
-      "change": 2.87,
+      "change": 2.56,
       "change_unit": "%",
       "unit": "USD/lb",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/HG=F/",
       "freshness_status": "FRESH",
@@ -447,13 +447,13 @@
       "name": "Giá Ngô (CBOT)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 457.0,
+      "value": 461.25,
       "previous_value": 440.5,
-      "change": 3.75,
+      "change": 4.71,
       "change_unit": "%",
       "unit": "USc/bushel",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/ZC=F/",
       "freshness_status": "FRESH",
@@ -474,7 +474,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Mysteel / TradingEconomics",
       "source_url": "https://tradingeconomics.com/commodity/hrc-steel",
       "freshness_status": "MANUAL",
@@ -495,7 +495,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "TradingEconomics",
       "source_url": "https://tradingeconomics.com/commodity/iron-ore",
       "freshness_status": "MANUAL",
@@ -515,7 +515,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "TradingEconomics",
       "source_url": "https://tradingeconomics.com/commodity/coking-coal",
       "freshness_status": "MANUAL",
@@ -535,7 +535,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "TradingEconomics",
       "source_url": "https://tradingeconomics.com/commodity/urea",
       "freshness_status": "MANUAL",
@@ -555,7 +555,7 @@
       "change_unit": "%",
       "unit": "USD/FEU",
       "observation_date": "2026-11-28",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Drewry WCI",
       "source_url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry",
       "freshness_status": "MANUAL",
@@ -570,13 +570,13 @@
       "name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
       "pillar": "global",
       "frequency": "daily",
-      "value": 4.92,
-      "previous_value": 4.94,
-      "change": -0.4,
+      "value": 5.04,
+      "previous_value": 4.92,
+      "change": 2.44,
       "change_unit": "%",
       "unit": "%",
-      "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "observation_date": "2026-12-01",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/%5ETNX/",
       "freshness_status": "FRESH",
@@ -599,7 +599,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": null,
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "freshness_status": "UNAVAILABLE",
@@ -621,7 +621,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": null,
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DGS2",
       "freshness_status": "UNAVAILABLE",
@@ -642,7 +642,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": null,
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "FRED Derived (DGS10 - DGS2)",
       "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
       "freshness_status": "UNAVAILABLE",
@@ -665,7 +665,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-28",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "PBOC / Bộ Tài chính TQ",
       "source_url": "https://www.reuters.com/world/china/",
       "freshness_status": "MANUAL",
@@ -688,7 +688,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-01T18:17:04+07:00",
+      "fetched_at": "2026-12-01T22:32:53+07:00",
       "source_name": "USTR / Tổng hợp Thương mại",
       "source_url": "https://ustr.gov/",
       "freshness_status": "MANUAL",
@@ -705,7 +705,7 @@
     "brent": [
       {
         "date": "2026-12-01",
-        "value": 89.15
+        "value": 91.96
       }
     ],
     "china_hrc": [
@@ -729,25 +729,25 @@
     "copper": [
       {
         "date": "2026-12-01",
-        "value": 5.619
+        "value": 5.602
       }
     ],
     "corn": [
       {
         "date": "2026-12-01",
-        "value": 457.0
+        "value": 461.25
       }
     ],
     "dxy": [
       {
         "date": "2026-12-01",
-        "value": 104.18
+        "value": 104.66
       }
     ],
     "gold": [
       {
         "date": "2026-12-01",
-        "value": 3680.3
+        "value": 3634.5
       }
     ],
     "iron_ore_62": [
@@ -772,6 +772,10 @@
       {
         "date": "2026-11-30",
         "value": 4.92
+      },
+      {
+        "date": "2026-12-01",
+        "value": 5.04
       }
     ],
     "us_tariff_risk_index": [
@@ -917,9 +921,9 @@
         "polarity_note": "+2: US10Y rất cao gây áp lực định giá; -2: US10Y thấp hỗ trợ định giá",
         "observed_score": 2.0,
         "source_indicator_id": "us10y",
-        "source_value": 4.92,
+        "source_value": 5.04,
         "source_unit": "%",
-        "observation_date": "2026-11-30",
+        "observation_date": "2026-12-01",
         "freshness_status": "FRESH"
       },
       "usd_index": {
@@ -929,7 +933,7 @@
         "polarity_note": "+2: USD rất mạnh; -2: USD suy yếu hỗ trợ dòng vốn EM",
         "observed_score": 1.0,
         "source_indicator_id": "dxy",
-        "source_value": 104.18,
+        "source_value": 104.66,
         "source_unit": "điểm",
         "observation_date": "2026-12-01",
         "freshness_status": "FRESH"
@@ -1013,7 +1017,7 @@
         "polarity_note": "+2: Dầu Brent cao (>90 USD); -2: Dầu Brent thấp (<65 USD)",
         "observed_score": 1.4,
         "source_indicator_id": "brent",
-        "source_value": 89.15,
+        "source_value": 91.96,
         "source_unit": "USD/thùng",
         "observation_date": "2026-12-01",
         "freshness_status": "FRESH"
@@ -1120,7 +1124,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -1154,7 +1158,7 @@
               "factor_id": "usd_index",
               "factor_name": "Chỉ số sức mạnh USD (DXY)",
               "factor_score": 1.0,
-              "source_value": 104.18,
+              "source_value": 104.66,
               "source_unit": "điểm",
               "freshness_status": "FRESH",
               "weight": 1.0,
@@ -1212,7 +1216,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 4.92,
+              "source_value": 5.04,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -1620,7 +1624,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.4,
@@ -1763,7 +1767,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.1,
@@ -1927,7 +1931,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 4.92,
+              "source_value": 5.04,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.8,
@@ -2239,7 +2243,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 4.92,
+              "source_value": 5.04,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.6,
@@ -2367,7 +2371,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -2442,7 +2446,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -2623,7 +2627,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -2657,7 +2661,7 @@
               "factor_id": "usd_index",
               "factor_name": "Chỉ số sức mạnh USD (DXY)",
               "factor_score": 1.0,
-              "source_value": 104.18,
+              "source_value": 104.66,
               "source_unit": "điểm",
               "freshness_status": "FRESH",
               "weight": 1.0,
@@ -2715,7 +2719,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 4.92,
+              "source_value": 5.04,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -3123,7 +3127,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.4,
@@ -3266,7 +3270,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.1,
@@ -3430,7 +3434,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 4.92,
+              "source_value": 5.04,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.8,
@@ -3742,7 +3746,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 4.92,
+              "source_value": 5.04,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.6,
@@ -3870,7 +3874,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -3945,7 +3949,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 89.15,
+              "source_value": 91.96,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -4101,18 +4105,18 @@
         "coverage": 0.5,
         "status": "Tích cực",
         "evidence": [
-          "Đồng: 5.619 USD/lb"
+          "Đồng: 5.602 USD/lb"
         ]
       },
       {
         "id": "inflation",
         "name": "Áp lực Lạm phát",
-        "score": 0.4,
+        "score": 1.0,
         "coverage": 1.0,
-        "status": "Theo dõi",
+        "status": "Áp lực cao",
         "evidence": [
           "CPI YoY: 3.88 %",
-          "Brent: 89.15 USD/thùng"
+          "Brent: 91.96 USD/thùng"
         ]
       },
       {
@@ -4134,8 +4138,8 @@
         "status": "Áp lực cao",
         "evidence": [
           "USD/VND: 26170.0 VND",
-          "DXY: 104.18 điểm",
-          "US10Y: 4.92 %"
+          "DXY: 104.66 điểm",
+          "US10Y: 5.04 %"
         ]
       },
       {
@@ -4152,24 +4156,25 @@
     ],
     "confirming_evidence": [
       "Tăng trưởng Việt Nam (Mở rộng: PMI: 52.1 điểm, GDP YoY: 7.4 %)",
-      "Tăng trưởng Toàn cầu (Tích cực: Đồng: 5.619 USD/lb)",
-      "Áp lực Lạm phát (Theo dõi: CPI YoY: 3.88 %, Brent: 89.15 USD/thùng)",
+      "Tăng trưởng Toàn cầu (Tích cực: Đồng: 5.602 USD/lb)",
       "Thanh khoản VND (Dồi dào / Hỗ trợ: Lãi suất ON: 3.85 %, OMO ròng: 45000.0 tỷ VND)",
       "Sức khỏe Tín dụng & Tài khóa (Tích cực: Tín dụng YTD: 12.8 %, Đầu tư công: 68.5 % KH)"
     ],
     "conflicting_evidence": [
-      "Tỷ giá & Bên ngoài (Áp lực cao: USD/VND: 26170.0 VND, DXY: 104.18 điểm, US10Y: 4.92 %)"
+      "Áp lực Lạm phát (Áp lực cao: CPI YoY: 3.88 %, Brent: 91.96 USD/thùng)",
+      "Tỷ giá & Bên ngoài (Áp lực cao: USD/VND: 26170.0 VND, DXY: 104.66 điểm, US10Y: 5.04 %)"
     ],
     "next_watch": [
-      "Theo dõi sát tỷ giá USD/VND tại VCB và hành động phát hành tín phiếu/OMO của NHNN."
+      "Theo dõi sát tỷ giá USD/VND tại VCB và hành động phát hành tín phiếu/OMO của NHNN.",
+      "Theo dõi diễn biến CPI hàng tháng và giá dầu Brent để đánh giá dư địa giữ lãi suất điều hành."
     ]
   },
   "commodities_cycle": [
     {
       "group": "Dầu khí (Brent)",
-      "momentum": "Giảm mạnh (-6.81%)",
+      "momentum": "Giảm mạnh (-3.87%)",
       "trend": "down",
-      "spread_structure": "Brent: 89.15 USD/thùng",
+      "spread_structure": "Brent: 91.96 USD/thùng",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PVD, PVS, BSR, PLX, GAS, PVT",
       "reversal_condition": "OPEC+ nới sản lượng mạnh hoặc Brent phá vỡ vùng 70 / 95 USD/thùng."
@@ -4203,18 +4208,18 @@
     },
     {
       "group": "Nông sản / Ngô",
-      "momentum": "Tăng mạnh (+3.75%)",
+      "momentum": "Tăng mạnh (+4.71%)",
       "trend": "up",
-      "spread_structure": "Ngô CBOT: 457.0 USc/bushel",
+      "spread_structure": "Ngô CBOT: 461.25 USc/bushel",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "DBC, BAF, HAG, MML",
       "reversal_condition": "Thời tiết cực đoan tại Mỹ/Brazil làm giảm dự báo sản lượng vụ mùa."
     },
     {
       "group": "Đồng / Kim loại CN",
-      "momentum": "Tăng mạnh (+2.87%)",
+      "momentum": "Tăng mạnh (+2.56%)",
       "trend": "up",
-      "spread_structure": "Đồng COMEX: 5.619 USD/lb",
+      "spread_structure": "Đồng COMEX: 5.602 USD/lb",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PC1, MSR, KSV, TV2",
       "reversal_condition": "PMI sản xuất toàn cầu/Trung Quốc rơi dưới 49 kéo dài."
@@ -4223,7 +4228,7 @@
       "group": "Vàng (COMEX)",
       "momentum": "Neo vùng cao",
       "trend": "up",
-      "spread_structure": "Vàng COMEX: 3680.3 USD/oz",
+      "spread_structure": "Vàng COMEX: 3634.5 USD/oz",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PNJ (trang sức), Kênh phòng thủ tài sản",
       "reversal_condition": "Lợi suất thực Mỹ tăng vọt hoặc căng thẳng địa chính trị hạ nhiệt rõ rệt."
@@ -4232,180 +4237,188 @@
   "news": [
     {
       "news_id": "N001",
-      "title": "Lãi suất giảm và đàm phán thương mại hỗ trợ thị trường tháng 12",
+      "title": "Khơi thông dòng tiền kinh doanh với giải pháp bảo lãnh doanh nghiệp linh hoạt",
       "source": "VnEconomy",
-      "link": "https://vneconomy.vn/lai-suat-giam-dam-phan-thuong-mai-ho-tro-thi-truong-thang-12-mot-co-phieu-duoc-du-bao-tang-manh-72.htm",
-      "published_at": "Tue, 01 Dec 2026 08:43:12 GMT",
-      "category": "monetary",
-      "impact": "high",
-      "event_summary": "Lãi suất liên ngân hàng giảm (ON ở mức 3.85%, 1W ở mức 4.25%) cùng kỳ vọng đàm phán thương mại tạo động lực cho thị trường tháng 12.",
-      "transmission_mechanism": "Chi phí vốn của các tổ chức tín dụng giảm, lan tỏa xuống lãi suất cho vay nền kinh tế, kích thích dòng tiền vào kênh tài sản và cổ phiếu.",
+      "link": "https://vneconomy.vn/khoi-thong-dong-tien-kinh-doanh-voi-giai-phap-bao-lanh-doanh-nghiep-linh-hoat.htm",
+      "published_at": "Tue, 01 Dec 2026 08:30:00 GMT",
+      "category": "policy",
+      "impact": "medium",
+      "event_summary": "Chủ đầu tư và đối tác ngày càng yêu cầu thư bảo lãnh ngân hàng cho mọi giai đoạn hợp đồng. Với doanh nghiệp nhỏ, tỷ lệ ký quỹ cao khiến một khoản tiền mặt lớn bị phong tỏa suốt nhiều tháng.",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Chứng khoán",
-        "Ngân hàng",
-        "Bất động sản"
+        "Ngân hàng"
       ],
       "pressured_sectors": [],
-      "expected_lag": "Ngay lập tức",
-      "watch_confirmation": "Diễn biến thanh khoản hệ thống và động thái hút/bơm ròng OMO của NHNN."
+      "expected_lag": "1–2 quý",
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N003",
-      "title": "Đẩy mạnh dịch vụ bảo lãnh dự thầu và đòn bẩy tài chính hỗ trợ đầu tư công",
+      "news_id": "N002",
+      "title": "Đòn bẩy tài chính từ SeABank với đặc quyền miễn phí bảo lãnh dự thầu trực tuyến",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/don-bay-tai-chinh-tu-seabank-voi-dac-quyen-mien-phi-bao-lanh-du-thau-truc-tuyen.htm",
       "published_at": "Tue, 01 Dec 2026 08:04:49 GMT",
       "category": "policy",
       "impact": "medium",
-      "event_summary": "Các ngân hàng thương mại triển khai miễn phí bảo lãnh dự thầu trực tuyến nhằm tháo gỡ khó khăn về dòng tiền cho doanh nghiệp cuối năm.",
-      "transmission_mechanism": "Giảm chi phí tài chính trung gian cho các nhà thầu thi công, đẩy nhanh tiến độ hoàn thành các dự án đầu tư công.",
+      "event_summary": "Đầu tư công tăng tốc cuối năm mở ra nhiều gói thầu, kéo theo chi phí và thời gian làm thư bảo lãnh. Đến hết 31/12/2026, doanh nghiệp phát hành bảo lãnh dự thầu trực tuyến qua SeANet của SeABank được miễn tới 100% phí.",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Xây dựng/Đầu tư công",
         "Ngân hàng"
       ],
       "pressured_sectors": [],
       "expected_lag": "1–2 quý",
-      "watch_confirmation": "Tốc độ giải ngân thực tế so với kế hoạch 68.5% hiện tại."
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N005",
-      "title": "TP. Hồ Chí Minh vượt dự toán thu ngân sách 11 tháng năm 2026",
+      "news_id": "N003",
+      "title": "Chênh lệch giá mua, bán vàng miếng SJC dần thu hẹp",
+      "source": "VnEconomy",
+      "link": "https://vneconomy.vn/chenh-lech-gia-mua-ban-vang-mieng-sjc-dan-thu-hep-1309397.htm",
+      "published_at": "Tue, 01 Dec 2026 06:42:23 GMT",
+      "category": "commodity",
+      "impact": "medium",
+      "event_summary": "Trong phiên sáng 1/12, chênh lệch giá mua, bán vàng miếng SJC tại phần lớn doanh nghiệp lùi về mức phổ biến 4,5 triệu đồng/lượng. Tuy nhiên, khoảng cách này vẫn ở mức cao, khiến người mua thua lỗ nếu bán vàng trong thời gian ngắn…",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
+      "beneficiaries": [
+        "Thép",
+        "Dầu khí"
+      ],
+      "pressured_sectors": [
+        "Hàng không"
+      ],
+      "expected_lag": "1–2 quý",
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
+    },
+    {
+      "news_id": "N004",
+      "title": "TP. Hồ Chí Minh vượt dự toán thu ngân sách, hướng tới mục tiêu 1 triệu tỷ đồng",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/tp-ho-chi-minh-vuot-du-toan-thu-ngan-sach-huong-toi-muc-tieu-1-trieu-ty-dong.htm",
       "published_at": "Tue, 01 Dec 2026 05:01:34 GMT",
       "category": "policy",
       "impact": "medium",
-      "event_summary": "TP. Hồ Chí Minh ghi nhận số thu ngân sách ước đạt 657,608 tỷ đồng, vượt 5% dự toán Chính phủ đến hết tháng 11.",
-      "transmission_mechanism": "Nguồn thu ngân sách vượt dự toán tạo dư địa tài khóa lớn hơn cho chi đầu tư phát triển và hạ tầng đô thị tại khu vực trọng điểm.",
+      "event_summary": "Đến hết tháng 11/2026, TP. Hồ Chí Minh đã ghi nhận một cột mốc quan trọng khi thu ngân sách ước đạt 657.608 tỷ đồng, vượt 5% so với dự toán Chính phủ giao, góp phần hoàn thành mục tiêu 1 triệu tỷ đồng của toàn Thành phố…",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Xây dựng/Đầu tư công",
-        "Bất động sản"
+        "Ngân hàng"
       ],
       "pressured_sectors": [],
       "expected_lag": "1–2 quý",
-      "watch_confirmation": "Tiến độ giải ngân vốn đầu tư công tại các địa phương lớn."
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
+    },
+    {
+      "news_id": "N005",
+      "title": "VRB - Điểm tựa tài chính cho doanh nghiệp trên hành trình kết nối Việt Nam - Liên bang Nga",
+      "source": "VnEconomy",
+      "link": "https://vneconomy.vn/vrb-diem-tua-tai-chinh-cho-doanh-nghiep-tren-hanh-trinh-ket-noi-viet-nam-lien-bang-nga.htm",
+      "published_at": "Tue, 01 Dec 2026 04:54:45 GMT",
+      "category": "policy",
+      "impact": "medium",
+      "event_summary": "Trong bối cảnh quan hệ kinh tế, thương mại Việt Nam - Liên bang Nga đang mở ra những cơ hội hợp tác mới, nhu cầu về các giải pháp tài chính phù hợp với đặc thù hai thị trường ngày càng trở nên rõ nét. Với nền tảng được hình thành từ sự hợp ",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
+      "beneficiaries": [
+        "Ngân hàng"
+      ],
+      "pressured_sectors": [],
+      "expected_lag": "1–2 quý",
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
+    },
+    {
+      "news_id": "N006",
+      "title": "Thống nhất “chuẩn” đo lường giao dịch góp vốn, mua cổ phần vào hoạt động M&A",
+      "source": "VnEconomy",
+      "link": "https://vneconomy.vn/thong-nhat-chuan-do-luong-giao-dich-gop-von-mua-co-phan-vao-hoat-dong-ma.htm",
+      "published_at": "Tue, 01 Dec 2026 04:29:37 GMT",
+      "category": "policy",
+      "impact": "medium",
+      "event_summary": "Nếu chỉ nhìn vào các thương vụ mua bán, sáp nhập (M&amp;A) được công bố theo chuẩn quốc tế của các hãng tư vấn, dòng vốn ngoại trên thị trường M&amp;A Việt Nam năm 2026 dường như khá trầm lắng. Tuy nhiên, nếu tính cả vốn nước ngoài chảy vào",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
+      "beneficiaries": [
+        "Ngân hàng"
+      ],
+      "pressured_sectors": [],
+      "expected_lag": "1–2 quý",
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N007",
-      "title": "Thị trường tiền số biến động mạnh với áp lực bán lớn trong tháng 11",
+      "title": "Thị trường bitcoin mất 350 tỷ USD vốn hóa trong tháng 11",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/thi-truong-bitcoin-mat-350-ty-usd-von-hoa-trong-thang-11.htm",
       "published_at": "Tue, 01 Dec 2026 04:12:54 GMT",
-      "category": "geopolitics",
+      "category": "fx",
       "impact": "medium",
-      "event_summary": "Thị trường bitcoin ghi nhận tháng giảm giá mạnh nhất trong 4 năm, bốc hơi hơn 350 tỷ USD vốn hóa.",
-      "transmission_mechanism": "Tâm lý rủi ro trên thị trường tài sản toàn cầu thay đổi có thể ảnh hưởng gián tiếp đến khẩu vị rủi ro của nhà đầu tư cá nhân trên thị trường chứng khoán nội địa.",
-      "beneficiaries": [],
-      "pressured_sectors": [
-        "Chứng khoán"
+      "event_summary": "Bitcoin vừa hoàn tất tháng giảm giá nhất trong bốn năm qua, với hơn 350 tỷ USD giá trị thị trường của đồng tiền số lớn nhất thế giới \"bốc hơi\" trong tháng 11...",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
+      "beneficiaries": [
+        "Xuất khẩu Dệt may/Thủy sản"
       ],
-      "expected_lag": "Ngay lập tức",
-      "watch_confirmation": "Dòng tiền giao dịch của nhà đầu tư cá nhân tại thị trường trong nước."
+      "pressured_sectors": [
+        "Hàng không",
+        "Ngân hàng"
+      ],
+      "expected_lag": "1–2 quý",
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N008",
-      "title": "Mỹ cảnh báo doanh nghiệp về rủi ro khi hoạt động tại Trung Quốc",
+      "title": "Washington cảnh báo doanh nghiệp Mỹ về rủi ro khi làm ăn với Trung Quốc",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/washington-canh-bao-doanh-nghiep-my-ve-rui-ro-khi-lam-an-voi-trung-quoc.htm",
       "published_at": "Tue, 01 Dec 2026 03:10:29 GMT",
       "category": "geopolitics",
-      "impact": "high",
-      "event_summary": "Chính quyền Mỹ đưa ra cảnh báo chính thức đối với các doanh nghiệp nước này khi giao thương và đầu tư tại Trung Quốc.",
-      "transmission_mechanism": "Làm gia tăng rủi ro chiến tranh thương mại, thúc đẩy nhanh hơn xu hướng dịch chuyển chuỗi cung ứng khỏi Trung Quốc sang các nước ASEAN, trong đó có Việt Nam.",
+      "impact": "medium",
+      "event_summary": "Ngày thứ Hai (30/11), chính quyền Tổng thống Mỹ Donald Trump cảnh báo các doanh nghiệp và cá nhân Mỹ có hoạt động kinh doanh tại Trung Quốc sẽ đối mặt với rủi ro pháp lý, quản lý và vận hành cao hơn trong thời gian tới…",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Cảng biển/Logistics",
         "Bất động sản"
       ],
-      "pressured_sectors": [],
+      "pressured_sectors": [
+        "Xuất khẩu Dệt may/Thủy sản",
+        "Cảng biển/Logistics"
+      ],
       "expected_lag": "1–2 quý",
-      "watch_confirmation": "Dòng vốn FDI đăng ký và giải ngân vào lĩnh vực sản xuất."
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
+    },
+    {
+      "news_id": "N009",
+      "title": "Ngân hàng Hong Leong Việt Nam chính thức bổ nhiệm ông Soon Su Long làm Tổng giám đốc",
+      "source": "VnEconomy",
+      "link": "https://vneconomy.vn/ngan-hang-hong-leong-viet-nam-chinh-thuc-bo-nhiem-ong-soon-su-long-lam-tong-giam-doc.htm",
+      "published_at": "Tue, 01 Dec 2026 01:00:00 GMT",
+      "category": "monetary",
+      "impact": "medium",
+      "event_summary": "Ngân hàng Hong Leong Việt Nam (“HLB Việt Nam” hoặc “Ngân hàng”) tại Tp.HCM, ngày 1/12/2026, công bố việc bổ nhiệm chính thức ông Soon Su Long giữ chức vụ Tổng giám đốc kể từ ngày 26/11/2026.",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
+      "beneficiaries": [
+        "Ngân hàng",
+        "Chứng khoán"
+      ],
+      "pressured_sectors": [
+        "Bảo hiểm"
+      ],
+      "expected_lag": "1–2 quý",
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N010",
-      "title": "Chênh lệch tỷ giá USD tự do và ngân hàng nới rộng trong tháng 11",
+      "title": "Chênh lệch giá USD giữa thị trường tự do và ngân hàng nới rộng trong tháng 11",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/chenh-lech-gia-usd-giua-thi-truong-tu-do-va-ngan-hang-noi-rong-trong-thang-11.htm",
       "published_at": "Tue, 01 Dec 2026 00:36:36 GMT",
-      "category": "fx",
-      "impact": "high",
-      "event_summary": "Giá mua bán USD tự do tăng mạnh hơn đáng kể so với tỷ giá niêm yết tại các ngân hàng thương mại trong tháng qua.",
-      "transmission_mechanism": "Áp lực tỷ giá phi chính thức tăng cao có thể tạo sức ép tâm lý lên thị trường ngoại hối chính thức và chi phí nhập khẩu nguyên vật liệu.",
-      "beneficiaries": [],
+      "category": "monetary",
+      "impact": "medium",
+      "event_summary": "Trong tháng 11/2026, giá mua và giá bán USD trên thị trường tự do tăng lần lượt 1,41% và 1,54%, gấp khoảng 9 - 10 lần tốc độ tăng tại ngân hàng thương mại. Chênh lệch tỷ giá giữa hai thị trường nới rộng nhanh chóng, lên tới 840 đồng/USD ở c",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
+      "beneficiaries": [
+        "Ngân hàng",
+        "Chứng khoán"
+      ],
       "pressured_sectors": [
-        "Xuất khẩu Dệt may/Thủy sản",
-        "Hàng không"
+        "Bảo hiểm"
       ],
-      "expected_lag": "Ngay lập tức",
-      "watch_confirmation": "Biến động chỉ số DXY (hiện ở mức 104.18 điểm) và tỷ giá bán VCB (26,170 VND)."
-    },
-    {
-      "news_id": "N021",
-      "title": "Ngành thuế siết chặt quản lý dữ liệu thương mại điện tử với hơn 14 tỷ giao dịch",
-      "source": "CafeF",
-      "link": "https://cafef.vn/14-ty-giao-dich-trong-kho-du-lieu-nganh-thue-het-thoi-giau-doanh-thu-188261201155807467.chn",
-      "published_at": "Tue, 01 Dec 26 18:12:00 +0700",
-      "category": "policy",
-      "impact": "medium",
-      "event_summary": "Cơ quan thuế đã xây dựng kho dữ liệu lớn kết nối hơn 14 tỷ giao dịch thương mại điện tử để minh bạch hóa doanh thu.",
-      "transmission_mechanism": "Siết chặt quản lý thuế giúp tăng thu ngân sách nhà nước, đồng thời tạo môi trường cạnh tranh công bằng hơn cho các doanh nghiệp bán lẻ truyền thống.",
-      "beneficiaries": [
-        "Bán lẻ"
-      ],
-      "pressured_sectors": [],
       "expected_lag": "1–2 quý",
-      "watch_confirmation": "Số thu từ khu vực thương mại điện tử và dịch vụ số."
-    },
-    {
-      "news_id": "N024",
-      "title": "Hà Nội ghi nhận thu ngân sách vượt dự toán sau 11 tháng",
-      "source": "CafeF",
-      "link": "https://cafef.vn/ha-noi-vuot-du-toan-thu-ngan-sach-sau-11-thang-188261201161347764.chn",
-      "published_at": "Tue, 01 Dec 26 17:30:00 +0700",
-      "category": "policy",
-      "impact": "medium",
-      "event_summary": "Hà Nội đạt kết quả thu ngân sách khả quan, trong đó khu vực công thương nghiệp ngoài nhà nước tăng trưởng 27.2% so với dự toán.",
-      "transmission_mechanism": "Sức khỏe tài chính của khu vực doanh nghiệp ngoài nhà nước cải thiện tích cực, tạo nền tảng cho đầu tư mở rộng sản xuất kinh doanh.",
-      "beneficiaries": [
-        "Bất động sản",
-        "Xây dựng/Đầu tư công"
-      ],
-      "pressured_sectors": [],
-      "expected_lag": "1–2 quý",
-      "watch_confirmation": "Tăng trưởng tín dụng chung (hiện đạt 12.8% YTD)."
-    },
-    {
-      "news_id": "N031",
-      "title": "Moody's nâng xếp hạng tín nhiệm của VPBank lên Ba2",
-      "source": "CafeF",
-      "link": "https://cafef.vn/moodys-nang-xep-hang-tin-nhiem-cua-vpbank-len-ba2-cung-co-vi-the-tren-thi-truong-tai-chinh-quoc-te-188261201171934818.chn",
-      "published_at": "Tue, 01 Dec 26 18:00:00 +0700",
-      "category": "monetary",
-      "impact": "medium",
-      "event_summary": "Tổ chức xếp hạng Moody's chính thức nâng xếp hạng tín nhiệm của VPBank lên mức Ba2 với triển vọng Ổn định.",
-      "transmission_mechanism": "Cải thiện uy tín quốc tế của ngân hàng, giúp giảm chi phí huy động vốn trên thị trường quốc tế và tăng khả năng tiếp cận các hạn mức tín dụng ngoại tệ.",
-      "beneficiaries": [
-        "Ngân hàng"
-      ],
-      "pressured_sectors": [],
-      "expected_lag": "1–2 quý",
-      "watch_confirmation": "Chi phí vốn ngoại tệ và các đợt phát hành trái phiếu quốc tế sắp tới."
-    },
-    {
-      "news_id": "N032",
-      "title": "SeABank đón nhận mức xếp hạng tín nhiệm mới từ Moody's",
-      "source": "CafeF",
-      "link": "https://cafef.vn/seabank-duoc-moodys-nang-xep-hang-tien-gui-dai-han-va-nha-phat-hanh-len-ba2-trien-vong-on-dinh-188261201164027358.chn",
-      "published_at": "Tue, 01 Dec 26 17:00:00 +0700",
-      "category": "monetary",
-      "impact": "medium",
-      "event_summary": "Moody's nâng xếp hạng Tiền gửi dài hạn và Nhà phát hành của SeABank lên mức Ba2 với triển vọng Ổn định.",
-      "transmission_mechanism": "Nâng cao năng lực tài chính và củng cố niềm tin của khách hàng, nhà đầu tư đối với nền tảng bảng cân đối kế toán của ngân hàng.",
-      "beneficiaries": [
-        "Ngân hàng"
-      ],
-      "pressured_sectors": [],
-      "expected_lag": "1–2 quý",
-      "watch_confirmation": "Tăng trưởng huy động vốn và mở rộng tín dụng của ngân hàng."
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     }
   ],
   "meta": {
@@ -4439,9 +4452,9 @@
       "sources_ok": 11,
       "sources_total": 13
     },
-    "ai_status": "FALLBACK",
-    "ai_model": "gemini-3.5-flash-lite",
-    "ai_input_hash": "5ae7cf3b9834bbfc511acd0a600db00986d75861501dcbb8a809ec3aaf414d06",
+    "ai_status": "RULE_BASED_FALLBACK",
+    "ai_model": "rule_engine",
+    "ai_input_hash": "ef2358e576b05fcab337c96a47f62f50a2bec4285e7198b48ce980a823e26cc7",
     "factor_coverage": {
       "valid": 17,
       "total": 18,
