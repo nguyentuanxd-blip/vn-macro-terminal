@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0a0f1c" />
+  <title>VN Macro Terminal — Vĩ mô & Ma trận Truyền dẫn</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0f1c;
+      --bg-elev: #111827;
+      --bg-card: #151e31;
+      --bg-hover: #1c2840;
+      --border: #24324c;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --yellow: #f59e0b;
+      --yellow-soft: rgba(245, 158, 11, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --purple: #a78bfa;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #13203b 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 15, 28, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .updated-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    /* Tabs */
+    .tabs-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-wrap::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 40px;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: #3b4f73; }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brief-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(37, 99, 235, 0.06));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .brief-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .brief-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .brief-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { color: var(--text); border-color: #475569; }
+    .chip.active {
+      background: var(--accent);
+      color: #08101f;
+      border-color: var(--accent);
+    }
+
+    /* Indicator Grid */
+    .indicator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .ind-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ind-card:hover {
+      transform: translateY(-2px);
+      border-color: #3b527a;
+    }
+
+    .ind-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ind-pillar {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+
+    .ind-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .signal-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .sig-green { background: var(--green-soft); color: #34d399; }
+    .sig-green .signal-dot { background: var(--green); }
+    .sig-yellow { background: var(--yellow-soft); color: #fbbf24; }
+    .sig-yellow .signal-dot { background: var(--yellow); }
+    .sig-red { background: var(--red-soft); color: #f87171; }
+    .sig-red .signal-dot { background: var(--red); }
+
+    .ind-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ind-value {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .ind-unit {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .chg-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+    }
+    .chg-up { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .chg-down { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+
+    .ind-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .ind-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.18);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .src-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+    }
+    .src-link:hover { background: rgba(56, 189, 248, 0.25); text-decoration: none; }
+
+    /* Tab 2: Matrix Layout */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .matrix-grid { grid-template-columns: 1fr; }
+    }
+
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .slider-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .slider-label { font-size: 13.5px; font-weight: 700; }
+    .slider-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .slider-desc {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 460px;
+      width: 100%;
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    /* Tab 3: Cycle Clock */
+    .cycle-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .cycle-layout { grid-template-columns: 1fr; }
+    }
+
+    .clock-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .clock-svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      user-select: none;
+    }
+
+    .quad {
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .quad:hover { opacity: 0.92; }
+
+    .phase-detail-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .phase-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Tab 4: News Cards */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+
+    .news-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-high { background: var(--red-soft); color: #f87171; }
+    .badge-medium { background: var(--yellow-soft); color: #fbbf24; }
+    .badge-cat { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+
+    .news-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.4;
+    }
+
+    .news-summary {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .sector-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sector-chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .news-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">VN</div>
+        <div>
+          <h1>VN Macro Terminal</h1>
+          <div class="brand-sub">Vĩ mô & Ma trận Truyền dẫn Thị trường Việt Nam</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div class="updated-pill">
+          <span class="live-dot"></span>
+          <span>Cập nhật: <strong id="updatedAtText">Đang tải...</strong></span>
+        </div>
+        <button class="btn btn-primary" id="refreshBtn" type="button">↻ Làm mới dữ liệu</button>
+      </div>
+    </div>
+    <nav class="tabs-wrap" role="tablist">
+      <button class="tab-btn active" data-tab="tab-macro" role="tab">1. Vĩ mô & Hàng hóa</button>
+      <button class="tab-btn" data-tab="tab-matrix" role="tab">2. Ma trận Truyền dẫn</button>
+      <button class="tab-btn" data-tab="tab-cycle" role="tab">3. Chu kỳ Kinh tế & Hàng hóa</button>
+      <button class="tab-btn" data-tab="tab-news" role="tab">4. Tin tức & Chính sách</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: VĨ MÔ & HÀNG HÓA -->
+    <section id="tab-macro" class="tab-panel active">
+      <div class="card brief-box">
+        <div class="card-header">
+          <div class="card-title">⚡ Tóm tắt nhanh hôm nay</div>
+          <span id="metaStatus" style="font-size:12px;color:var(--text-muted)"></span>
+        </div>
+        <ul class="brief-list" id="dailyBriefList"></ul>
+      </div>
+
+      <div class="filter-bar" id="pillarFilters"></div>
+      <div class="indicator-grid" id="indicatorGrid"></div>
+    </section>
+
+    <!-- TAB 2: MA TRẬN TRUYỀN DẪN -->
+    <section id="tab-matrix" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎛️ Kịch bản nhanh & Biến số Vĩ mô</div>
+          <button class="btn" id="resetTodayBtn" type="button">↺ Về thực tế hôm nay</button>
+        </div>
+        <div class="scenario-bar" id="scenarioBar"></div>
+        <div class="matrix-grid">
+          <div id="slidersContainer"></div>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:10px;color:#e2e8f0">
+              Xếp hạng Macro Score — 14 Nhóm ngành Việt Nam (-10 đến +10)
+            </div>
+            <div class="chart-box">
+              <canvas id="sectorChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">💼 Đánh giá 5 Kênh đầu tư theo Kịch bản hiện tại</div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Kênh đầu tư</th>
+                <th>Điểm hấp dẫn</th>
+                <th>Trạng thái</th>
+                <th>Luận điểm truyền dẫn chính</th>
+              </tr>
+            </thead>
+            <tbody id="channelsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHU KỲ KINH TẾ & HÀNG HÓA -->
+    <section id="tab-cycle" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧭 Đồng hồ Chu kỳ Kinh tế Việt Nam (4 Pha)</div>
+          <span style="font-size:12px;color:var(--text-muted)">Chạm vào từng pha để xem nhóm ngành dẫn dắt</span>
+        </div>
+        <div class="cycle-layout">
+          <div class="clock-wrap">
+            <svg class="clock-svg" viewBox="0 0 320 320" aria-label="Đồng hồ chu kỳ kinh tế 4 pha">
+              <!-- Q1: Recovery (Top-Left) -->
+              <g class="quad" data-phase="recovery" id="quad-recovery">
+                <path d="M160,160 L160,20 A140,140 0 0,0 20,160 Z" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2" />
+                <text x="95" y="96" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="700">1. PHỤC HỒI</text>
+                <text x="95" y="114" text-anchor="middle" fill="#94a3b8" font-size="11">Recovery</text>
+              </g>
+              <!-- Q2: Expansion (Top-Right) -->
+              <g class="quad" data-phase="expansion" id="quad-expansion">
+                <path d="M160,160 L300,160 A140,140 0 0,0 160,20 Z" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="2" />
+                <text x="225" y="96" text-anchor="middle" fill="#d1fae5" font-size="13" font-weight="700">2. MỞ RỘNG</text>
+                <text x="225" y="114" text-anchor="middle" fill="#94a3b8" font-size="11">Expansion</text>
+              </g>
+              <!-- Q3: Slowdown (Bottom-Right) -->
+              <g class="quad" data-phase="slowdown" id="quad-slowdown">
+                <path d="M160,160 L160,300 A140,140 0 0,0 300,160 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="2" />
+                <text x="225" y="218" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="700">3. GIẢM TỐC</text>
+                <text x="225" y="236" text-anchor="middle" fill="#94a3b8" font-size="11">Slowdown</text>
+              </g>
+              <!-- Q4: Contraction (Bottom-Left) -->
+              <g class="quad" data-phase="contraction" id="quad-contraction">
+                <path d="M160,160 L20,160 A140,140 0 0,0 160,300 Z" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444" stroke-width="2" />
+                <text x="95" y="218" text-anchor="middle" fill="#fee2e2" font-size="13" font-weight="700">4. THU HẸP</text>
+                <text x="95" y="236" text-anchor="middle" fill="#94a3b8" font-size="11">Contraction</text>
+              </g>
+              <!-- Center Hub -->
+              <circle cx="160" cy="160" r="44" fill="#0a0f1c" stroke="#334155" stroke-width="2" />
+              <text x="160" y="156" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">CHU KỲ VN</text>
+              <text x="160" y="173" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800" id="clockCenterLabel">MỞ RỘNG</text>
+            </svg>
+          </div>
+          <div class="phase-detail-box" id="phaseDetailBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🛢️ Khung Định vị Chu kỳ Hàng hóa</div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm hàng hóa</th>
+                <th>Pha chu kỳ</th>
+                <th>Xu hướng</th>
+                <th>Chỉ báo hiện tại</th>
+                <th>Tác động doanh nghiệp VN</th>
+              </tr>
+            </thead>
+            <tbody id="commoditiesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TIN TỨC & CHÍNH SÁCH -->
+    <section id="tab-news" class="tab-panel">
+      <div class="card" style="padding:14px 16px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+          <div class="filter-bar" id="newsCatFilters" style="margin-bottom:0"></div>
+          <div class="filter-bar" id="newsImpactFilters" style="margin-bottom:0"></div>
+        </div>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <div class="footer-note">
+      VN Macro Terminal • Tự động cập nhật qua GitHub Actions (07:30, 12:00, 16:00 T2–T6) • Dữ liệu phục vụ tham khảo nghiên cứu vĩ mô.
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // EMBEDDED FALLBACK DATA (when opened locally without HTTP server)
+    // =========================================================================
+    const FALLBACK_DATA = {
+      updated_at: "Dữ liệu mẫu cục bộ",
+      daily_brief: [
+        "Đang hiển thị dữ liệu mẫu tích hợp sẵn. Khi chạy trên GitHub Pages hoặc HTTP server, hệ thống tự động tải data/macro_latest.json.",
+        "Lãi suất điều hành NHNN duy trì ổn định, hỗ trợ tăng trưởng tín dụng và đầu tư công.",
+        "Theo dõi sát biến động DXY, US10Y và tỷ giá USD/VND để đánh giá áp lực thanh khoản liên ngân hàng."
+      ],
+      cycle_phase: "expansion",
+      cycle_reason: "PMI sản xuất giữ trên ngưỡng mở rộng, lạm phát CPI trong tầm kiểm soát và giải ngân đầu tư công tích cực.",
+      matrix_inputs: { vn_rate: 0, dxy_fx: 0, oil_brent: 0, china_hrc: 0, public_inv: 1, us_tariff: 0 },
+      indicators: [
+        { id: "vn_interbank_on", name: "Lãi suất Liên ngân hàng ON", pillar: "monetary", value: "4.10", unit: "%", change_text: "+0.05%", signal: "yellow", note: "Thanh khoản hệ thống ổn định", source_name: "NHNN", source_url: "https://www.sbv.gov.vn/" },
+        { id: "usd_vnd_vcb", name: "Tỷ giá bán USD/VND (VCB)", pillar: "fx", value: "25,450", unit: "VND", change_text: "+0.00%", signal: "yellow", note: "Cần theo dõi sát diễn biến DXY", source_name: "Vietcombank", source_url: "https://portal.vietcombank.com.vn/" },
+        { id: "dxy", name: "Chỉ số DXY (USD Index)", pillar: "fx", value: "104.20", unit: "điểm", change_text: "-0.18%", signal: "yellow", note: "Áp lực tỷ giá mức trung bình", source_name: "Yahoo Finance", source_url: "https://finance.yahoo.com/quote/DX-Y.NYB/" },
+        { id: "vn_pmi", name: "PMI Sản xuất Việt Nam", pillar: "real_macro", value: "51.2", unit: "điểm", change_text: "+0.4", signal: "green", note: "Khu vực sản xuất tiếp tục mở rộng", source_name: "S&P Global", source_url: "https://www.pmi.spglobal.com/" },
+        { id: "vn_refinancing_rate", name: "Lãi suất Tái cấp vốn NHNN", pillar: "policy", value: "4.50", unit: "%", change_text: "Ổn định", signal: "green", note: "Chính sách tiền tệ hỗ trợ tăng trưởng", source_name: "NHNN", source_url: "https://www.sbv.gov.vn/" },
+        { id: "brent", name: "Dầu thô Brent", pillar: "commodity", value: "74.50", unit: "USD/thùng", change_text: "+0.65%", signal: "green", note: "Vùng giá cân bằng, giảm áp lực lạm phát", source_name: "Yahoo Finance", source_url: "https://finance.yahoo.com/quote/BZ=F/" },
+        { id: "us10y", name: "Lợi suất TPCP Mỹ 10Y", pillar: "international", value: "4.25", unit: "%", change_text: "-0.04%", signal: "yellow", note: "Mặt bằng lãi suất USD trung tính", source_name: "Yahoo Finance", source_url: "https://finance.yahoo.com/quote/%5ETNX/" }
+      ],
+      commodities_cycle: [
+        { group: "Thép / Quặng / Than cốc", phase: "Tích lũy / Phục hồi", trend: "sideways", key_metrics: "HRC ~505 USD/t, Quặng 62% ~101 USD/t", vn_impact: "HPG, HSG, NKG hưởng lợi khi biên gộp phục hồi." },
+        { group: "Dầu khí", phase: "Cân bằng", trend: "sideways", key_metrics: "Brent ~74.5 USD/thùng", vn_impact: "PVD, PVS duy trì backlog khoan ổn định." },
+        { group: "Phân bón", phase: "Ổn định", trend: "sideways", key_metrics: "Ure thế giới đi ngang", vn_impact: "DPM, DCM duy trì biên lợi nhuận ổn định." },
+        { group: "Vận tải biển", phase: "Phân hóa", trend: "sideways", key_metrics: "WCI & BDI biến động theo mùa", vn_impact: "HAH, GMD nhạy cảm giá cước và sản lượng cảng." },
+        { group: "Nông sản / Ngô", phase: "Vùng thấp", trend: "down", key_metrics: "Ngô CBOT vùng thấp", vn_impact: "Giảm chi phí đầu vào cho DBC, BAF." }
+      ],
+      news: [
+        { title: "NHNN điều tiết linh hoạt thanh khoản hệ thống qua kênh OMO", source: "VnEconomy", link: "https://vneconomy.vn/", published: "Hôm nay", category: "monetary", impact: "high", summary: "NHNN duy trì bơm/hút nhịp nhàng giúp lãi suất liên ngân hàng ổn định. Cơ chế này giảm áp lực chi phí vốn cho khối Ngân hàng và hỗ trợ thanh khoản Chứng khoán.", sectors: ["Ngân hàng", "Chứng khoán"] }
+      ],
+      meta: { layer1_status: "fallback", layer2_count: 0, layer3a_mode: "fallback", layer3b_status: "fallback" }
+    };
+
+    // =========================================================================
+    // CONSTANTS & MODELS
+    // =========================================================================
+    const PILLARS = [
+      { id: "all", label: "Tất cả" },
+      { id: "monetary", label: "Tiền tệ & Lãi suất" },
+      { id: "fx", label: "Tỷ giá & Ngoại hối" },
+      { id: "real_macro", label: "Vĩ mô thực" },
+      { id: "policy", label: "Chính sách" },
+      { id: "commodity", label: "Hàng hóa" },
+      { id: "international", label: "Quốc tế" }
+    ];
+
+    const PILLAR_LABELS = Object.fromEntries(PILLARS.map(p => [p.id, p.label]));
+
+    const MATRIX_VARS = [
+      { key: "vn_rate", label: "Lãi suất VN (OMO / Điều hành)", left: "Nới lỏng mạnh (-2)", right: "Thắt chặt mạnh (+2)" },
+      { key: "dxy_fx", label: "DXY & Tỷ giá USD/VND", left: "USD yếu / VND mạnh (-2)", right: "USD mạnh / Áp lực FX (+2)" },
+      { key: "oil_brent", label: "Giá Dầu Brent", left: "Giảm sâu (-2)", right: "Tăng sốc (+2)" },
+      { key: "china_hrc", label: "Giá Thép HRC / Cầu Trung Quốc", left: "Suy yếu sâu (-2)", right: "Phục hồi mạnh (+2)" },
+      { key: "public_inv", label: "Giải ngân Đầu tư công VN", left: "Chậm trễ (-2)", right: "Đẩy mạnh (+2)" },
+      { key: "us_tariff", label: "Rủi ro Thuế quan Mỹ", left: "Hạ nhiệt (-2)", right: "Căng thẳng cao (+2)" }
+    ];
+
+    const SCENARIOS = [
+      { name: "Nới lỏng & Tăng trưởng", values: { vn_rate: -2, dxy_fx: -1, oil_brent: -1, china_hrc: 1, public_inv: 2, us_tariff: -1 } },
+      { name: "Cú sốc Tỷ giá & Lãi suất", values: { vn_rate: 2, dxy_fx: 2, oil_brent: 1, china_hrc: -1, public_inv: 0, us_tariff: 1 } },
+      { name: "Cú sốc Dầu & Lạm phát", values: { vn_rate: 1, dxy_fx: 1, oil_brent: 2, china_hrc: 0, public_inv: 0, us_tariff: 0 } },
+      { name: "Thuế quan Mỹ căng thẳng", values: { vn_rate: 0, dxy_fx: 2, oil_brent: -1, china_hrc: -2, public_inv: 1, us_tariff: 2 } },
+      { name: "TQ Kích thích & ĐTC", values: { vn_rate: -1, dxy_fx: -1, oil_brent: 1, china_hrc: 2, public_inv: 2, us_tariff: 0 } }
+    ];
+
+    // Transmission weights for 14 VN sectors: [vn_rate, dxy_fx, oil_brent, china_hrc, public_inv, us_tariff]
+    const SECTOR_WEIGHTS = [
+      { name: "Ngân hàng",                 w: [-1.4, -1.0, -0.3,  0.4,  1.2, -0.6] },
+      { name: "Chứng khoán",               w: [-2.2, -1.3, -0.4,  0.5,  0.8, -0.8] },
+      { name: "BĐS",                       w: [-2.5, -0.8, -0.3,  0.4,  1.3, -0.3] },
+      { name: "Thép",                      w: [-0.8, -0.4, -0.4,  2.6,  1.8, -1.1] },
+      { name: "Dầu khí",                   w: [-0.2,  0.5,  2.8,  0.4,  0.4, -0.2] },
+      { name: "Phân bón/Hóa chất",         w: [-0.3,  0.3,  1.4,  0.9,  0.2, -0.3] },
+      { name: "Cảng biển/Logistics",       w: [-0.4,  0.5, -0.8,  0.8,  1.0, -1.8] },
+      { name: "Xuất khẩu Dệt may/Thủy sản",w: [-0.3,  1.2, -0.5,  0.3,  0.1, -2.5] },
+      { name: "CNTT",                      w: [-0.6,  0.8,  0.0,  0.2,  0.5, -0.4] },
+      { name: "Xây dựng/Đầu tư công",      w: [-1.1, -0.4, -0.6, -0.4,  2.8, -0.2] },
+      { name: "Bán lẻ",                    w: [-1.5, -0.7, -0.7,  0.3,  0.9, -0.5] },
+      { name: "Điện/Nước",                 w: [-0.7, -0.8, -0.8,  0.2,  0.8, -0.1] },
+      { name: "Hàng không",                w: [-0.8, -1.5, -2.3,  0.2,  0.4, -0.3] },
+      { name: "Bảo hiểm",                  w: [ 2.2,  0.3,  0.0,  0.0,  0.2,  0.0] }
+    ];
+
+    const CHANNEL_MODELS = [
+      {
+        name: "Cổ phiếu (VN-Index)",
+        w: [-1.8, -1.2, -0.4, 0.7, 1.3, -1.2],
+        pos: "Lãi suất thấp, đầu tư công mạnh và tỷ giá êm giúp mở rộng định giá P/E.",
+        neg: "Áp lực lãi suất/tỷ giá hoặc rủi ro thuế quan thu hẹp dòng tiền rủi ro."
+      },
+      {
+        name: "Vàng",
+        w: [-0.5, 0.7, 1.1, 0.0, 0.0, 1.4],
+        pos: "Hưởng lợi mạnh khi rủi ro địa chính trị, thuế quan hoặc lạm phát năng lượng tăng.",
+        neg: "Kém hấp dẫn tương đối khi vĩ mô ổn định và dòng tiền ưu tiên tài sản tăng trưởng."
+      },
+      {
+        name: "USD / Ngoại tệ",
+        w: [0.4, 2.5, 0.4, -0.4, -0.2, 1.2],
+        pos: "Hấp dẫn phòng thủ khi DXY tăng mạnh, chênh lệch lãi suất USD-VND rộng hoặc căng thẳng thương mại.",
+        neg: "Hiệu suất thấp khi USD suy yếu và dòng vốn ngoại quay lại Việt Nam."
+      },
+      {
+        name: "Bất động sản",
+        w: [-2.4, -0.7, -0.3, 0.4, 1.6, -0.3],
+        pos: "Lãi suất cho vay thấp kết hợp hạ tầng đầu tư công thúc đẩy thanh khoản BĐS.",
+        neg: "Chi phí vốn vay cao làm chậm lực cầu mua ở thực và đầu tư."
+      },
+      {
+        name: "Tiền gửi / Trái phiếu",
+        w: [2.3, 0.8, 0.3, -0.3, -0.2, 0.6],
+        pos: "Lãi suất huy động tăng nâng sức hấp dẫn phòng thủ và bảo toàn vốn.",
+        neg: "Lãi suất thực thấp khiến dòng tiền có xu hướng dịch chuyển sang kênh rủi ro."
+      }
+    ];
+
+    const CYCLE_INFO = {
+      recovery: {
+        title: "Pha 1 — Phục hồi (Recovery)",
+        short: "PHỤC HỒI",
+        color: "#38bdf8",
+        bg: "rgba(56, 189, 248, 0.16)",
+        traits: "Tăng trưởng bắt đầu tạo đáy đi lên, lạm phát thấp, NHNN duy trì chính sách tiền tệ nới lỏng.",
+        leaders: "Chứng khoán, Ngân hàng, Bất động sản, Xây dựng & Đầu tư công, Bán lẻ."
+      },
+      expansion: {
+        title: "Pha 2 — Mở rộng (Expansion)",
+        short: "MỞ RỘNG",
+        color: "#10b981",
+        bg: "rgba(16, 185, 129, 0.16)",
+        traits: "PMI > 50, tín dụng và lợi nhuận doanh nghiệp tăng tốc, lạm phát tăng nhẹ trong tầm kiểm soát.",
+        leaders: "Ngân hàng, Thép/Vật liệu, CNTT, Cảng biển/Logistics, Bán lẻ, Xuất khẩu."
+      },
+      slowdown: {
+        title: "Pha 3 — Giảm tốc (Slowdown)",
+        short: "GIẢM TỐC",
+        color: "#f59e0b",
+        bg: "rgba(245, 158, 11, 0.16)",
+        traits: "Tăng trưởng đạt đỉnh và chững lại, lạm phát & áp lực tỷ giá cao buộc chính sách tiền tệ thận trọng hơn.",
+        leaders: "Dầu khí, Phân bón/Hóa chất, Bảo hiểm, Điện/Nước, Vàng & Tiền mặt."
+      },
+      contraction: {
+        title: "Pha 4 — Thu hẹp (Contraction)",
+        short: "THU HẸP",
+        color: "#ef4444",
+        bg: "rgba(239, 68, 68, 0.16)",
+        traits: "Cầu suy yếu, PMI < 50, doanh nghiệp cắt giảm tồn kho; kỳ vọng chính sách đảo chiều sang hỗ trợ.",
+        leaders: "Điện/Nước, Bảo hiểm, Trái phiếu chính phủ, Tiền gửi, Vàng."
+      }
+    };
+
+    const NEWS_CATS = [
+      { id: "all", label: "Tất cả chuyên mục" },
+      { id: "monetary", label: "Tiền tệ" },
+      { id: "fx", label: "Tỷ giá" },
+      { id: "policy", label: "Chính sách" },
+      { id: "commodity", label: "Hàng hóa" },
+      { id: "geopolitics", label: "Địa chính trị" }
+    ];
+    const NEWS_CAT_LABELS = Object.fromEntries(NEWS_CATS.map(c => [c.id, c.label]));
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let appData = FALLBACK_DATA;
+    let activePillar = "all";
+    let activeNewsCat = "all";
+    let activeNewsImpact = "all";
+    let selectedClockPhase = "expansion";
+    let matrixState = { vn_rate: 0, dxy_fx: 0, oil_brent: 0, china_hrc: 0, public_inv: 1, us_tariff: 0 };
+    let sectorChart = null;
+
+    // =========================================================================
+    // DATA LOADING
+    // =========================================================================
+    async function loadMacroData() {
+      const btn = document.getElementById("refreshBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang tải...";
+      try {
+        const res = await fetch(`./data/macro_latest.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json && typeof json === "object") {
+          appData = json;
+        }
+      } catch (err) {
+        console.warn("Không tải được macro_latest.json, dùng dữ liệu mẫu tích hợp:", err);
+        appData = FALLBACK_DATA;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "↻ Làm mới dữ liệu";
+      }
+
+      matrixState = {
+        vn_rate: Number(appData.matrix_inputs?.vn_rate ?? 0),
+        dxy_fx: Number(appData.matrix_inputs?.dxy_fx ?? 0),
+        oil_brent: Number(appData.matrix_inputs?.oil_brent ?? 0),
+        china_hrc: Number(appData.matrix_inputs?.china_hrc ?? 0),
+        public_inv: Number(appData.matrix_inputs?.public_inv ?? 0),
+        us_tariff: Number(appData.matrix_inputs?.us_tariff ?? 0)
+      };
+      selectedClockPhase = appData.cycle_phase || "expansion";
+
+      renderAll();
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderAll() {
+      document.getElementById("updatedAtText").textContent = appData.updated_at || "N/A";
+      const meta = appData.meta || {};
+      document.getElementById("metaStatus").textContent =
+        `L1: ${meta.layer1_status || "ok"} • RSS: ${meta.layer2_count ?? 0} tin • AI: ${meta.layer3a_mode || "ok"}`;
+
+      renderDailyBrief();
+      renderPillarFilters();
+      renderIndicators();
+      renderScenarios();
+      renderSliders();
+      updateMatrixOutputs();
+      renderClock(selectedClockPhase);
+      renderCommoditiesTable();
+      renderNewsFilters();
+      renderNews();
+    }
+
+    function renderDailyBrief() {
+      const list = document.getElementById("dailyBriefList");
+      const bullets = Array.isArray(appData.daily_brief) && appData.daily_brief.length
+        ? appData.daily_brief
+        : ["Chưa có tóm tắt điều hành."];
+      list.innerHTML = bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("");
+    }
+
+    function renderPillarFilters() {
+      const bar = document.getElementById("pillarFilters");
+      bar.innerHTML = PILLARS.map(p => `
+        <button class="chip ${activePillar === p.id ? "active" : ""}" data-pillar="${p.id}" type="button">
+          ${p.label}
+        </button>
+      `).join("");
+      bar.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activePillar = btn.dataset.pillar;
+          renderPillarFilters();
+          renderIndicators();
+        });
+      });
+    }
+
+    function renderIndicators() {
+      const grid = document.getElementById("indicatorGrid");
+      const items = (appData.indicators || []).filter(ind =>
+        activePillar === "all" || ind.pillar === activePillar
+      );
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state">Chưa có chỉ báo thuộc trụ cột này.</div>`;
+        return;
+      }
+
+      const sigText = { green: "Tích cực", yellow: "Theo dõi", red: "Cảnh báo" };
+      grid.innerHTML = items.map(ind => {
+        const sig = ["green", "yellow", "red"].includes(ind.signal) ? ind.signal : "yellow";
+        const chgText = ind.change_text || "—";
+        const chgClass = chgText.startsWith("+") && !chgText.startsWith("+0.00")
+          ? "chg-up"
+          : (chgText.startsWith("-") ? "chg-down" : "");
+        const srcUrl = ind.source_url || "#";
+        const unitText = (ind.unit && !String(ind.value || "").toLowerCase().includes(String(ind.unit).toLowerCase())) ? ind.unit : "";
+        return `
+          <article class="ind-card">
+            <div>
+              <div class="ind-top">
+                <div>
+                  <div class="ind-pillar">${escapeHtml(PILLAR_LABELS[ind.pillar] || ind.pillar)}</div>
+                  <div class="ind-name">${escapeHtml(ind.name)}</div>
+                </div>
+                <span class="signal-pill sig-${sig}">
+                  <span class="signal-dot"></span>${sigText[sig]}
+                </span>
+              </div>
+              <div class="ind-val-row" style="margin-top:10px">
+                <div>
+                  <span class="ind-value">${escapeHtml(ind.value)}</span>
+                  <span class="ind-unit">${escapeHtml(unitText)}</span>
+                </div>
+                <span class="chg-badge ${chgClass}">${escapeHtml(chgText)}</span>
+              </div>
+              <p class="ind-note" style="margin-top:8px">${escapeHtml(ind.note || "")}</p>
+            </div>
+            <div class="ind-footer">
+              <span>${escapeHtml(ind.source_name || "Nguồn chính thống")}</span>
+              <a class="src-link" href="${escapeAttr(srcUrl)}" target="_blank" rel="noopener noreferrer">Nguồn ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Tab 2: Matrix
+    function renderScenarios() {
+      const bar = document.getElementById("scenarioBar");
+      bar.innerHTML = SCENARIOS.map((sc, idx) => `
+        <button class="chip" data-sc="${idx}" type="button">${sc.name}</button>
+      `).join("");
+      bar.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sc = SCENARIOS[Number(btn.dataset.sc)];
+          matrixState = { ...sc.values };
+          renderSliders();
+          updateMatrixOutputs();
+        });
+      });
+    }
+
+    function renderSliders() {
+      const wrap = document.getElementById("slidersContainer");
+      wrap.innerHTML = MATRIX_VARS.map(v => {
+        const val = matrixState[v.key] ?? 0;
+        const badgeStyle = val > 0
+          ? "background:rgba(239,68,68,0.18);color:#f87171"
+          : (val < 0 ? "background:rgba(16,185,129,0.18);color:#34d399" : "background:rgba(148,163,184,0.16);color:#cbd5e1");
+        const valLabel = val > 0 ? `+${val}` : `${val}`;
+        return `
+          <div class="slider-item">
+            <div class="slider-head">
+              <span class="slider-label">${v.label}</span>
+              <span class="slider-val" id="val-${v.key}" style="${badgeStyle}">${valLabel}</span>
+            </div>
+            <input type="range" min="-2" max="2" step="1" value="${val}" data-key="${v.key}" />
+            <div class="slider-desc">
+              <span>${v.left}</span>
+              <span>${v.right}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll('input[type="range"]').forEach(inp => {
+        inp.addEventListener("input", e => {
+          const key = e.target.dataset.key;
+          const val = Number(e.target.value);
+          matrixState[key] = val;
+          const badge = document.getElementById(`val-${key}`);
+          badge.textContent = val > 0 ? `+${val}` : `${val}`;
+          badge.style.background = val > 0 ? "rgba(239,68,68,0.18)" : (val < 0 ? "rgba(16,185,129,0.18)" : "rgba(148,163,184,0.16)");
+          badge.style.color = val > 0 ? "#f87171" : (val < 0 ? "#34d399" : "#cbd5e1");
+          updateMatrixOutputs();
+        });
+      });
+    }
+
+    function computeScore(weights) {
+      const vec = [
+        matrixState.vn_rate,
+        matrixState.dxy_fx,
+        matrixState.oil_brent,
+        matrixState.china_hrc,
+        matrixState.public_inv,
+        matrixState.us_tariff
+      ];
+      let sum = 0;
+      for (let i = 0; i < vec.length; i++) sum += vec[i] * weights[i];
+      return Math.max(-10, Math.min(10, Number(sum.toFixed(1))));
+    }
+
+    function updateMatrixOutputs() {
+      const scored = SECTOR_WEIGHTS.map(s => ({
+        name: s.name,
+        score: computeScore(s.w)
+      })).sort((a, b) => b.score - a.score);
+
+      const labels = scored.map(s => s.name);
+      const data = scored.map(s => s.score);
+      const colors = data.map(v => v >= 2 ? "#10b981" : (v > 0 ? "#38bdf8" : (v <= -2 ? "#ef4444" : "#f59e0b")));
+
+      const ctx = document.getElementById("sectorChart").getContext("2d");
+      if (sectorChart) {
+        sectorChart.data.labels = labels;
+        sectorChart.data.datasets[0].data = data;
+        sectorChart.data.datasets[0].backgroundColor = colors;
+        sectorChart.update();
+      } else {
+        sectorChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{
+              label: "Macro Score",
+              data,
+              backgroundColor: colors,
+              borderRadius: 6,
+              barThickness: 18
+            }]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: "#0f172a",
+                borderColor: "#334155",
+                borderWidth: 1,
+                callbacks: {
+                  label: ctx => ` Macro Score: ${ctx.raw > 0 ? "+" : ""}${ctx.raw}`
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: -10,
+                max: 10,
+                grid: { color: "rgba(148,163,184,0.12)" },
+                ticks: { color: "#94a3b8" }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: "#e2e8f0", font: { size: 12, weight: "600" } }
+              }
+            }
+          }
+        });
+      }
+
+      // 5 Investment Channels
+      const tbody = document.getElementById("channelsTableBody");
+      tbody.innerHTML = CHANNEL_MODELS.map(ch => {
+        const sc = computeScore(ch.w);
+        const sig = sc >= 1.5 ? "green" : (sc <= -1.5 ? "red" : "yellow");
+        const statusLabel = sc >= 1.5 ? "Tích cực / Tăng tỷ trọng" : (sc <= -1.5 ? "Thận trọng / Giảm tỷ trọng" : "Trung tính / Chọn lọc");
+        const reason = sc >= 0 ? ch.pos : ch.neg;
+        return `
+          <tr>
+            <td><strong>${ch.name}</strong></td>
+            <td><strong style="color:${sig === "green" ? "#34d399" : (sig === "red" ? "#f87171" : "#fbbf24")}">${sc > 0 ? "+" : ""}${sc}</strong></td>
+            <td><span class="signal-pill sig-${sig}"><span class="signal-dot"></span>${statusLabel}</span></td>
+            <td style="color:var(--text-muted)">${reason}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Tab 3: Cycle Clock & Commodities
+    function renderClock(phaseKey) {
+      const currentActual = appData.cycle_phase || "expansion";
+      const key = CYCLE_INFO[phaseKey] ? phaseKey : "expansion";
+      selectedClockPhase = key;
+
+      Object.keys(CYCLE_INFO).forEach(p => {
+        const g = document.getElementById(`quad-${p}`);
+        if (!g) return;
+        const path = g.querySelector("path");
+        const isSelected = p === key;
+        const isActual = p === currentActual;
+        path.setAttribute("fill-opacity", isSelected ? "0.52" : (isActual ? "0.32" : "0.14"));
+        path.setAttribute("stroke-width", isSelected ? "3.5" : "1.5");
+      });
+
+      const info = CYCLE_INFO[key];
+      document.getElementById("clockCenterLabel").textContent = CYCLE_INFO[currentActual]?.short || "MỞ RỘNG";
+
+      const isActualBadge = key === currentActual
+        ? `<span class="badge" style="background:var(--green-soft);color:#34d399;margin-left:8px">● Pha hiện tại</span>`
+        : `<span class="badge" style="background:rgba(148,163,184,0.16);color:#94a3b8;margin-left:8px">Đang xem tham khảo</span>`;
+
+      document.getElementById("phaseDetailBox").innerHTML = `
+        <div>
+          <span class="phase-tag" style="background:${info.bg};color:${info.color}">${info.title}</span>
+          ${isActualBadge}
+        </div>
+        ${key === currentActual ? `
+          <div style="margin:8px 0 12px;padding:10px 12px;border-radius:9px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:13.5px;color:#e2e8f0">
+            <strong>Nhận định AI hôm nay:</strong> ${escapeHtml(appData.cycle_reason || "")}
+          </div>
+        ` : ""}
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:10px">
+          <strong style="color:var(--text)">Đặc trưng vĩ mô:</strong> ${info.traits}
+        </p>
+        <p style="font-size:13.5px;color:var(--text-muted)">
+          <strong style="color:var(--text)">Nhóm ngành thường dẫn dắt:</strong> ${info.leaders}
+        </p>
+      `;
+    }
+
+    function renderCommoditiesTable() {
+      const tbody = document.getElementById("commoditiesTableBody");
+      const rows = Array.isArray(appData.commodities_cycle) && appData.commodities_cycle.length
+        ? appData.commodities_cycle
+        : FALLBACK_DATA.commodities_cycle;
+      const trendBadge = {
+        up: `<span class="signal-pill sig-green"><span class="signal-dot"></span>Tăng</span>`,
+        sideways: `<span class="signal-pill sig-yellow"><span class="signal-dot"></span>Đi ngang</span>`,
+        down: `<span class="signal-pill sig-red"><span class="signal-dot"></span>Giảm</span>`
+      };
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.group)}</strong></td>
+          <td>${escapeHtml(r.phase)}</td>
+          <td>${trendBadge[r.trend] || trendBadge.sideways}</td>
+          <td style="color:#e2e8f0">${escapeHtml(r.key_metrics)}</td>
+          <td style="color:var(--text-muted)">${escapeHtml(r.vn_impact)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Tab 4: News
+    function renderNewsFilters() {
+      const catBar = document.getElementById("newsCatFilters");
+      catBar.innerHTML = NEWS_CATS.map(c => `
+        <button class="chip ${activeNewsCat === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${c.label}</button>
+      `).join("");
+      catBar.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeNewsCat = btn.dataset.cat;
+          renderNewsFilters();
+          renderNews();
+        });
+      });
+
+      const impBar = document.getElementById("newsImpactFilters");
+      const imps = [
+        { id: "all", label: "Mọi tác động" },
+        { id: "high", label: "Tác động Cao" },
+        { id: "medium", label: "Trung bình" }
+      ];
+      impBar.innerHTML = imps.map(i => `
+        <button class="chip ${activeNewsImpact === i.id ? "active" : ""}" data-imp="${i.id}" type="button">${i.label}</button>
+      `).join("");
+      impBar.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeNewsImpact = btn.dataset.imp;
+          renderNewsFilters();
+          renderNews();
+        });
+      });
+    }
+
+    function renderNews() {
+      const grid = document.getElementById("newsGrid");
+      const items = (appData.news || []).filter(n => {
+        const matchCat = activeNewsCat === "all" || n.category === activeNewsCat;
+        const matchImp = activeNewsImpact === "all" || n.impact === activeNewsImpact;
+        return matchCat && matchImp;
+      });
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state">Không có tin tức khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(n => {
+        const isHigh = n.impact === "high";
+        const sectors = Array.isArray(n.sectors) ? n.sectors : [];
+        return `
+          <article class="news-card">
+            <div>
+              <div class="news-meta">
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <span class="badge ${isHigh ? "badge-high" : "badge-medium"}">${isHigh ? "Tác động Cao" : "Trung bình"}</span>
+                  <span class="badge badge-cat">${escapeHtml(NEWS_CAT_LABELS[n.category] || n.category)}</span>
+                </div>
+                <span>${escapeHtml(n.source || "")}</span>
+              </div>
+              <h3 class="news-title" style="margin-top:9px">${escapeHtml(n.title)}</h3>
+              <p class="news-summary" style="margin-top:8px">${escapeHtml(n.summary)}</p>
+              <div class="sector-list" style="margin-top:10px">
+                ${sectors.map(s => `<span class="sector-chip">${escapeHtml(s)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="news-footer">
+              <span>${escapeHtml((n.published || "").slice(0, 26))}</span>
+              <a class="src-link" href="${escapeAttr(n.link || "#")}" target="_blank" rel="noopener noreferrer">Đọc bài gốc ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // UTILITIES & EVENTS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      const s = String(str ?? "").trim();
+      if (s.startsWith("http://") || s.startsWith("https://")) return escapeHtml(s);
+      return "#";
+    }
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "tab-matrix" && sectorChart) {
+          sectorChart.resize();
+        }
+      });
+    });
+
+    // Clock quadrant clicks
+    document.querySelectorAll(".quad").forEach(g => {
+      g.addEventListener("click", () => renderClock(g.dataset.phase));
+    });
+
+    // Reset to today's real matrix_inputs
+    document.getElementById("resetTodayBtn").addEventListener("click", () => {
+      matrixState = {
+        vn_rate: Number(appData.matrix_inputs?.vn_rate ?? 0),
+        dxy_fx: Number(appData.matrix_inputs?.dxy_fx ?? 0),
+        oil_brent: Number(appData.matrix_inputs?.oil_brent ?? 0),
+        china_hrc: Number(appData.matrix_inputs?.china_hrc ?? 0),
+        public_inv: Number(appData.matrix_inputs?.public_inv ?? 0),
+        us_tariff: Number(appData.matrix_inputs?.us_tariff ?? 0)
+      };
+      renderSliders();
+      updateMatrixOutputs();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadMacroData);
+
+    // Boot
+    loadMacroData();
+  </script>
+</body>
+</html>
