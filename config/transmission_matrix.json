@@ -1,0 +1,891 @@
+{
+  "version": "2.5",
+  "channels": {
+    "revenue_demand": "Doanh thu / Cầu",
+    "margin_spread": "Biên lợi nhuận / Spread",
+    "wacc_fx": "Chi phí vốn / Tỷ giá",
+    "valuation_flow": "Định giá / Dòng tiền"
+  },
+  "sectors": [
+    {
+      "id": "banking",
+      "name": "Ngân hàng",
+      "tickers": ["VCB", "BID", "CTG", "TCB", "MBB", "ACB", "VPB"],
+      "relations": [
+        {
+          "factor_id": "vn_credit_growth",
+          "weight": 2.8,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Tăng trưởng tín dụng cao mở rộng trực tiếp quy mô dư nợ sinh lời và thu nhập lãi thuần (NII).",
+          "lag_market": "0–1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Đẩy tín dụng quá nhanh khi cầu yếu có thể làm giảm lãi suất cho vay biên.",
+          "invalidation": "Nợ xấu (NPL) nhóm 2–5 tăng vọt buộc tăng trích lập dự phòng ăn mòn lợi nhuận."
+        },
+        {
+          "factor_id": "vn_policy_rate",
+          "weight": 2.0,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Lãi suất huy động/liên ngân hàng tăng làm tăng chi phí vốn (COF) nhanh hơn tốc độ định giá lại khoản vay, gây nén NIM ngắn hạn.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Ngân hàng có tỷ lệ CASA cao (VCB, MBB, TCB) chịu áp lực COF thấp hơn hẳn.",
+          "invalidation": "Lãi suất cho vay tăng nhanh hơn COF giúp NIM mở rộng trở lại."
+        },
+        {
+          "factor_id": "vn_omo_liquidity",
+          "weight": 1.6,
+          "direction": 1,
+          "channel": "wacc_fx",
+          "mechanism": "NHNN bơm ròng OMO hạ nhiệt căng thẳng thanh khoản liên ngân hàng và ổn định chi phí vốn ngắn hạn.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Bơm ròng quá mạnh khi tỷ giá nóng có thể đảo chiều hút ròng tín phiếu đột ngột.",
+          "invalidation": "Tỷ giá chạm trần buộc NHNN phát hành tín phiếu hút ròng mạnh."
+        },
+        {
+          "factor_id": "vn_property_policy",
+          "weight": 1.8,
+          "direction": 1,
+          "channel": "margin_spread",
+          "mechanism": "Tháo gỡ pháp lý BĐS giúp khơi thông dòng tiền trả nợ, giảm áp lực trích lập dự phòng và mở lại cầu vay mua nhà.",
+          "lag_market": "1–2 tháng",
+          "lag_earnings": "2–4 quý",
+          "counter_effect": "Tiến độ xử lý tài sản bảo đảm vẫn phụ thuộc vào thanh khoản thực của thị trường BĐS.",
+          "invalidation": "Dự án lớn tiếp tục đình trệ hoặc vỡ nợ TPDN lan rộng."
+        },
+        {
+          "factor_id": "usdvnd_pressure",
+          "weight": 1.4,
+          "direction": -1,
+          "channel": "valuation_flow",
+          "mechanism": "Áp lực tỷ giá cao kích hoạt khối ngoại bán ròng nhóm vốn hóa lớn (ngân hàng chiếm tỷ trọng cao nhất VN-Index).",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "2 quý (gián tiếp)",
+          "counter_effect": "Mảng kinh doanh ngoại hối của Big 4 được hưởng lợi phí giao dịch khi biến động FX cao.",
+          "invalidation": "NHNN giữ ổn định mặt bằng lãi suất và dòng vốn nội hấp thụ hết lực bán ngoại."
+        },
+        {
+          "factor_id": "vn_growth_pmi",
+          "weight": 1.5,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Sản xuất và GDP mở rộng thúc đẩy nhu cầu vốn lưu động doanh nghiệp và chất lượng tài sản.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Tăng trưởng nóng kéo lạm phát tăng có thể thu hẹp dư địa tiền tệ.",
+          "invalidation": "PMI rơi dưới 49 kéo dài làm cầu tín dụng sản xuất chững lại."
+        }
+      ]
+    },
+    {
+      "id": "securities",
+      "name": "Chứng khoán",
+      "tickers": ["SSI", "VCI", "HCM", "VND", "MBS", "FTS"],
+      "relations": [
+        {
+          "factor_id": "vn_policy_rate",
+          "weight": 2.8,
+          "direction": -1,
+          "channel": "valuation_flow",
+          "mechanism": "Lãi suất thấp đẩy dòng tiền cá nhân từ tiền gửi sang chứng khoán, tăng thanh khoản khớp lệnh và dư nợ cho vay margin.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Cạnh tranh phí giao dịch (zero-fee) làm biên môi giới thu hẹp dù thanh khoản tăng.",
+          "invalidation": "Lãi suất huy động tăng >100 bps kéo dòng tiền rời sàn."
+        },
+        {
+          "factor_id": "vn_omo_liquidity",
+          "weight": 2.2,
+          "direction": 1,
+          "channel": "valuation_flow",
+          "mechanism": "Thanh khoản hệ thống dồi dào hạ chi phí vay vốn của CTCK và hỗ trợ tâm lý định giá P/B toàn ngành.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Danh mục tự doanh (FVTPL) biến động mạnh theo nhịp điều chỉnh ngắn hạn của VN-Index.",
+          "invalidation": "NHNN hút ròng tín phiếu kéo dài khiến thanh khoản thị trường sụt giảm."
+        },
+        {
+          "factor_id": "us_yield_10y",
+          "weight": 1.6,
+          "direction": -1,
+          "channel": "valuation_flow",
+          "mechanism": "US10Y tăng cao nâng suất chiết khấu toàn cầu và gây rút ròng ETF/quỹ ngoại tại thị trường cận biên.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Kỳ vọng nâng hạng thị trường FTSE có thể bù đắp dòng tiền ngoại.",
+          "invalidation": "Dòng tiền NĐT cá nhân trong nước áp đảo hoàn toàn quy mô bán ròng ngoại."
+        },
+        {
+          "factor_id": "usdvnd_pressure",
+          "weight": 1.5,
+          "direction": -1,
+          "channel": "wacc_fx",
+          "mechanism": "Tỷ giá căng thẳng làm tăng rủi ro đảo chiều chính sách tiền tệ, trực tiếp nén hệ số P/B nhóm chứng khoán.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Biến động ngắn hạn tạo sóng giao dịch ngắn hạn cho phí môi giới.",
+          "invalidation": "Tỷ giá hạ nhiệt nhanh sau khi Fed nới lỏng."
+        },
+        {
+          "factor_id": "vn_credit_growth",
+          "weight": 1.4,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Tín dụng mở rộng cải thiện vòng quay vốn trong nền kinh tế và nguồn vốn vay ngân hàng cho CTCK mở rộng margin.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Tăng vốn điều lệ liên tục làm pha loãng ROE ngắn hạn.",
+          "invalidation": "Quy định siết cho vay đầu tư chứng khoán được ban hành."
+        }
+      ]
+    },
+    {
+      "id": "real_estate",
+      "name": "Bất động sản",
+      "tickers": ["VHM", "NLG", "KDH", "DXG", "PDR", "KBC", "IDC"],
+      "relations": [
+        {
+          "factor_id": "vn_policy_rate",
+          "weight": 2.9,
+          "direction": -1,
+          "channel": "wacc_fx",
+          "mechanism": "Lãi suất vay mua nhà và chi phí phát hành trái phiếu là yếu tố sống còn quyết định sức hấp thụ và gánh nặng lãi vay chủ đầu tư.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "2–4 quý",
+          "counter_effect": "Giá bán nhà neo quá cao có thể cản trở cầu ở thực dù lãi suất giảm.",
+          "invalidation": "Lãi suất thả nổi sau ưu đãi bật tăng trở lại trên 11–12%/năm."
+        },
+        {
+          "factor_id": "vn_property_policy",
+          "weight": 2.8,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Tháo gỡ pháp lý (Luật Đất đai, Nhà ở, định giá đất) mở khóa nguồn cung mở bán mới và dòng tiền người mua trả trước.",
+          "lag_market": "1–2 tháng",
+          "lag_earnings": "3–6 quý",
+          "counter_effect": "Bảng giá đất mới sát giá thị trường làm tăng chi phí tiền sử dụng đất đầu vào.",
+          "invalidation": "Nghị định hướng dẫn tiếp tục vướng mắc ở khâu thực thi địa phương."
+        },
+        {
+          "factor_id": "vn_public_investment",
+          "weight": 1.8,
+          "direction": 1,
+          "channel": "valuation_flow",
+          "mechanism": "Hạ tầng cao tốc, vành đai, sân bay làm tăng giá trị quỹ đất (RNAV) của các dự án vùng ven và khu công nghiệp.",
+          "lag_market": "1–3 tháng",
+          "lag_earnings": "4–6 quý",
+          "counter_effect": "Tiến độ giải phóng mặt bằng chậm kéo dài thời gian hiện thực hóa giá trị đất.",
+          "invalidation": "Cắt giảm vốn các dự án hạ tầng trọng điểm."
+        },
+        {
+          "factor_id": "vn_credit_growth",
+          "weight": 1.7,
+          "direction": 1,
+          "channel": "wacc_fx",
+          "mechanism": "Tín dụng mở rộng giúp tái tài trợ nợ trái phiếu đáo hạn và tăng hạn mức giải ngân cho dự án đủ pháp lý.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "2–3 quý",
+          "counter_effect": "Ngân hàng chỉ ưu tiên dự án pháp lý sạch, phân hóa mạnh giữa doanh nghiệp đầu ngành và nhỏ lẻ.",
+          "invalidation": "NHNN áp hệ số rủi ro cao hơn cho tín dụng kinh doanh BĐS."
+        },
+        {
+          "factor_id": "us_tariff_geopolitics",
+          "weight": 1.0,
+          "direction": -1,
+          "channel": "revenue_demand",
+          "mechanism": "Rủi ro thuế quan Mỹ trực tiếp lên Việt Nam làm chậm quyết định thuê đất mới của khối FDI (BĐS Khu công nghiệp).",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "2–4 quý",
+          "counter_effect": "Nếu Mỹ chỉ áp thuế cao lên Trung Quốc, BĐS KCN Việt Nam lại hưởng lợi dịch chuyển chuỗi cung ứng.",
+          "invalidation": "Việt Nam đạt thỏa thuận thương mại miễn trừ hoặc thuế suất thấp hơn đối thủ."
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "name": "Thép",
+      "tickers": ["HPG", "HSG", "NKG", "VGS"],
+      "relations": [
+        {
+          "factor_id": "steel_hrc",
+          "weight": 3.0,
+          "direction": 1,
+          "channel": "margin_spread",
+          "mechanism": "Giá thép HRC đầu ra tăng trực tiếp nâng giá bán bình quân (ASP), hoàn nhập dự phòng tồn kho và mở rộng biên gộp.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Thép Trung Quốc dư thừa xuất khẩu giá rẻ có thể kìm hãm đà tăng giá nội địa.",
+          "invalidation": "Thép giá rẻ Trung Quốc tràn vào VN mà không có biện pháp phòng vệ thương mại (CBPG)."
+        },
+        {
+          "factor_id": "steel_input_cost",
+          "weight": 2.2,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Quặng sắt và than cốc chiếm ~65% giá vốn thép lò cao (HPG); giá đầu vào tăng nhanh hơn HRC sẽ bóp nghẹt spread lợi nhuận.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1–2 quý (trễ tồn kho)",
+          "counter_effect": "Khi cầu mạnh, doanh nghiệp thép có thể chuyển phần lớn chi phí đầu vào sang giá bán.",
+          "invalidation": "Giá bán HRC tăng nhanh hơn tốc độ tăng của quặng sắt và than cốc."
+        },
+        {
+          "factor_id": "china_stimulus",
+          "weight": 2.3,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Trung Quốc kích thích BĐS và hạ tầng giúp tiêu thụ thép nội địa TQ, giảm áp lực xuất khẩu thép giá rẻ sang ASEAN.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Gói kích thích chỉ tập trung tiêu dùng mà bỏ qua BĐS sẽ ít kéo cầu thép.",
+          "invalidation": "Sản lượng thép thô Trung Quốc tiếp tục dư cung kỷ lục."
+        },
+        {
+          "factor_id": "vn_public_investment",
+          "weight": 2.0,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Giải ngân cao tốc, sân bay và cầu đường kéo sản lượng tiêu thụ thép xây dựng nội địa tăng mạnh.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Thép xây dựng có biên lợi nhuận mỏng hơn thép HRC chất lượng cao.",
+          "invalidation": "Giải ngân đầu tư công đình trệ do thiếu vật liệu san lấp hoặc vướng mặt bằng."
+        },
+        {
+          "factor_id": "us_tariff_geopolitics",
+          "weight": 1.6,
+          "direction": -1,
+          "channel": "revenue_demand",
+          "mechanism": "Các vụ điều tra chống bán phá giá (AD/CVD) của Mỹ và EU thu hẹp kênh xuất khẩu tôn mạ (HSG, NKG).",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Thuế CBPG của chính Việt Nam lên HRC nhập khẩu lại bảo vệ mạnh cho HPG ở thị trường nội địa.",
+          "invalidation": "Tỷ trọng tiêu thụ nội địa tăng mạnh bù đắp hoàn toàn sản lượng xuất khẩu."
+        }
+      ]
+    },
+    {
+      "id": "oil_gas",
+      "name": "Dầu khí",
+      "tickers": ["PVD", "PVS", "BSR", "PLX", "GAS", "PVT"],
+      "relations": [
+        {
+          "factor_id": "oil_brent",
+          "weight": 3.0,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Giá Brent duy trì vùng cao (>75–80 USD) thúc đẩy CAPEX thăm dò khai thác, giữ giá thuê giàn khoan (PVD) và giá khí/lọc dầu.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Giá dầu tăng quá sốc kéo biên lọc dầu (crack spread của BSR) thu hẹp nếu cầu xăng dầu yếu.",
+          "invalidation": "Brent rơi thủng 65 USD/thùng kéo dài khiến các dự án thượng nguồn (Lô B) chậm tiến độ."
+        },
+        {
+          "factor_id": "usd_index",
+          "weight": 1.0,
+          "direction": 1,
+          "channel": "wacc_fx",
+          "mechanism": "Các doanh nghiệp thượng nguồn và vận tải dầu (PVD, PVS, PVT) có doanh thu định giá bằng USD và lượng tiền mặt USD lớn.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Doanh nghiệp có nợ vay USD lớn ghi nhận lỗ chênh lệch tỷ giá đánh giá lại cuối kỳ.",
+          "invalidation": "DXY tăng mạnh thường gây áp lực giảm ngược lên giá dầu thô toàn cầu."
+        },
+        {
+          "factor_id": "shipping_freight",
+          "weight": 1.2,
+          "direction": 1,
+          "channel": "margin_spread",
+          "mechanism": "Giá cước vận tải dầu/khí toàn cầu neo cao hỗ trợ trực tiếp giá thuê tàu định hạn của PVT.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Chi phí nhiên liệu tàu chạy tăng theo giá dầu.",
+          "invalidation": "Nguồn cung tàu đóng mới toàn cầu tăng mạnh làm hạ giá cước tanker."
+        },
+        {
+          "factor_id": "china_stimulus",
+          "weight": 1.1,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Trung Quốc là nước nhập khẩu dầu lớn nhất thế giới; kích thích kinh tế TQ hỗ trợ trực tiếp cầu dầu và hóa dầu.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Tốc độ chuyển dịch xe điện (EV) tại TQ làm giảm dần độ nhạy cầu xăng.",
+          "invalidation": "OPEC+ đồng loạt tăng mạnh sản lượng gây dư cung."
+        }
+      ]
+    },
+    {
+      "id": "fertilizer_chem",
+      "name": "Phân bón/Hóa chất",
+      "tickers": ["DPM", "DCM", "DGC", "CSV", "LAS"],
+      "relations": [
+        {
+          "factor_id": "urea_fertilizer",
+          "weight": 3.0,
+          "direction": 1,
+          "channel": "margin_spread",
+          "mechanism": "Giá Ure thế giới tăng kéo trực tiếp giá bán nội địa và xuất khẩu của DPM, DCM mở rộng biên lợi nhuận gộp.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Trung Quốc nới hạn ngạch xuất khẩu Ure có thể gây áp lực nguồn cung khu vực.",
+          "invalidation": "Giá khí đầu vào (neo theo dầu FO) tăng nhanh hơn tốc độ tăng giá bán Ure."
+        },
+        {
+          "factor_id": "oil_brent",
+          "weight": 1.4,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Giá dầu tăng kéo giá khí đầu vào (tính theo % giá dầu FO) làm tăng giá vốn sản xuất đạm của DPM, DCM.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Giá năng lượng cao ở châu Âu lại đẩy chi phí biên thế giới và kéo giá bán Ure tăng theo.",
+          "invalidation": "Giá bán Ure tăng mạnh hơn mức tăng chi phí khí đầu vào."
+        },
+        {
+          "factor_id": "china_stimulus",
+          "weight": 1.6,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Cầu công nghiệp và bán dẫn/pin LFP phục hồi tại Trung Quốc kéo giá Phốt pho vàng (P4) và hóa chất cơ bản (DGC, CSV).",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Nguồn cung P4 nội địa Trung Quốc tăng mạnh vào mùa mưa thủy điện Vân Nam.",
+          "invalidation": "Giá P4 và axit photphoric thế giới tiếp tục đi ngang vùng đáy."
+        },
+        {
+          "factor_id": "usdvnd_pressure",
+          "weight": 0.9,
+          "direction": 1,
+          "channel": "wacc_fx",
+          "mechanism": "DGC và một phần xuất khẩu DCM thu ngoại tệ USD, hưởng lợi chênh lệch tỷ giá khi VND giảm giá nhẹ.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Chi phí nhập khẩu nguyên liệu phụ trợ (lưu huỳnh, kali) tăng theo USD.",
+          "invalidation": "Tỷ giá đảo chiều giảm mạnh."
+        }
+      ]
+    },
+    {
+      "id": "seaport_logistics",
+      "name": "Cảng biển/Logistics",
+      "tickers": ["GMD", "HAH", "VOS", "VSC", "PHP"],
+      "relations": [
+        {
+          "factor_id": "shipping_freight",
+          "weight": 2.8,
+          "direction": 1,
+          "channel": "margin_spread",
+          "mechanism": "Giá cước container (WCI) và giá thuê tàu định hạn tăng trực tiếp nâng doanh thu và biên lợi nhuận các hãng tàu (HAH, VOS).",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Cước biển quá cao làm tăng chi phí logistics cho chủ hàng xuất khẩu.",
+          "invalidation": "Tuyến Biển Đỏ mở lại bình thường và lượng tàu đóng mới bàn giao ồ ạt gây dư tải."
+        },
+        {
+          "factor_id": "us_eu_demand",
+          "weight": 2.2,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Sức mua và chu kỳ tái tích trữ tồn kho tại Mỹ/EU quyết định sản lượng container thông qua cảng (TEU) của GMD, VSC.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Cạnh tranh giảm phí xếp dỡ tại cụm cảng Hải Phòng có thể làm chậm tăng trưởng giá dịch vụ.",
+          "invalidation": "Kim ngạch xuất nhập khẩu Việt Nam sụt giảm so với cùng kỳ."
+        },
+        {
+          "factor_id": "us_tariff_geopolitics",
+          "weight": 2.0,
+          "direction": -1,
+          "channel": "revenue_demand",
+          "mechanism": "Chiến tranh thương mại và thuế quan cao làm suy giảm tổng lưu lượng thương mại xuyên Thái Bình Dương trung hạn.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "2–3 quý",
+          "counter_effect": "Ngắn hạn trước khi áp thuế thường xảy ra hiện tượng gom hàng sớm (front-loading) đẩy cước và sản lượng cảng tăng vọt.",
+          "invalidation": "Hiệu ứng chuyển tải và dịch chuyển nhà máy sang VN giữ sản lượng cảng tăng trưởng dương."
+        },
+        {
+          "factor_id": "oil_brent",
+          "weight": 1.1,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Nhiên liệu dầu bunker chiếm tỷ trọng đáng kể trong chi phí vận hành đội tàu biển và vận tải bộ.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Phụ phí nhiên liệu (BAF) giúp chuyển một phần chi phí sang khách hàng.",
+          "invalidation": "Giá cước tăng mạnh vượt xa mức tăng chi phí nhiên liệu."
+        },
+        {
+          "factor_id": "vn_growth_pmi",
+          "weight": 1.3,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "PMI mở rộng kéo nhập khẩu nguyên liệu và xuất khẩu thành phẩm qua hệ thống cảng nước sâu.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Tắc nghẽn hạ tầng kết nối cảng có thể giới hạn công suất khai thác.",
+          "invalidation": "Đơn hàng xuất khẩu mới trong khảo sát PMI suy giảm liên tục."
+        }
+      ]
+    },
+    {
+      "id": "export_textile_seafood",
+      "name": "Xuất khẩu Dệt may/Thủy sản",
+      "tickers": ["VHC", "ANV", "TNG", "MSH", "STK", "PTB"],
+      "relations": [
+        {
+          "factor_id": "us_tariff_geopolitics",
+          "weight": 3.0,
+          "direction": -1,
+          "channel": "revenue_demand",
+          "mechanism": "Mỹ là thị trường xuất khẩu lớn nhất của dệt may, gỗ và cá tra; thuế quan đối ứng cao trực tiếp đe dọa đơn hàng và biên giá bán.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1–3 quý",
+          "counter_effect": "Nếu mức thuế lên Trung Quốc cao hơn nhiều so với VN, đơn hàng dịch chuyển sang VN sẽ tăng mạnh.",
+          "invalidation": "Việt Nam đàm phán được thuế suất ưu đãi hoặc doanh nghiệp đa dạng hóa thành công sang EU/Nhật."
+        },
+        {
+          "factor_id": "us_eu_demand",
+          "weight": 2.5,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Tiêu dùng Mỹ/EU phục hồi kéo sản lượng đơn hàng FOB/CMT và giá bán xuất khẩu tăng trở lại.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Khách hàng bán lẻ Mỹ/EU ép giá gia công khi tồn kho cao.",
+          "invalidation": "Doanh số bán lẻ Mỹ/EU suy giảm do thất nghiệp tăng."
+        },
+        {
+          "factor_id": "usdvnd_pressure",
+          "weight": 1.6,
+          "direction": 1,
+          "channel": "wacc_fx",
+          "mechanism": "Doanh thu chủ yếu bằng USD trong khi chi phí nhân công và vận hành bằng VND giúp mở rộng biên lợi nhuận khi USD tăng.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Chi phí nhập khẩu nguyên phụ liệu vải/sợi hoặc thức ăn thủy sản bằng USD cũng tăng theo.",
+          "invalidation": "Đồng tiền đối thủ cạnh tranh (CNY, BDT, INR) phá giá mạnh hơn VND."
+        },
+        {
+          "factor_id": "shipping_freight",
+          "weight": 1.5,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Cước container đi Mỹ/EU tăng mạnh làm tăng chi phí giao hàng CIF và giảm sức cạnh tranh giá bán.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Các đơn hàng FOB do bên mua chịu cước biển nên ít ảnh hưởng trực tiếp đến biên lợi nhuận.",
+          "invalidation": "Giá bán xuất khẩu tăng đủ để bù đắp chi phí vận chuyển."
+        },
+        {
+          "factor_id": "china_stimulus",
+          "weight": 1.2,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Tiêu dùng Trung Quốc ấm lên hỗ trợ mạnh xuất khẩu thủy sản (cá tra, tôm) và sợi.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Thị trường TQ cạnh tranh giá gay gắt hơn thị trường Mỹ/EU.",
+          "invalidation": "Nhập khẩu thực phẩm của TQ chững lại do giảm phát tiêu dùng."
+        }
+      ]
+    },
+    {
+      "id": "it_tech",
+      "name": "CNTT",
+      "tickers": ["FPT", "CMG", "ELC"],
+      "relations": [
+        {
+          "factor_id": "us_eu_demand",
+          "weight": 2.4,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Ngân sách chi tiêu CNTT, chuyển đổi số và AI của doanh nghiệp Mỹ/EU/Nhật là động lực tăng trưởng hợp đồng ký mới.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Khi kinh tế Mỹ hơi chậm, doanh nghiệp lại tăng thuê ngoài (outsourcing) sang VN để tiết kiệm chi phí.",
+          "invalidation": "Doanh nghiệp toàn cầu cắt giảm mạnh ngân sách IT trên diện rộng."
+        },
+        {
+          "factor_id": "us_yield_10y",
+          "weight": 1.8,
+          "direction": -1,
+          "channel": "valuation_flow",
+          "mechanism": "Nhóm công nghệ tăng trưởng định giá P/E cao nhạy cảm với lợi suất trái phiếu dài hạn (chiết khấu dòng tiền tương lai).",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "Không trực tiếp",
+          "counter_effect": "Tăng trưởng lợi nhuận ròng duy trì >20%/năm giúp nhanh chóng hấp thụ định giá cao.",
+          "invalidation": "Biên lợi nhuận dịch vụ AI/Cloud mở rộng nhanh hơn dự báo."
+        },
+        {
+          "factor_id": "usdvnd_pressure",
+          "weight": 1.2,
+          "direction": 1,
+          "channel": "wacc_fx",
+          "mechanism": "Doanh thu xuất khẩu phần mềm bằng USD/JPY/EUR hưởng lợi tỷ giá khi quy đổi về VND.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Đồng Yên Nhật (JPY) yếu kéo giảm doanh thu quy đổi tại thị trường Nhật Bản.",
+          "invalidation": "Tỷ giá JPY/VND suy yếu mạnh lấn át lợi thế USD/VND."
+        },
+        {
+          "factor_id": "vn_public_investment",
+          "weight": 1.1,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Đầu tư hạ tầng số, giao thông thông minh (ITS) và chuyển đổi số khu vực công tạo đơn hàng nội địa cho FPT, ELC.",
+          "lag_market": "1–2 tháng",
+          "lag_earnings": "2–3 quý",
+          "counter_effect": "Chu kỳ nghiệm thu và thanh toán dự án khu vực công thường kéo dài.",
+          "invalidation": "Giải ngân các gói chuyển đổi số công bị trì hoãn."
+        }
+      ]
+    },
+    {
+      "id": "construction_pubinv",
+      "name": "Xây dựng/Đầu tư công",
+      "tickers": ["VCG", "HHV", "LCG", "FCN", "CTD", "C4G", "KSB"],
+      "relations": [
+        {
+          "factor_id": "vn_public_investment",
+          "weight": 3.0,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Đẩy mạnh giải ngân vốn đầu tư công tạo trực tiếp khối lượng backlog thi công và cải thiện dòng tiền nghiệm thu nhà thầu.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1–3 quý",
+          "counter_effect": "Biên lợi nhuận gộp thi công hạ tầng vốn mỏng (~5–8%) và dễ bị kéo dài thời gian thu hồi công nợ.",
+          "invalidation": "Tỷ lệ giải ngân thực tế thấp hơn kế hoạch do vướng mặt bằng và thiếu vật liệu cát/đá."
+        },
+        {
+          "factor_id": "steel_hrc",
+          "weight": 1.6,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Giá thép xây dựng, xi măng và vật liệu tăng mạnh gây đội vốn và ăn mòn biên lợi nhuận hợp đồng trọn gói.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Hợp đồng có điều khoản trượt giá giúp giảm bớt thiệt hại cho nhà thầu.",
+          "invalidation": "Đơn giá xây dựng được điều chỉnh kịp thời theo giá vật liệu."
+        },
+        {
+          "factor_id": "vn_policy_rate",
+          "weight": 1.7,
+          "direction": -1,
+          "channel": "wacc_fx",
+          "mechanism": "Doanh nghiệp xây dựng & BOT sử dụng đòn bẩy nợ vay lớn; lãi suất cao trực tiếp ăn mòn lợi nhuận sau thuế.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Doanh nghiệp có lượng tiền mặt ròng lớn (CTD) ít chịu rủi ro chi phí lãi vay.",
+          "invalidation": "Tái cơ cấu nợ thành công ở mức lãi suất thấp."
+        },
+        {
+          "factor_id": "vn_property_policy",
+          "weight": 1.8,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Dự án BĐS dân dụng được cấp phép trở lại mở ra làn sóng gói thầu xây lắp mới cho nhóm xây dựng dân dụng (CTD, HBC).",
+          "lag_market": "1–2 tháng",
+          "lag_earnings": "2–4 quý",
+          "counter_effect": "Rủi ro trích lập nợ xấu phải thu từ các chủ đầu tư BĐS yếu tài chính.",
+          "invalidation": "Chủ đầu tư chậm thanh toán kéo dài."
+        }
+      ]
+    },
+    {
+      "id": "retail",
+      "name": "Bán lẻ",
+      "tickers": ["MWG", "FRT", "PNJ", "DGW", "MSN"],
+      "relations": [
+        {
+          "factor_id": "vn_growth_pmi",
+          "weight": 2.4,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Sản xuất và việc làm mở rộng nâng thu nhập khả dụng và niềm tin tiêu dùng, thúc đẩy tăng trưởng doanh thu cửa hàng cũ (SSSG).",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Cạnh tranh từ thương mại điện tử xuyên biên giới gây áp lực biên lợi nhuận.",
+          "invalidation": "Tổng mức bán lẻ hàng hóa tăng trưởng chậm lại dưới 7%/năm."
+        },
+        {
+          "factor_id": "vn_policy_rate",
+          "weight": 2.0,
+          "direction": -1,
+          "channel": "revenue_demand",
+          "mechanism": "Lãi suất thấp kích thích tiêu dùng trả góp hàng điện máy/ICT và hạ chi phí tài trợ tồn kho của chuỗi bán lẻ.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Người tiêu dùng vẫn thận trọng chi tiêu hàng không thiết yếu nếu thu nhập chưa tăng rõ.",
+          "invalidation": "Tín dụng tiêu dùng tăng trưởng âm."
+        },
+        {
+          "factor_id": "vn_cpi_inflation",
+          "weight": 1.6,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Lạm phát thực phẩm và năng lượng tăng cao thu hẹp sức mua dành cho hàng bán lẻ không thiết yếu (điện thoại, trang sức).",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Chuỗi bách hóa thiết yếu (BHX, WinMart) có thể chuyển một phần lạm phát sang giá bán.",
+          "invalidation": "Lương thực tế tăng nhanh hơn tốc độ tăng CPI."
+        },
+        {
+          "factor_id": "usdvnd_pressure",
+          "weight": 1.2,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Tỷ giá USD/VND tăng làm tăng giá vốn nhập khẩu hàng ICT, điện tử và trang sức (MWG, DGW, PNJ).",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Giá vàng tăng cùng tỷ giá lại kích thích tâm lý tích trữ vàng trang sức ngắn hạn cho PNJ.",
+          "invalidation": "Nhà bán lẻ điều chỉnh tăng giá bán lẻ kịp thời mà không mất sản lượng."
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "name": "Điện/Nước",
+      "tickers": ["REE", "POW", "PC1", "NT2", "GEG", "BWE", "TDM"],
+      "relations": [
+        {
+          "factor_id": "vn_growth_pmi",
+          "weight": 2.0,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Sản xuất công nghiệp mở rộng kéo phụ tải tiêu thụ điện và nước sạch tăng trưởng ổn định 9–11%/năm.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Tỷ lệ huy động giữa thủy điện, nhiệt điện và tái tạo phụ thuộc lớn vào thời tiết (La Nina / El Nino).",
+          "invalidation": "Cắt giảm công suất phát điện tái tạo do quá tải lưới truyền tải."
+        },
+        {
+          "factor_id": "vn_policy_rate",
+          "weight": 1.6,
+          "direction": -1,
+          "channel": "wacc_fx",
+          "mechanism": "Các dự án điện và cấp nước có tỷ lệ nợ vay đầu tư lớn; lãi suất giảm tiết kiệm trực tiếp chi phí lãi vay và nâng sức hấp dẫn cổ tức.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Nhóm phòng thủ thường bị dòng tiền tạm rút khi thị trường tăng nóng đầu cơ.",
+          "invalidation": "Cơ chế giá điện mới hoặc giá bán nước chậm được phê duyệt."
+        },
+        {
+          "factor_id": "usdvnd_pressure",
+          "weight": 1.5,
+          "direction": -1,
+          "channel": "wacc_fx",
+          "mechanism": "Nhiều doanh nghiệp điện/nước (PC1, POW, BWE) vay nợ ngoại tệ USD/EUR/JPY nên chịu lỗ chênh lệch tỷ giá khi VND mất giá.",
+          "lag_market": "1–2 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Lỗ tỷ giá chủ yếu là đánh giá lại chưa thực hiện, không làm giảm dòng tiền hoạt động (OCF).",
+          "invalidation": "Doanh nghiệp đã phòng hộ tỷ giá (hedging) hoặc trả bớt dư nợ ngoại tệ."
+        },
+        {
+          "factor_id": "oil_brent",
+          "weight": 1.2,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Giá dầu tăng kéo giá khí đầu vào cho điện khí (POW, NT2), giảm khả năng cạnh tranh trên thị trường phát điện.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Thủy điện (REE) lại hưởng lợi gián tiếp khi giá thị trường điện cạnh tranh (CGM) tăng theo chi phí nhiệt điện.",
+          "invalidation": "Cơ chế chuyển ngang giá nhiên liệu sang giá bán điện PPA được áp dụng đầy đủ."
+        }
+      ]
+    },
+    {
+      "id": "aviation",
+      "name": "Hàng không",
+      "tickers": ["HVN", "VJC", "ACV", "AST", "SCS"],
+      "relations": [
+        {
+          "factor_id": "oil_brent",
+          "weight": 3.0,
+          "direction": -1,
+          "channel": "margin_spread",
+          "mechanism": "Nhiên liệu bay (Jet A1) chiếm ~30–35% tổng chi phí vận hành hãng bay; dầu Brent tăng mạnh bào mòn trực tiếp biên lợi nhuận.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Giá vé máy bay nội địa và phụ phí nhiên liệu tăng giúp bù đắp một phần chi phí.",
+          "invalidation": "Brent giảm bền vững dưới 75 USD/thùng kết hợp hệ số lấp đầy chuyến bay >85%."
+        },
+        {
+          "factor_id": "usdvnd_pressure",
+          "weight": 2.4,
+          "direction": -1,
+          "channel": "wacc_fx",
+          "mechanism": "Chi phí thuê tàu bay, bảo dưỡng, nhiên liệu và nợ thuê tài chính chủ yếu bằng USD khiến hãng bay rất nhạy cảm với tỷ giá.",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1 quý",
+          "counter_effect": "Doanh thu đường bay quốc tế và dịch vụ cảng (ACV) thu bằng ngoại tệ giúp cân đối tự nhiên một phần.",
+          "invalidation": "VND tăng giá trở lại hoặc tỷ trọng doanh thu quốc tế vượt chi phí USD."
+        },
+        {
+          "factor_id": "china_stimulus",
+          "weight": 1.5,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Khách du lịch Trung Quốc và châu Á phục hồi đẩy sản lượng hành khách quốc tế cho ACV, HVN, VJC.",
+          "lag_market": "1 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Thiếu hụt tàu bay do lỗi động cơ Pratt & Whitney giới hạn khả năng tăng tải.",
+          "invalidation": "Lượng khách quốc tế phục hồi chậm hơn kỳ vọng."
+        },
+        {
+          "factor_id": "vn_policy_rate",
+          "weight": 1.2,
+          "direction": -1,
+          "channel": "wacc_fx",
+          "mechanism": "Đòn bẩy tài chính cao của các hãng hàng không khiến chi phí lãi vay nhạy cảm với mặt bằng lãi suất.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "ACV có lượng tiền gửi khổng lồ lại hưởng lợi từ lãi suất tiền gửi cao.",
+          "invalidation": "Tái cấu trúc vốn thành công làm giảm mạnh hệ số nợ."
+        }
+      ]
+    },
+    {
+      "id": "insurance",
+      "name": "Bảo hiểm",
+      "tickers": ["BVH", "BMI", "PVI", "MIG", "BIC"],
+      "relations": [
+        {
+          "factor_id": "vn_policy_rate",
+          "weight": 3.0,
+          "direction": 1,
+          "channel": "margin_spread",
+          "mechanism": "Danh mục đầu tư của doanh nghiệp bảo hiểm tập trung >80% vào tiền gửi và TPCP; lãi suất tăng nâng trực tiếp doanh thu tài chính và giảm dự phòng toán học (BVH).",
+          "lag_market": "Ngay lập tức",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Kinh tế chậm lại khi lãi suất quá cao có thể làm tăng trưởng doanh thu phí bảo hiểm mới chững lại.",
+          "invalidation": "Lãi suất tiền gửi kỳ hạn 12 tháng giảm sâu về đáy và tỷ lệ bồi thường thiên tai tăng đột biến."
+        },
+        {
+          "factor_id": "us_yield_10y",
+          "weight": 1.2,
+          "direction": 1,
+          "channel": "valuation_flow",
+          "mechanism": "Môi trường lợi suất toàn cầu neo cao tạo lực đỡ cho lợi suất trái phiếu chính phủ Việt Nam và định giá nhóm bảo hiểm.",
+          "lag_market": "2–4 tuần",
+          "lag_earnings": "2 quý",
+          "counter_effect": "Rủi ro giảm giá trị ghi sổ trái phiếu nắm giữ sẵn sàng để bán ngắn hạn.",
+          "invalidation": "Lợi suất TPCP Việt Nam tách pha giảm mạnh bất chấp US10Y."
+        },
+        {
+          "factor_id": "vn_growth_pmi",
+          "weight": 1.1,
+          "direction": 1,
+          "channel": "revenue_demand",
+          "mechanism": "Hoạt động sản xuất, xuất nhập khẩu và tiêu dùng mở rộng kéo nhu cầu bảo hiểm tài sản, hàng hóa, xe cơ giới.",
+          "lag_market": "1–2 tháng",
+          "lag_earnings": "1–2 quý",
+          "counter_effect": "Cạnh tranh phí bảo hiểm phi nhân thọ giữ tỷ lệ kết hợp (combined ratio) cao.",
+          "invalidation": "Thiên tai/bão lớn làm tăng mạnh chi phí bồi thường."
+        }
+      ]
+    }
+  ],
+  "asset_channels": [
+    {
+      "id": "vn_equities",
+      "name": "Cổ phiếu VN (VN-Index)",
+      "weights": {
+        "vn_policy_rate": -2.2,
+        "vn_omo_liquidity": 1.8,
+        "vn_credit_growth": 1.6,
+        "vn_growth_pmi": 1.8,
+        "vn_public_investment": 1.3,
+        "usdvnd_pressure": -1.6,
+        "us_yield_10y": -1.4,
+        "us_tariff_geopolitics": -1.5,
+        "vn_cpi_inflation": -0.8
+      },
+      "dimensions": {
+        "interest_rate": "Nhạy cảm ngược chiều mạnh: lãi suất thấp mở rộng P/E và kéo dòng tiền nội.",
+        "inflation": "Lạm phát <4% hỗ trợ tăng trưởng danh nghĩa; >4.5% gây rủi ro thắt chặt tiền tệ.",
+        "liquidity": "Phụ thuộc lớn vào thanh khoản OMO và tốc độ tăng trưởng tín dụng.",
+        "fx_risk": "Áp lực USD/VND cao thường kích hoạt khối ngoại bán ròng nhóm vốn hóa lớn."
+      }
+    },
+    {
+      "id": "gold",
+      "name": "Vàng (Quốc tế & SJC)",
+      "weights": {
+        "us_yield_10y": -1.4,
+        "usd_index": -1.2,
+        "usdvnd_pressure": 1.5,
+        "vn_cpi_inflation": 1.4,
+        "oil_brent": 1.0,
+        "us_tariff_geopolitics": 2.4,
+        "vn_policy_rate": -0.6
+      },
+      "dimensions": {
+        "interest_rate": "Lợi suất thực Mỹ giảm làm giảm chi phí cơ hội nắm giữ vàng.",
+        "inflation": "Kênh phòng hộ trực tiếp khi kỳ vọng lạm phát và giá năng lượng tăng.",
+        "liquidity": "Hưởng lợi khi các NHTW toàn cầu nới lỏng và tăng mua dự trữ vàng.",
+        "fx_risk": "Vàng trong nước hưởng lợi kép khi giá vàng thế giới tăng cùng tỷ giá USD/VND."
+      }
+    },
+    {
+      "id": "usd",
+      "name": "USD / Ngoại tệ",
+      "weights": {
+        "usd_index": 2.6,
+        "usdvnd_pressure": 2.4,
+        "us_yield_10y": 1.8,
+        "us_tariff_geopolitics": 1.6,
+        "vn_policy_rate": -1.0,
+        "vn_omo_liquidity": 0.6
+      },
+      "dimensions": {
+        "interest_rate": "Chênh lệch lãi suất USD–VND dương lớn củng cố sức mạnh nắm giữ USD.",
+        "inflation": "Lạm phát Mỹ dai dẳng khiến Fed giữ lãi suất cao, hỗ trợ đồng USD.",
+        "liquidity": "Thanh khoản VND dư thừa trong khi USD thắt chặt tạo áp lực tăng tỷ giá.",
+        "fx_risk": "Tài sản phòng thủ trực tiếp trước rủi ro mất giá VND và căng thẳng thương mại."
+      }
+    },
+    {
+      "id": "real_estate_asset",
+      "name": "Bất động sản",
+      "weights": {
+        "vn_policy_rate": -2.6,
+        "vn_property_policy": 2.4,
+        "vn_public_investment": 1.9,
+        "vn_credit_growth": 1.8,
+        "vn_cpi_inflation": 0.6,
+        "usdvnd_pressure": -0.8
+      },
+      "dimensions": {
+        "interest_rate": "Quyết định trực tiếp khả năng chi trả lãi vay mua nhà và sức hấp thụ.",
+        "inflation": "Kênh giữ giá trị tài sản trung-dài hạn tốt khi lạm phát vừa phải.",
+        "liquidity": "Thanh khoản phụ thuộc chặt vào tăng trưởng tín dụng và pháp lý dự án.",
+        "fx_risk": "Chịu tác động gián tiếp nếu tỷ giá buộc NHNN nâng lãi suất."
+      }
+    },
+    {
+      "id": "fixed_income",
+      "name": "Tiền gửi & Trái phiếu",
+      "weights": {
+        "vn_policy_rate": 2.6,
+        "vn_omo_liquidity": -1.0,
+        "vn_cpi_inflation": -1.3,
+        "us_tariff_geopolitics": 0.9,
+        "usdvnd_pressure": 0.8
+      },
+      "sub_notes": {
+        "deposit": "Tiền gửi tiết kiệm: Hấp dẫn khi lãi suất huy động bật tăng và thị trường rủi ro biến động mạnh; thanh khoản cao, an toàn vốn.",
+        "gov_bond": "TPCP (Trái phiếu Chính phủ): Hưởng lợi tăng giá khi lãi suất đạt đỉnh và bắt đầu chu kỳ giảm; chịu áp lực khi US10Y & tỷ giá tăng.",
+        "corp_bond": "TPDN (Trái phiếu Doanh nghiệp): Lợi suất cao nhưng cần sàng lọc chặt chất lượng tín dụng và dòng tiền trả nợ (tránh nhóm BĐS đòn bẩy quá cao)."
+      },
+      "dimensions": {
+        "interest_rate": "Tiền gửi hưởng lợi ngay khi lãi suất tăng; TPCP hưởng lợi tăng giá khi lãi suất giảm.",
+        "inflation": "Lạm phát cao bào mòn lãi suất thực nếu lãi suất danh nghĩa không tăng tương ứng.",
+        "liquidity": "Tiền gửi & TPCP thanh khoản cao; TPDN thanh khoản thấp hơn và phân hóa mạnh.",
+        "fx_risk": "Áp lực tỷ giá kéo mặt bằng lãi suất VND tăng, gián tiếp nâng lãi suất tiền gửi mới."
+      }
+    }
+  ]
+}
