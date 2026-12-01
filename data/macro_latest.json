@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-01 15:30:19 ICT (UTC+7)",
+  "updated_at": "2026-12-01 16:15:58 ICT (UTC+7)",
   "daily_brief": [
-    "Thanh khoản hệ thống ngân hàng cải thiện nhờ NHNN bơm ròng kỷ lục ~120.000 tỷ qua OMO, dù lãi suất liên ngân hàng ON và 1W vẫn neo cao ở vùng 3.83% - 4.05%.",
-    "Áp lực tỷ giá duy trì khi USD/VND tại VCB đứng ở 26.120 và thị trường tự do nới rộng biên độ tăng; trong khi DXY hạ nhẹ xuống 104.22 điểm và lợi suất TPCP Mỹ 10Y ở mức 4.92%.",
-    "Kinh tế vĩ mô trong nước tiếp tục đà tăng trưởng vững chắc với PMI sản xuất duy trì mở rộng trên 52.4 điểm và giải ngân đầu tư công đạt ~68% kế hoạch, hướng tới mục tiêu tăng trưởng trên 10%.",
-    "Ngành ngân hàng đón nhận loạt thông tin quốc tế tích cực khi Moody's và Fitch liên tục nâng hạng tín nhiệm nhiều ngân hàng lớn (như ACB, Techcombank) bên cạnh hiệu lực của Thông tư 50/2026/TT-NHNN."
+    "NHNN bơm ròng kỷ lục ~120.000 tỷ đồng và duy trì lãi suất tái cấp vốn 4.5% nhằm hỗ trợ thanh khoản hệ thống khi tín dụng cuối năm tăng tốc.",
+    "Tỷ giá bán VCB neo sát 26.120 VND và áp lực từ DXY 104.18 điểm khiến NHNN tiếp tục kiểm soát chặt biến động ngoại hối.",
+    "PMI sản xuất duy trì vùng mở rộng 52.4 điểm, kết hợp giải ngân đầu tư công đạt ~68% kế hoạch tạo động lực mạnh cho nhóm hạ tầng và sản xuất.",
+    "Thị trường chứng khoán ghi nhận dòng tiền khối ngân hàng khởi sắc (TCB tăng trần), vùng kháng cự kỹ thuật 1.710 - 1.720 điểm đang được thử thách."
   ],
   "cycle_phase": "expansion",
-  "cycle_reason": "Kinh tế Việt Nam đang ở pha mở rộng mạnh mẽ nhờ PMI duy trì trên 50 điểm, đầu tư công tăng tốc giải ngân và chính sách tiền tệ chủ động hỗ trợ tăng trưởng dù áp lực tỷ giá ngắn hạn cần được kiểm soát.",
+  "cycle_reason": "Kinh tế Việt Nam duy trì pha mở rộng vững chắc nhờ PMI sản xuất trên 52 điểm, đầu tư công tăng tốc và chính sách tiền tệ nới lỏng có chọn lọc.",
   "matrix_inputs": {
-    "vn_rate": 1,
-    "dxy_fx": 2,
+    "vn_rate": -1,
+    "dxy_fx": 1,
     "oil_brent": 0,
-    "china_hrc": 0,
+    "china_hrc": -1,
     "public_inv": 2,
     "us_tariff": 1
   },
@@ -26,9 +26,9 @@
       "change_pct": 0.0,
       "change_text": "Neo ở mức cao",
       "signal": "yellow",
-      "note": "Lãi suất qua đêm duy trì neo quanh 3.83% dù NHNN liên tục bơm thanh khoản hỗ trợ hệ thống.",
-      "source_name": "NguoiQuanSat",
-      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcXZZN2NXQzV2aWNXY3hwWnlUekx2clB6UlIzSldFYTFsWUEzM2FOdUR2clJvOU0zN1BwY3NTWlRFQWMzN0xUMlRqX01UTndoaEtVLU9wcU9CX3QtajBGdXRyR3FsR2MzVnZTa0IwVHllQUhKcEtiRzc0aGZTQjIxMThKLUUtQWhWSDgtZ3NMTU80MTNwRjZVamtjVFRObjcyMVVYYnhYczNid2ZVUThEYlZvQmJ3ZWM",
+      "note": "Lãi suất qua đêm duy trì quanh 3.83% phản ánh thanh khoản VND chịu áp lực cục bộ dù NHNN tích cực bơm tiền.",
+      "source_name": "nguoiquansat.vn",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcXZZN2NXQzV2aWNXY3hwWnlUekx2clB6UlIzSldFYTFsWUEzM2FOdUR2clJvOU0zN1BwY3NTWlRFQWMzN0xUMlRqX01UTndoaEtVLU9wcU9CX3QtajBGdXRyR3FsR2MzVnZTa0IwVHllQUhKcEtiRzc0aGZTQjIxMThKLUUtQWhWSDgtZ3NMTU80MTNwRjZVamtjVFRObjcyMVVYYnhYczNid2ZVUThEYlZvQmJ3ZWM?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -40,9 +40,9 @@
       "change_pct": 0.0,
       "change_text": "Neo quanh vùng 4%",
       "signal": "yellow",
-      "note": "Kỳ hạn 1 tuần đồng pha neo cao theo lãi suất qua đêm trước áp lực thanh khoản cuối năm.",
-      "source_name": "Báo Đầu tư",
-      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMnlVcWYtRGFVUFo5LTJXX1NnS2kzdFhGSlR1YUxacUczcFRBRVJydm1ZNDV5WWpoQzNjaUhCMVo2V0ZqZWJVLXZ0SjRGakF4bjk0bU5XeWo4d1NOZUhvdWtTVmdRMVpvbGYtN1Vua0w5N09jbm8yMHQtOHpMMzZPVC1IMjdlV1lKMUprcU13QlRhSTlHNjNXSnNxUHBGSWRUZkphbmlFTzI0TTI2bF92V2xMYUdOWHc",
+      "note": "Lãi suất liên ngân hàng kỳ hạn 1 tuần tiếp tục neo cao trên mốc 4% do nhu cầu thanh khoản hệ thống lớn.",
+      "source_name": "Investing.com Việt Nam",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPRFBOV25JYkhnS0RVWm5VZC1BRHZxT1JuekJNMTRaMGxLc1pWM0dCenJRT01WZUlBUnVZckFqdjN4YkZlWUJvTXJHdHlGdUdPWWlqckllTXRZelk5QTZXUm0tUDgxbmlhUzhSNGlQczI1YmVwUnNfWXkyVW9DVGQyekdDZkNOM0loWFZuV2g1WTdVRVppRHhIT3NMaHlqaEZnYzktNFJ5OXVlZE1venZFakNiQTdSOGlBMHhVemtoeWZNRmc0VUZn?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -54,9 +54,9 @@
       "change_pct": 0.0,
       "change_text": "Bơm ròng kỷ lục",
       "signal": "green",
-      "note": "NHNN chủ động hỗ trợ dồi dào thanh khoản hệ thống ngân hàng với quy mô bơm ròng kỷ lục gần một thập kỷ.",
-      "source_name": "VietnamBiz",
-      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQX2F5LWNQZUVYekFnTXRPQkxaWUZBYk03SlFKTm54ZExYZEJiaDRtNGFFY1NRdzdzVHk5bTlXb3lQVXBtdkJKMDRWVnBkWmtmMFJKdU84a1FTMVZqaWJrdHY4V2g0cDRjNm5QQXRtRktDS3hnMmZCal9yd1IwUFRCdEplRGpkNi1JLWxYLU5VT2ZtX1NPNGw0T2p2XzlGYkhsNS1NSWctS2E",
+      "note": "NHNN thực hiện đợt bơm ròng thanh khoản quy mô lớn kỷ lục qua kênh OMO để hỗ trợ hệ thống ngân hàng.",
+      "source_name": "baodautu",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMnlVcWYtRGFVUFo5LTJXX1NnS2kzdFhGSlR1YUxacUczcFRBRVJydm1ZNDV5WWpoQzNjaUhCMVo2V0ZqZWJVLXZ0SjRGakF4bjk0bU5XeWo4d1NOZUhvdWtTVmdRMVpvbGYtN1Vua0w5N09jbm8yMHQtOHpMMzZPVC1IMjdlV1lKMUprcU13QlRhSTlHNjNXSnNxUHBGSWRUZkphbmlFTzI0TTI2bF92V2xMYUdOWHc?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -77,10 +77,10 @@
       "id": "dxy",
       "name": "Chỉ số DXY (USD Index)",
       "pillar": "fx",
-      "value": "104.22",
+      "value": "104.18",
       "unit": "điểm",
-      "change_pct": -0.16,
-      "change_text": "-0.16%",
+      "change_pct": -0.2,
+      "change_text": "-0.20%",
       "signal": "yellow",
       "note": "Áp lực tỷ giá trung bình",
       "source_name": "Yahoo Finance",
@@ -96,9 +96,9 @@
       "change_pct": 0.0,
       "change_text": "Mở rộng",
       "signal": "green",
-      "note": "Khu vực sản xuất tiếp tục đà mở rộng tháng thứ hai liên tiếp nhờ đơn hàng xuất khẩu tăng.",
-      "source_name": "S&P Global",
-      "source_url": "https://www.spglobal.com",
+      "note": "Khu vực sản xuất tiếp tục duy trì đà mở rộng, củng cố đà phục hồi kinh tế vĩ mô.",
+      "source_name": "baodautu",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMnlVcWYtRGFVUFo5LTJXX1NnS2kzdFhGSlR1YUxacUczcFRBRVJydm1ZNDV5WWpoQzNjaUhCMVo2V0ZqZWJVLXZ0SjRGakF4bjk0bU5XeWo4d1NOZUhvdWtTVmdRMVpvbGYtN1Vua0w5N09jbm8yMHQtOHpMMzZPVC1IMjdlV1lKMUprcU13QlRhSTlHNjNXSnNxUHBGSWRUZkphbmlFTzI0TTI2bF92V2xMYUdOWHc?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -110,9 +110,9 @@
       "change_pct": 0.0,
       "change_text": "Ổn định",
       "signal": "yellow",
-      "note": "Lạm phát bình quân tiếp tục được kiểm soát tốt dưới mục tiêu 4.5% của Quốc hội.",
-      "source_name": "Tổng cục Thống kê (GSO)",
-      "source_url": "https://www.gso.gov.vn",
+      "note": "Lạm phát duy trì trong tầm kiểm soát, tạo không gian chính sách tiền tệ linh hoạt.",
+      "source_name": "baodautu",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMnlVcWYtRGFVUFo5LTJXX1NnS2kzdFhGSlR1YUxacUczcFRBRVJydm1ZNDV5WWpoQzNjaUhCMVo2V0ZqZWJVLXZ0SjRGakF4bjk0bU5XeWo4d1NOZUhvdWtTVmdRMVpvbGYtN1Vua0w5N09jbm8yMHQtOHpMMzZPVC1IMjdlV1lKMUprcU13QlRhSTlHNjNXSnNxUHBGSWRUZkphbmlFTzI0TTI2bF92V2xMYUdOWHc?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -124,9 +124,9 @@
       "change_pct": 0.0,
       "change_text": "Giữ nguyên",
       "signal": "green",
-      "note": "Lãi suất điều hành được giữ ổn định nhằm hỗ trợ phục hồi và tăng trưởng tín dụng doanh nghiệp.",
-      "source_name": "Ngân hàng Nhà nước Việt Nam",
-      "source_url": "https://sbv.gov.vn",
+      "note": "Lãi suất điều hành tiếp tục được duy trì ổn định hỗ trợ nền kinh tế.",
+      "source_name": "baodautu",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMnlVcWYtRGFVUFo5LTJXX1NnS2kzdFhGSlR1YUxacUczcFRBRVJydm1ZNDV5WWpoQzNjaUhCMVo2V0ZqZWJVLXZ0SjRGakF4bjk0bU5XeWo4d1NOZUhvdWtTVmdRMVpvbGYtN1Vua0w5N09jbm8yMHQtOHpMMzZPVC1IMjdlV1lKMUprcU13QlRhSTlHNjNXSnNxUHBGSWRUZkphbmlFTzI0TTI2bF92V2xMYUdOWHc?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -138,19 +138,19 @@
       "change_pct": 0.0,
       "change_text": "Đẩy mạnh quý IV",
       "signal": "green",
-      "note": "Giải ngân đầu tư công tăng tốc mạnh mẽ trong các tháng cuối năm để phấn đấu đạt mục tiêu 95% kế hoạch.",
-      "source_name": "Bộ Tài chính",
-      "source_url": "https://mof.gov.vn",
+      "note": "Tiến độ giải ngân đầu tư công được đẩy mạnh nhằm tạo động lực tăng trưởng kinh tế cuối năm.",
+      "source_name": "baodautu",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMnlVcWYtRGFVUFo5LTJXX1NnS2kzdFhGSlR1YUxacUczcFRBRVJydm1ZNDV5WWpoQzNjaUhCMVo2V0ZqZWJVLXZ0SjRGakF4bjk0bU5XeWo4d1NOZUhvdWtTVmdRMVpvbGYtN1Vua0w5N09jbm8yMHQtOHpMMzZPVC1IMjdlV1lKMUprcU13QlRhSTlHNjNXSnNxUHBGSWRUZkphbmlFTzI0TTI2bF92V2xMYUdOWHc?oc=5",
       "updated_at": "2026-12-01"
     },
     {
       "id": "brent",
       "name": "Dầu thô Brent",
       "pillar": "commodity",
-      "value": "89.42",
+      "value": "89.15",
       "unit": "USD/thùng",
-      "change_pct": -6.52,
-      "change_text": "-6.52%",
+      "change_pct": -6.81,
+      "change_text": "-6.81%",
       "signal": "yellow",
       "note": "Vùng cân bằng cho thượng nguồn & hạ nguồn",
       "source_name": "Yahoo Finance",
@@ -161,10 +161,10 @@
       "id": "gold",
       "name": "Vàng quốc tế (COMEX)",
       "pillar": "commodity",
-      "value": "3671.2",
+      "value": "3680.9",
       "unit": "USD/oz",
-      "change_pct": 0.15,
-      "change_text": "+0.15%",
+      "change_pct": 0.41,
+      "change_text": "+0.41%",
       "signal": "green",
       "note": "Biến động ổn định theo kỳ vọng lãi suất thực",
       "source_name": "Yahoo Finance",
@@ -180,9 +180,9 @@
       "change_pct": 0.0,
       "change_text": "Nhích tăng nhẹ",
       "signal": "yellow",
-      "note": "Giá thép cuộn cán nóng HRC hồi phục nhẹ theo đà tăng giá tại thị trường quốc tế.",
+      "note": "Giá thép HRC Trung Quốc giữ đà phục hồi nhẹ nhưng vẫn cần theo dõi sát sức cầu nội địa.",
       "source_name": "Tạp chí Doanh nghiệp và Hội nhập",
-      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQajJxRmp0Wk5wV0xBWWRKZFk5Y0JEeUg5X2NWTDg0Qk1NVXpjck9JN01rTTBqR2hwUzhyU2hXZ2JpWjhXdU1IMGROSWRtV09GOGtGSFE3UW5CNlJaTjQ4cDBEVnpYYno3d0N4eHJKUWFsTmdLY0tOdlYtY2R0TnF0QzVBQ0RTazk0QmNvSERIOUJ3R1lYX21wSjFqeks3ZUFwandZb2ItRWtwMEJkeDJ6SG9uMUh2eVJpTDM2TmN3",
+      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQajJxRmp0Wk5wV0xBWWRKZFk5Y0JEeUg5X2NWTDg0Qk1NVXpjck9JN01rTTBqR2hwUzhyU2hXZ2JpWjhXdU1IMGROSWRtV09GOGtGSFE3UW5CNlJaTjQ4cDBEVnpYYno3d0N4eHJKUWFsTmdLY0tOdlYtY2R0TnF0QzVBQ0RTazk0QmNvSERIOUJ3R1lYX21wSjFqeks3ZUFwandZb2ItRWtwMEJkeDJ6SG9uMUh2eVJpTDM2TmN3?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -194,9 +194,9 @@
       "change_pct": 0.0,
       "change_text": "+1.2%",
       "signal": "yellow",
-      "note": "Quặng sắt nhích tăng nhờ kỳ vọng sản lượng luyện thép nội địa Trung Quốc duy trì ổn định.",
-      "source_name": "Tạp chí Doanh nghiệp và Hội nhập",
-      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQajJxRmp0Wk5wV0xBWWRKZFk5Y0JEeUg5X2NWTDg0Qk1NVXpjck9JN01rTTBqR2hwUzhyU2hXZ2JpWjhXdU1IMGROSWRtV09GOGtGSFE3UW5CNlJaTjQ4cDBEVnpYYno3d0N4eHJKUWFsTmdLY0tOdlYtY2R0TnF0QzVBQ0RTazk0QmNvSERIOUJ3R1lYX21wSjFqeks3ZUFwandZb2ItRWtwMEJkeDJ6SG9uMUh2eVJpTDM2TmN3",
+      "note": "Giá quặng sắt tăng nhẹ nhờ cước vận tải biển cao và nhu cầu bổ sung nguyên liệu.",
+      "source_name": "VietnamBiz",
+      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQXg5bElRSzJhMndCMi16Nk4wcHJ0aDFoSDlMa0g4UDF2YXpOVWZEbU9URzNUa1VUcXBudG9YMGdFR2Q0S2t4MzVtbTJ1bkRYQzFSdFlqVkVSSFFYLU80dTFpcHc0TVRZZ1RSSDNfVDNpMkpQel9aWjAtTVhXQ01RQVFyWXZGRlVRd3JEZ29taFNxNE43My1SdzdKcUJIRU1TTkhxU01MX3dKRkhNZ1RHN3lXUWRZd2dtektTdQ?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -208,9 +208,9 @@
       "change_pct": 0.0,
       "change_text": "Tăng / Neo cao",
       "signal": "red",
-      "note": "Giá than mỡ duy trì ở mức cao gây sức ép đáng kể lên biên lợi nhuận của các doanh nghiệp sản xuất thép.",
+      "note": "Giá than mỡ duy trì ở mức cao gây áp lực lớn lên biên lợi nhuận của các doanh nghiệp sản xuất thép.",
       "source_name": "Tin nhanh chứng khoán",
-      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNb19lUjlTd0Nsemk5UTlsTVZuaThDZFN4YXJBUkVyTzB6VWxmam1VcUlZNGZhMUJfWGxkU3F1N0h4ZnphdWJPLXJJUEJLUDNYUzk1OTAtRXdiSjE0VElLSm9KQnh4Z2ppX0xaWEhHb055TlUyaXNhNUd3Zk9EMTZMSTkwcl8yamZyNzYzaDhabDNZbDlMbTc0RGlOODZxYnhwY0VNM3ZRRUNQYzRDUzFLMFV3",
+      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNb19lUjlTd0Nsemk5UTlsTVZuaThDZFN4YXJBUkVyTzB6VWxmam1VcUlZNGZhMUJfWGxkU3F1N0h4ZnphdWJPLXJJUEJLUDNYUzk1OTAtRXdiSjE0VElLSm9KQnh4Z2ppX0xaWEhHb055TlUyaXNhNUd3Zk9EMTZMSTkwcl8yamZyNzYzaHhabDNZbDlMbTc0RGlOODZxYnhwY0VNM3ZRRUNQYzRDUzFLMFV30gGuAUFVX3lxTFBuRmtFYlJQU2ZnOUpRdE5vTTFFMjFwOHRpMmtuMnJ1NXM3akhianZLN1BKM3pJWXZBN20zVE80N1hKbnNuVnR2Z2RMQW5EcmZTQmFoWU1MdnpnX01OY2pNUG93U3pjQ0JMLXE3bnN4QnRZaTlNdlVQVU1oYU9pM3ViVktnQXBpaUs5N0xNWU1nd3k0alZJWUdLME92T1lNSXNtQUhraW8yajl5S2tMQQ?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -222,9 +222,9 @@
       "change_pct": 0.0,
       "change_text": "Giảm sâu",
       "signal": "yellow",
-      "note": "Nhu cầu tiêu thụ yếu kéo giá urê thế giới lao dốc bất chấp rủi ro nguồn cung Trung Đông.",
-      "source_name": "Tạp chí Doanh nghiệp và Hội nhập",
-      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNajRpQlVxeWlRN1VabzJsVlJBaldmYXIyWEJGVGtqa0hMZWRuYjJfN0ZLMHg4UkNmRWpOd0xzcHFqN3poRXdMQzdYa0V2ZlZWc0V2MEpvc0NCQlRneFZnSWxnZ3pmMWpSLW5nMFNzdFdXUXpLQnA1dkJDSHRwcDlWaXFqNXJJYUZQR1JYY2RsejBQd25fQm9COTZjamVoUHpIaVdWNQ",
+      "note": "Thị trường phân bón hạ nhiệt do nhu cầu yếu, tạo thách thức cho biên lợi nhuận nhóm ngành đạm.",
+      "source_name": "Tin nhanh chứng khoán",
+      "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdUdKYzhLZWxaZVNQWDcxNG9Zd2JnVzdyUEtIS1J4Vk85MVlmUXN2TFFJTjZvWGl1M3JEZkxpSktnNEVMWVdNd1gzdjdLb3NYU3FWN19ocXc4YWpyeVptTGxDVlAwcDFIRnVQWUJaRDdHZ3VqMlJCcURZM0pzNkxKQlJjUzl3amhNV3BVUXlIRnFhRVlMWHIwM2tNOVdHY2tZWktKeXVvWFU0OGtmVE1VOU1FV0VyMFpGMV9Fb05xWdIBuwFBVV95cUxNR0VpVlVNWnJYdThTYTFUWFhBRDlUNGtVUmlnVnJDZ09FU3cwdDBhd0o3d1hiRmUyT1RSWm5scU9BbVgwV3p5SFhjVXR1bm50M0NrU2djeXpiX1M0bDJ0V0lBU24ydks3UVQ1czVyaWdRdFFMR0NGUWxyTG9fVkNtdjhWYVFJd3VNZVBocFJZZVA1RmpkUnpxQnNLalV0bThJcGhmd1lSZlg3TlpCZWhhSkt6X1A5M05kSFIw?oc=5",
       "updated_at": "2026-12-01"
     },
     {
@@ -236,19 +236,19 @@
       "change_pct": 0.0,
       "change_text": "+15-20%",
       "signal": "red",
-      "note": "Cước vận tải biển tăng vọt do mùa cao điểm đến sớm và căng thẳng vận tải biển quốc tế, tạo áp lực lớn lên chi phí logistics.",
-      "source_name": "Tạp chí Doanh nghiệp và Hội nhập",
-      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMkRZOXBlamkwT25xY0d2aG9lUU5yTi1ZblRPcElOeS1SMkczX18tRWp1eWExT2lfSkpyYktIWUdnUERTanVzUVJ5V0lVNGhiTTY3Z1hSQmo3bllPNV84enczdmEtMXZBWWhMRm1lZmZQblVNZjJIX3BQTi1EaUtrblBUd0p0WUpjXzF6V2pKdTVfOTlNOThtSFRnLWxYU09HTkJ3b2t6T1VraGE2RlJVRw",
+      "note": "Cước vận tải container và biển tăng mạnh gây gia tăng áp lực chi phí logistics cho doanh nghiệp xuất nhập khẩu.",
+      "source_name": "Tin nhanh chứng khoán",
+      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMWQyaW0yeml5SE45SmJVYmZZYW9LZjlycnBCbU01VFNfbmhnZ3hFMllMQzlOOWJiakhBSG9naVE1TG81UGpTaTVZS0RJZ1I1U0RsZTQ3cW5VYlFvR213NWRUSWp4aVlwS0NLRFF6XzJhMmo0QXowR2dIcXVrX1FQYTg3TVVXRE4zTDB2QUdNZEhiMk5sYVVobmNQcEh3UVHSAZsBQVVfeXFMTmU4bktGV0VwTVN0VVg0TEp2d21IWEh0dHRqSFQwRUN4XzJZcE1PcWY3cnFxaENRQTY2cGxEbkNCRl9qc1pHWkduQ3dPYXhYR2hCOHA4VkRRU2hhdW5jQVpldllZZ3Y5U1I4ak5wcDExcDVjdVNCaUN1eVd6MFVUODlCNzIxZVRhQ09oRHVEb2I2MnNRcUtGNzNpOFk?oc=5",
       "updated_at": "2026-12-01"
     },
     {
       "id": "copper",
       "name": "Giá Đồng (COMEX)",
       "pillar": "commodity",
-      "value": "5.626",
+      "value": "5.615",
       "unit": "USD/lb",
-      "change_pct": 2.99,
-      "change_text": "+2.99%",
+      "change_pct": 2.8,
+      "change_text": "+2.80%",
       "signal": "green",
       "note": "Tín hiệu tích cực cho cầu công nghiệp & năng lượng",
       "source_name": "Yahoo Finance",
@@ -259,10 +259,10 @@
       "id": "corn",
       "name": "Giá Ngô (CBOT)",
       "pillar": "commodity",
-      "value": "457.75",
+      "value": "457.00",
       "unit": "USc/bushel",
-      "change_pct": 3.92,
-      "change_text": "+3.92%",
+      "change_pct": 3.75,
+      "change_text": "+3.75%",
       "signal": "yellow",
       "note": "Chi phí đầu vào chăn nuôi ở vùng kiểm soát",
       "source_name": "Yahoo Finance",
@@ -292,155 +292,155 @@
       "change_pct": 0.0,
       "change_text": "Ổn định",
       "signal": "green",
-      "note": "Mặt bằng lãi suất Fed hạ nhiệt giúp giảm bớt áp lực tỷ giá USD/VND đối với Việt Nam.",
-      "source_name": "Federal Reserve",
-      "source_url": "https://www.federalreserve.gov",
+      "note": "Lãi suất Fed duy trì ổn định, giảm bớt áp lực tỷ giá ngoại tệ lên thị trường tài chính trong nước.",
+      "source_name": "baodautu",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMnlVcWYtRGFVUFo5LTJXX1NnS2kzdFhGSlR1YUxacUczcFRBRVJydm1ZNDV5WWpoQzNjaUhCMVo2V0ZqZWJVLXZ0SjRGakF4bjk0bU5XeWo4d1NOZUhvdWtTVmdRMVpvbGYtN1Vua0w5N09jbm8yMHQtOHpMMzZPVC1IMjdlV1lKMUprcU13QlRhSTlHNjNXSnNxUHBGSWRUZkphbmlFTzI0TTI2bF92V2xMYUdOWHc?oc=5",
       "updated_at": "2026-12-01"
     }
   ],
   "commodities_cycle": [
     {
       "group": "Thép / Quặng / Than cốc",
-      "phase": "Phục hồi đáy",
+      "phase": "Đáy suy thoái / Phục hồi chậm",
       "trend": "sideways",
       "key_metrics": "HRC Trung Quốc 515 USD/tấn, Quặng sắt 104 USD/tấn, Than cốc neo cao",
-      "vn_impact": "Biên lợi nhuận của các doanh nghiệp thép trong nước chịu áp lực từ chi phí đầu vào cao nhưng được hỗ trợ bởi nhu cầu đầu tư công."
+      "vn_impact": "Biên lợi nhuận các doanh nghiệp thép như HPG, HSG chịu áp lực chi phí đầu vào cao trong khi giá bán phục hồi chậm."
     },
     {
       "group": "Dầu khí",
-      "phase": "Ổn định",
+      "phase": "Dao động tích lũy",
       "trend": "down",
-      "key_metrics": "Dầu thô Brent ở mức 89.42 USD/thùng (giảm 6.52%)",
-      "vn_impact": "Chi phí đầu vào hạ nhiệt hỗ trợ nhóm ngành năng lượng và vận tải, nhưng tác động tiêu cực ngắn hạn lên doanh nghiệp thượng nguồn."
+      "key_metrics": "Dầu Brent 89.15 USD/thùng (giảm 6.81%)",
+      "vn_impact": "Tác động tiêu cực nhẹ đến tâm lý cổ phiếu thượng nguồn (PVD, PVS), nhưng tích cực cho chi phí đầu vào của ngành vận tải và hóa chất."
     },
     {
       "group": "Phân bón",
-      "phase": "Điều chỉnh",
+      "phase": "Điều chỉnh giảm",
       "trend": "down",
-      "key_metrics": "Phân bón Ure (Trung Đông/Biển Đen) giảm sâu và hạ nhiệt",
-      "vn_impact": "Doanh nghiệp sản xuất phân bón đối mặt áp lực giảm giá bán đầu ra và thu hẹp biên lợi nhuận."
+      "key_metrics": "Phân bón Ure Trung Đông/Biển Đen hạ nhiệt, lao dốc",
+      "vn_impact": "Giảm áp lực chi phí vật tư cho nông nghiệp nhưng gây sức ép lên biên lợi nhuận của DPM, DCM."
     },
     {
       "group": "Vận tải biển",
-      "phase": "Tăng trưởng mạnh",
+      "phase": "Tăng trưởng nóng",
       "trend": "up",
-      "key_metrics": "Cước vận tải biển (WCI / BDI) tăng mạnh 15-20%",
-      "vn_impact": "Mang lại lợi thế doanh thu và biên lợi nhuận bứt phá cho các doanh nghiệp vận tải biển và logistics."
+      "key_metrics": "Cước vận tải biển WCI/BDI tăng mạnh 15-20%",
+      "vn_impact": "Mang lại lợi thế doanh thu lớn cho các hãng vận tải biển và logistics quốc tế (HAH, VOS)."
     },
     {
       "group": "Nông sản / Ngô",
-      "phase": "Phục hồi",
+      "phase": "Phục hồi ngắn hạn",
       "trend": "up",
-      "key_metrics": "Giá Ngô (CBOT) ở mức 457.75 USc/bushel (tăng 3.92%)",
-      "vn_impact": "Tăng chi phí nguyên liệu đầu vào cho các doanh nghiệp sản xuất thức ăn chăn nuôi và thịt."
+      "key_metrics": "Giá Ngô CBOT 457.00 USc/bushel (tăng 3.75%)",
+      "vn_impact": "Tăng chi phí nguyên liệu đầu vào cho các doanh nghiệp chăn nuôi và thức ăn chăn nuôi (MCH, DBC)."
     }
   ],
   "news": [
     {
-      "title": "Chênh lệch giá USD giữa thị trường tự do và ngân hàng nới rộng trong tháng 11",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/chenh-lech-gia-usd-giua-thi-truong-tu-do-va-ngan-hang-noi-rong-trong-thang-11.htm",
-      "published": "Tue, 01 Dec 2026 00:36:36 GMT",
-      "category": "fx",
-      "impact": "high",
-      "summary": "Áp lực tỷ giá tự do tăng mạnh đẩy khoảng cách với giá ngân hàng nới rộng. Điều này buộc Ngân hàng Nhà nước phải thắt chặt hơn các công cụ điều hành ngoại tệ. Tác động trực tiếp làm tăng chi phí vốn và rủi ro tỷ giá cho nhóm doanh nghiệp nhập khẩu.",
-      "sectors": [
-        "Ngân hàng",
-        "Bán lẻ"
-      ]
-    },
-    {
-      "title": "Thông tư 50/2026/TT-NHNN chính thức có hiệu lực từ ngày 1/12",
+      "title": "Thông tư 50/2026/TT-NHNN chính thức có hiệu lực quản lý an toàn ngân hàng",
       "source": "CafeF",
       "link": "https://cafef.vn/tu-hom-nay-1-12-quy-dinh-quan-trong-bac-nhat-nganh-ngan-hang-chinh-thuc-co-hieu-luc-truc-tiep-anh-huong-toi-hang-trieu-ty-dong-188261201102246072.chn",
       "published": "Tue, 01 Dec 26 10:20:00 +0700",
       "category": "monetary",
       "impact": "high",
-      "summary": "Quy định mới về giới hạn và tỷ lệ bảo đảm an toàn chính thức được áp dụng toàn hệ thống ngân hàng. Cơ chế này đòi hỏi các nhà băng phải chuẩn hóa bộ đệm vốn và thanh khoản khắt khe hơn. Tác động phân hóa mạnh dòng tiền đối với nhóm cổ phiếu Ngân hàng.",
+      "summary": "Quy định mới của NHNN chính thức áp dụng từ ngày 1/12/2026 nhằm siết chặt các giới hạn và tỷ lệ bảo đảm an toàn. Điều này đòi hỏi các ngân hàng thương mại phải tối ưu hóa bảng cân đối tài sản và nâng cao chất lượng tín dụng.",
       "sectors": [
         "Ngân hàng"
       ]
     },
     {
-      "title": "PMI sản xuất Việt Nam tháng 11 duy trì vùng mở rộng",
+      "title": "ACB huy động thành công 500 triệu USD từ 20 định chế tài chính quốc tế",
+      "source": "CafeF",
+      "link": "https://cafef.vn/acb-huy-dong-500-trieu-usd-tu-20-dinh-che-tai-chinh-quoc-te-lien-tiep-duoc-moodys-va-fitch-nang-hang-tin-nhiem-trong-vong-2-thang-188261201151702982.chn",
+      "published": "Tue, 01 Dec 26 15:16:00 +0700",
+      "category": "monetary",
+      "impact": "high",
+      "summary": "ACB hoàn tất khoản vay hợp vốn quốc tế lớn và được các tổ chức xếp hạng nâng hạng tín nhiệm. Sự kiện này củng cố năng lực thanh khoản ngoại tệ và uy tín vốn của ngân hàng trên thị trường quốc tế.",
+      "sectors": [
+        "Ngân hàng"
+      ]
+    },
+    {
+      "title": "PMI sản xuất tháng 11/2026 đạt 52.1 điểm nhờ đơn hàng mới tăng",
       "source": "Vietstock",
       "link": "http://vietstock.vn/2026/12/pmi-thang-112026so-luong-don-dat-hang-moi-tang-nhanh-hon-thuc-day-tang-san-luong-761-1519432.htm",
       "published": "Tue, 01 Dec 2026 09:12:00 +0700",
       "category": "policy",
-      "impact": "medium",
-      "summary": "Đơn đặt hàng mới tăng mạnh thúc đẩy sản lượng sản xuất tiếp tục duy trì đà tăng trưởng tích cực. Sự phục hồi của đơn hàng củng cố dòng tiền kinh doanh cốt lõi của các doanh nghiệp sản xuất. Tác động tích cực đến nhóm cổ phiếu Xây dựng/Đầu tư công và nguyên vật liệu.",
+      "impact": "high",
+      "summary": "Chỉ số PMI tiếp tục nằm trong vùng mở rộng do nhu cầu đơn hàng xuất khẩu và nội địa tăng cao. Điều này thúc đẩy sản lượng sản xuất công nghiệp và cải thiện doanh thu cho các doanh nghiệp niêm yết.",
       "sectors": [
         "Xây dựng/Đầu tư công",
-        "Thép"
+        "Xuất khẩu Dệt may/Thủy sản"
       ]
     },
     {
-      "title": "Thủ tướng kiên định mục tiêu tăng trưởng kinh tế từ 10% trở lên",
+      "title": "Thủ tướng kiên định mục tiêu tăng trưởng kinh tế từ 10% trở lên gắn với ổn định vĩ mô",
       "source": "Vietstock",
       "link": "http://vietstock.vn/2026/12/thu-tuongkien-dinh-muc-tieu-tang-truong-kinh-te-10-tro-len-gan-voi-giu-vung-on-dinh-kinh-te-vi-mo-761-1519442.htm",
       "published": "Tue, 01 Dec 2026 09:47:00 +0700",
       "category": "policy",
       "impact": "high",
-      "summary": "Chính phủ đẩy mạnh các gói kích thích và giải ngân đầu tư công cấp tốc vào cuối năm để đạt mục tiêu tăng trưởng. Việc bơm vốn quy mô lớn tạo đà lan tỏa mạnh mẽ cho hạ tầng và kinh tế vĩ mô. Tác động trực tiếp thúc đẩy kết quả kinh doanh nhóm Xây dựng và Vật liệu xây dựng.",
+      "summary": "Chính phủ đẩy mạnh các giải pháp trọng tâm nhằm đạt mục tiêu tăng trưởng cao cùng kiểm soát lạm phát. Định hướng này tạo ra nguồn lực lớn cho đầu tư hạ tầng và phát triển kinh tế vùng.",
       "sectors": [
         "Xây dựng/Đầu tư công",
         "BĐS"
       ]
     },
     {
-      "title": "Moody's nâng hạng tín nhiệm quốc tế cho nhiều ngân hàng Việt Nam",
-      "source": "CafeF",
-      "link": "https://cafef.vn/acb-duoc-moodys-nang-hang-len-ba2-chi-sau-6-thang-ghi-nhan-trien-vong-tich-cuc-188261201090006052.chn",
-      "published": "Tue, 01 Dec 26 08:59:00 +0700",
-      "category": "monetary",
+      "title": "Chênh lệch giá USD thị trường tự do và ngân hàng nới rộng trong tháng 11",
+      "source": "VnEconomy",
+      "link": "https://vneconomy.vn/chenh-lech-gia-usd-giua-thi-truong-tu-do-va-ngan-hang-noi-rong-trong-thang-11.htm",
+      "published": "Tue, 01 Dec 2026 00:36:36 GMT",
+      "category": "fx",
       "impact": "medium",
-      "summary": "Uy tín và năng lực tài chính của các ngân hàng thương mại được các tổ chức quốc tế đánh giá cao hơn. Động thái này giúp hạ chi phí huy động vốn ngoại tệ trên thị trường quốc tế. Tác động hỗ trợ tâm lý tích cực và định giá nhóm Ngân hàng.",
+      "summary": "Áp lực tỷ giá tự do tăng nhanh hơn kênh ngân hàng chính thức trong tháng qua. Điều này buộc NHNN phải tiếp tục sử dụng linh hoạt các công cụ tiền tệ để neo giữ ổn định ngoại hối.",
       "sectors": [
-        "Ngân hàng"
+        "Ngân hàng",
+        "Xuất khẩu Dệt may/Thủy sản"
       ]
     },
     {
-      "title": "Mỹ cảnh báo doanh nghiệp về rủi ro khi kinh doanh tại Trung Quốc",
+      "title": "Washington cảnh báo doanh nghiệp Mỹ về rủi ro khi giao thương với Trung Quốc",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/washington-canh-bao-doanh-nghiep-my-ve-rui-ro-khi-lam-an-voi-trung-quoc.htm",
       "published": "Tue, 01 Dec 2026 03:10:29 GMT",
       "category": "geopolitics",
       "impact": "medium",
-      "summary": "Chính quyền Mỹ gia tăng cảnh báo rủi ro pháp lý và thương mại đối với dòng vốn đầu tư vào thị trường Trung Quốc. Xu hướng dịch chuyển chuỗi cung ứng toàn cầu sang các nước thứ ba được thúc đẩy mạnh mẽ hơn. Tác động tích cực đến thu hút vốn FDI và hạ tầng KCN tại Việt Nam.",
+      "summary": "Chính quyền Mỹ gia tăng siết chặt quy định kinh doanh liên quan đến thị trường Trung Quốc. Động thái này thúc đẩy xu hướng dịch chuyển chuỗi cung ứng sang các nước thứ ba, trong đó có Việt Nam.",
       "sectors": [
         "BĐS",
-        "Xây dựng/Đầu tư công"
+        "Cảng biển/Logistics"
       ]
     },
     {
-      "title": "Thị trường tiền số mất 350 tỷ USD vốn hóa trong tháng 11",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/thi-truong-bitcoin-mat-350-ty-usd-von-hoa-trong-thang-11.htm",
-      "published": "Tue, 01 Dec 2026 04:12:54 GMT",
-      "category": "commodity",
-      "impact": "medium",
-      "summary": "Sự lao dốc mạnh của thị trường tài sản rủi ro toàn cầu phản ánh xu hướng rút ròng dòng tiền đầu cơ. Tâm lý thận trọng lan sang các thị trường tài chính cận biên và mới nổi. Tác động làm giảm thanh khoản ngắn hạn trên thị trường Chứng khoán.",
-      "sectors": [
-        "Chứng khoán"
-      ]
-    },
-    {
-      "title": "Bộ Công Thương chuẩn bị điều chỉnh Quy hoạch điện VIII",
+      "title": "Bộ Công Thương thành lập hội đồng thẩm định điều chỉnh Quy hoạch điện VIII",
       "source": "CafeF",
       "link": "https://cafef.vn/chuan-bi-dieu-chinh-quy-hoach-dien-viii-188261201104226107.chn",
       "published": "Tue, 01 Dec 26 11:42:00 +0700",
       "category": "policy",
       "impact": "medium",
-      "summary": "Việc thành lập hội đồng thẩm định để điều chỉnh quy hoạch điện quốc gia mở ra không gian phát triển mới cho hạ tầng năng lượng. Cơ chế pháp lý thông thoáng hơn thúc đẩy dòng vốn đầu tư tư nhân và công vào ngành điện. Tác động tích cực đến nhóm cổ phiếu Điện/Nước.",
+      "summary": "Việc điều chỉnh quy hoạch năng lượng quốc gia phản ánh thực tế nhu cầu phát triển nguồn điện mới. Quyết định này mở ra dư địa pháp lý và định hướng dòng vốn đầu tư vào hạ tầng năng lượng sạch.",
       "sectors": [
         "Điện/Nước"
+      ]
+    },
+    {
+      "title": "Thị trường Bitcoin mất 350 tỷ USD vốn hóa trong tháng 11",
+      "source": "VnEconomy",
+      "link": "https://vneconomy.vn/thi-truong-bitcoin-mat-350-ty-usd-von-hoa-trong-thang-11.htm",
+      "published": "Tue, 01 Dec 2026 04:12:54 GMT",
+      "category": "commodity",
+      "impact": "medium",
+      "summary": "Thị trường tiền số trải qua tháng suy giảm mạnh nhất trong nhiều năm làm thay đổi khẩu vị rủi ro toàn cầu. Diễn biến này có thể thu hút dòng tiền dịch chuyển trở lại các kênh tài sản truyền thống như chứng khoán.",
+      "sectors": [
+        "Chứng khoán"
       ]
     }
   ],
   "meta": {
     "layer1_status": "ok (7/7)",
     "layer2_count": 107,
-    "layer3a_mode": "gemini-3.8-flash_rss_fallback",
+    "layer3a_mode": "gemini-3.5-flash-lite_rss_fallback",
     "layer3b_status": "ok"
   }
 }
