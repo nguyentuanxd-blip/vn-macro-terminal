@@ -1,12 +1,12 @@
 indicator_id,observation_date,value,unit,source_name,freshness_status
-brent,2026-12-01,89.41,USD/thùng,Yahoo Finance,FRESH
+brent,2026-12-01,89.15,USD/thùng,Yahoo Finance,FRESH
 china_hrc,2026-11-29,515.0,USD/tấn,Mysteel / TradingEconomics,MANUAL
 china_stimulus_index,2026-11-28,0.5,điểm,PBOC / Bộ Tài chính TQ,MANUAL
 coking_coal,2026-11-29,205.0,USD/tấn,TradingEconomics,MANUAL
-copper,2026-12-01,5.615,USD/lb,Yahoo Finance,FRESH
+copper,2026-12-01,5.619,USD/lb,Yahoo Finance,FRESH
 corn,2026-12-01,457.0,USc/bushel,Yahoo Finance,FRESH
-dxy,2026-12-01,104.16,điểm,Yahoo Finance,FRESH
-gold,2026-12-01,3679.5,USD/oz,Yahoo Finance,FRESH
+dxy,2026-12-01,104.18,điểm,Yahoo Finance,FRESH
+gold,2026-12-01,3680.3,USD/oz,Yahoo Finance,FRESH
 iron_ore_62,2026-11-29,104.0,USD/tấn,TradingEconomics,MANUAL
 shipping_wci,2026-11-28,3280.0,USD/FEU,Drewry WCI,MANUAL
 urea_fertilizer,2026-11-29,365.0,USD/tấn,TradingEconomics,MANUAL
