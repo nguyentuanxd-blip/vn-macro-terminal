@@ -1,20 +1,30 @@
 indicator_id,observation_date,value,unit,source_name,freshness_status
 brent,2026-12-01,89.44,USD/thùng,Yahoo Finance,FRESH
+brent,2026-12-02,95.57,USD/thùng,Yahoo Finance,FRESH
 china_hrc,2026-11-29,515.0,USD/tấn,Mysteel / TradingEconomics,MANUAL
 china_stimulus_index,2026-11-28,0.5,điểm,PBOC / Bộ Tài chính TQ,MANUAL
 coking_coal,2026-11-29,205.0,USD/tấn,TradingEconomics,MANUAL
 copper,2026-12-01,5.608,USD/lb,Yahoo Finance,FRESH
+copper,2026-12-02,5.638,USD/lb,Yahoo Finance,FRESH
 corn,2026-12-01,457.0,USc/bushel,Yahoo Finance,FRESH
+corn,2026-12-02,464.25,USc/bushel,Yahoo Finance,FRESH
 dxy,2026-12-01,104.14,điểm,Yahoo Finance,FRESH
+dxy,2026-12-02,104.76,điểm,Yahoo Finance,FRESH
 gold,2026-12-01,3678.0,USD/oz,Yahoo Finance,FRESH
+gold,2026-12-02,3672.0,USD/oz,Yahoo Finance,FRESH
 iron_ore_62,2026-11-29,104.0,USD/tấn,TradingEconomics,MANUAL
 shipping_wci,2026-11-28,3280.0,USD/FEU,Drewry WCI,MANUAL
 urea_fertilizer,2026-11-29,365.0,USD/tấn,TradingEconomics,MANUAL
 us10y,2026-11-30,4.92,%,Yahoo Finance,FRESH
+us10y,2026-12-01,5.05,%,Yahoo Finance,FRESH
+us10y,2026-12-02,5.05,%,Yahoo Finance,FRESH
 us_tariff_risk_index,2026-11-30,1.0,điểm,USTR / Tổng hợp Thương mại,MANUAL
 usd_vnd_buy_cash,2026-12-01,25760.0,VND,Vietcombank XML,FRESH
+usd_vnd_buy_cash,2026-12-02,25960.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_transfer,2026-12-01,25790.0,VND,Vietcombank XML,FRESH
+usd_vnd_buy_transfer,2026-12-02,25990.0,VND,Vietcombank XML,FRESH
 usd_vnd_sell,2026-12-01,26170.0,VND,Vietcombank XML,FRESH
+usd_vnd_sell,2026-12-02,26370.0,VND,Vietcombank XML,FRESH
 vn_cpi_yoy,2026-11-30,3.88,%,Tổng cục Thống kê (GSO),MANUAL
 vn_credit_growth_ytd,2026-11-25,12.8,%,Ngân hàng Nhà nước (SBV),MANUAL
 vn_gdp_yoy,2026-09-30,7.4,%,Tổng cục Thống kê (GSO),MANUAL

@@ -55,13 +55,29 @@ def compute_input_hash(
     indicators: list[dict[str, Any]],
     rss_pool: list[dict[str, Any]],
     cycle_phase: str,
+    market_valuation: dict[str, Any] | None = None,
 ) -> str:
     ind_sig = [
         (i.get("id"), i.get("value"), i.get("observation_date"))
         for i in sorted(indicators, key=lambda x: x.get("id", ""))
     ]
     news_sig = [(n.get("news_id"), n.get("title")) for n in rss_pool[:50]]
-    raw = json.dumps({"ind": ind_sig, "news": news_sig, "phase": cycle_phase}, ensure_ascii=False, sort_keys=True)
+    val_sig = None
+    if isinstance(market_valuation, dict):
+        val_sig = (
+            market_valuation.get("vnindex"),
+            market_valuation.get("pe_ttm"),
+            market_valuation.get("deposit_rate_12m_pct"),
+            market_valuation.get("government_bond_10y_pct"),
+            market_valuation.get("deposit_spread_pp"),
+            market_valuation.get("bond_spread_pp"),
+            market_valuation.get("valuation_regime"),
+        )
+    raw = json.dumps(
+        {"ind": ind_sig, "news": news_sig, "phase": cycle_phase, "val": val_sig},
+        ensure_ascii=False,
+        sort_keys=True,
+    )
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
@@ -197,12 +213,18 @@ def synthesize_with_ai(
     cycle_info: dict[str, Any],
     rss_pool: list[dict[str, Any]],
     cache_path: Path,
+    market_valuation: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """
     Run AI synthesis with input-hash caching and 5-tier model cascade.
     AI NEVER modifies numbers or invents URLs.
     """
-    input_hash = compute_input_hash(indicators, rss_pool, cycle_info.get("cycle_phase", "unknown"))
+    input_hash = compute_input_hash(
+        indicators,
+        rss_pool,
+        cycle_info.get("cycle_phase", "unknown"),
+        market_valuation=market_valuation,
+    )
 
     # 1. Check Input Hash Cache
     if cache_path.exists():
@@ -263,6 +285,23 @@ def synthesize_with_ai(
         for n in rss_pool[:35]
     ]
 
+    val_block = ""
+    if isinstance(market_valuation, dict):
+        compact_val = {
+            "vnindex": market_valuation.get("vnindex"),
+            "pe_ttm": market_valuation.get("pe_ttm"),
+            "earnings_yield_pct": market_valuation.get("earnings_yield_pct"),
+            "deposit_rate_12m_pct": market_valuation.get("deposit_rate_12m_pct"),
+            "government_bond_10y_pct": market_valuation.get("government_bond_10y_pct"),
+            "deposit_spread_pp": market_valuation.get("deposit_spread_pp"),
+            "bond_spread_pp": market_valuation.get("bond_spread_pp"),
+            "valuation_regime": market_valuation.get("valuation_regime"),
+        }
+        val_block = (
+            "\nĐỊNH GIÁ THỊ TRƯỜNG & CHÊNH LỆCH LỢI SUẤT (PYTHON ENGINE — dùng đúng thuật ngữ deposit_spread_pp / bond_spread_pp, KHÔNG gọi là ERP):\n"
+            f"{json.dumps(compact_val, ensure_ascii=False)}\n"
+        )
+
     prompt = f"""Bạn là Chuyên gia Chiến lược Vĩ mô Việt Nam tại quỹ đầu tư tổ chức.
 QUY TẮC TUYỆT ĐỐI:
 - KHÔNG tự sửa hoặc bịa số liệu. Chỉ diễn giải từ dữ liệu Python đã tính sẵn bên dưới.
@@ -270,7 +309,7 @@ QUY TẮC TUYỆT ĐỐI:
 
 CHỈ BÁO THỰC TẾ:
 {json.dumps(compact_ind, ensure_ascii=False)}
-
+{val_block}
 CHU KỲ KINH TẾ (RULE ENGINE):
 Pha: {cycle_info.get('cycle_phase')} | Lý do: {cycle_info.get('cycle_reason')}
 
