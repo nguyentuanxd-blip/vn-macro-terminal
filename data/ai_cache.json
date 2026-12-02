@@ -1,159 +1,157 @@
 {
-  "input_hash": "9f6b327338d49227e7865e15e299fe3fc1f555b945087b22d0f457c6ed7647cb",
+  "input_hash": "edc812f49c9c2f8cdb604e85daead36aba2b00361e89e9ff738286b05bc95282",
   "ai_model": "gemini-3.5-flash-lite",
   "result": {
     "daily_brief": [
-      "Pha kinh tế Việt Nam hiện duy trì ở chu kỳ mở rộng với GDP YoY đạt 7.4% và tăng trưởng tín dụng YTD đạt 12.8% (tính đến 25/11/2026), kết hợp giải ngân đầu tư công đạt 68.5% kế hoạch năm.",
-      "Thanh khoản hệ thống ổn định với lãi suất liên ngân hàng qua đêm (ON) ở mức 3.85% (giảm 0.25%) và NHNN bơm ròng OMO & tín phiếu tuần đạt 45,000 tỷ VND.",
-      "Áp lực tỷ giá và lạm phát được chú ý khi USD/VND bán ra tại VCB neo ở 26,300 VND (tăng 130 VND), DXY đạt 104.74 điểm và CPI YoY ghi nhận mức 3.88%.",
-      "Thị trường hàng hóa quốc tế diễn biến trái chiều với dầu Brent giảm về 92.34 USD/thùng, vàng COMEX ở mức 3,611.4 USD/oz và giá đồng tăng lên 5.583 USD/lb."
+      "Kinh tế Việt Nam duy trì pha mở rộng với GDP quý 3/2026 tăng 7.4% YoY, PMI sản xuất tháng 11 đạt 52.1 điểm và tăng trưởng tín dụng YTD đạt 12.8%.",
+      "Thanh khoản hệ thống ghi nhận NHNN hút/bơm ròng OMO & Tín phiếu tuần ở mức 45,000 tỷ VND, lãi suất liên ngân hàng ON giảm về 3.85% và 1W về 4.25%.",
+      "Áp lực tỷ giá hiện hữu khi USD/VND bán ra tại VCB neo ở 26,340 VND trong bối cảnh DXY đạt 104.61 điểm và lợi suất US10Y ở mức 5.05%.",
+      "Đầu tư công tiếp tục tăng tốc mạnh với tỷ lệ giải ngân đạt 68.5% kế hoạch năm, hỗ trợ đắc lực cho nhóm Xây dựng/Đầu tư công."
     ],
-    "ai_commentary": "Rủi ro lớn nhất hiện nay nằm ở áp lực tỷ giá USD/VND tăng cao khi DXY và lợi suất US10Y neo ở mức cao, có thể tạo sức ép lên chi phí nhập khẩu nguyên vật liệu và thanh khoản ngoại tệ của hệ thống ngân hàng.",
+    "ai_commentary": "Rủi ro lớn nhất hiện nay xoay quanh áp lực tỷ giá và chi phí vốn quốc tế khi lợi suất US10Y duy trì ở mức cao 5.05%, đòi hỏi NHNN phải linh hoạt điều tiết thanh khoản qua OMO để ổn định mặt bằng lãi suất trong nước.",
     "news": [
       {
-        "news_id": "N002",
-        "title": "Giá vàng bấp bênh vì áp lực từ triển vọng lãi suất cao hơn lâu hơn của Fed",
+        "news_id": "N031",
+        "title": "Lãnh đạo NHNN nói về tình hình lãi suất, tỷ giá và thanh khoản cuối năm 2026",
+        "source": "CafeF",
+        "link": "https://cafef.vn/lanh-dao-nhnn-noi-gi-ve-tinh-hinh-lai-suat-ty-gia-thanh-khoan-cuoi-nam-2026-188261202134645898.chn",
+        "published_at": "Wed, 02 Dec 26 13:46:00 +0700",
+        "category": "monetary",
+        "impact": "high",
+        "event_summary": "Ngân hàng Nhà nước sử dụng linh hoạt các công cụ nghiệp vụ thị trường mở và hoán đổ để hỗ trợ thanh khoản cuối năm.",
+        "transmission_mechanism": "Giúp cân đối nguồn vốn hệ thống, kìm hãm đà tăng của lãi suất liên ngân hàng và ổn định chi phí vốn đầu vào cho các tổ chức tín dụng.",
+        "beneficiaries": [
+          "Ngân hàng"
+        ],
+        "pressured_sectors": [
+          "Bất động sản"
+        ],
+        "expected_lag": "Ngay lập tức",
+        "watch_confirmation": "Biến động lãi suất liên ngân hàng ON và khối lượng trúng thầu OMO hàng tuần."
+      },
+      {
+        "news_id": "N005",
+        "title": "Giá vàng biến động quanh mốc 3.600 USD/oz dưới áp lực lãi suất cao",
         "source": "VnEconomy",
         "link": "https://vneconomy.vn/gia-vang-bap-benh-moc-3600-usdoz-vi-ap-luc-tu-trien-vong-lai-suat-cao-hon-lau-hon.htm",
         "published_at": "Wed, 02 Dec 2026 01:30:47 GMT",
         "category": "commodity",
         "impact": "medium",
-        "event_summary": "Giá vàng quốc tế giảm mạnh và tuột mốc 3,600 USD/oz do áp lực từ triển vọng Fed duy trì lãi suất cao và sức mạnh của đồng USD.",
-        "transmission_mechanism": "Giá vàng thế giới biến động mạnh làm thu hẹp chênh lệch giá vàng trong nước, tác động đến tâm lý dòng tiền trú ẩn.",
+        "event_summary": "Vàng quốc tế chịu áp lực điều chỉnh do triển vọng duy trì lãi suất cao lâu hơn từ Cục Dự trữ Liên bang Mỹ (Fed).",
+        "transmission_mechanism": "Tác động tâm lý lên thị trường vàng miếng và vàng nhẫn trong nước, thu hẹp biên độ chênh lệch giá mua bán.",
         "beneficiaries": [],
         "pressured_sectors": [
           "Ngân hàng"
         ],
         "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Biến động chỉ số DXY và phát ngôn từ các quan chức Fed."
+        "watch_confirmation": "Chỉ số DXY và diễn biến giá vàng thế giới COMEX."
       },
       {
-        "news_id": "N004",
-        "title": "Khơi thông dòng tiền kinh doanh với giải pháp bảo lãnh doanh nghiệp linh hoạt",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/khoi-thong-dong-tien-kinh-doanh-voi-giai-phap-bao-lanh-doanh-nghiep-linh-hoat.htm",
-        "published_at": "Tue, 01 Dec 2026 08:30:00 GMT",
-        "category": "monetary",
-        "impact": "high",
-        "event_summary": "Nhu cầu về thư bảo lãnh ngân hàng và vốn lưu động tăng cao đối với các doanh nghiệp nhỏ trong bối cảnh hợp đồng thắt chặt.",
-        "transmission_mechanism": "Gia tăng nhu cầu dịch vụ tài chính và bảo lãnh giúp các ngân hàng thương mại mở rộng thu nhập phí và tín dụng.",
-        "beneficiaries": [
-          "Ngân hàng",
-          "Xây dựng/Đầu tư công"
-        ],
-        "pressured_sectors": [],
-        "expected_lag": "1–2 quý",
-        "watch_confirmation": "Tăng trưởng tín dụng thực tế và biên lãi ròng (NIM) của các ngân hàng."
-      },
-      {
-        "news_id": "N005",
-        "title": "Đòn bẩy tài chính từ SeABank với đặc quyền miễn phí bảo lãnh dự thầu trực tuyến",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/don-bay-tai-chinh-tu-seabank-voi-dac-quyen-mien-phi-bao-lanh-du-thau-truc-tuyen.htm",
-        "published_at": "Tue, 01 Dec 2026 08:04:49 GMT",
-        "category": "monetary",
-        "impact": "medium",
-        "event_summary": "Đầu tư công tăng tốc cuối năm kéo theo nhu cầu phát hành bảo lãnh dự thầu trực tuyến tăng mạnh.",
-        "transmission_mechanism": "Hỗ trợ giảm chi phí tài chính cho nhà thầu, thúc đẩy tiến độ giải ngân đầu tư công và tăng thu nhập dịch vụ cho ngân hàng.",
-        "beneficiaries": [
-          "Ngân hàng",
-          "Xây dựng/Đầu tư công"
-        ],
-        "pressured_sectors": [],
-        "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Tốc độ giải ngân đầu tư công thực tế theo tháng."
-      },
-      {
-        "news_id": "N007",
-        "title": "TP. Hồ Chí Minh vượt dự toán thu ngân sách, hướng tới mục tiêu 1 triệu tỷ đồng",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/tp-ho-chi-minh-vuot-du-toan-thu-ngan-sach-huong-toi-muc-tieu-1-trieu-ty-dong.htm",
-        "published_at": "Tue, 01 Dec 2026 05:01:34 GMT",
+        "news_id": "N021",
+        "title": "Hà Nội dự kiến đạt mục tiêu tăng trưởng kinh tế 10,26% trong năm 2026",
+        "source": "CafeF",
+        "link": "https://cafef.vn/chu-tich-ubnd-tp-vu-dai-thang-ha-noi-du-kien-tang-truong-1026-trong-nam-2026-188261202135945085.chn",
+        "published_at": "Wed, 02 Dec 26 14:30:00 +0700",
         "category": "policy",
         "impact": "high",
-        "event_summary": "TP.HCM ghi nhận thu ngân sách đến hết tháng 11/2026 đạt 657,608 tỷ đồng, vượt 5% dự toán Chính phủ.",
-        "transmission_mechanism": "Nguồn thu ngân sách vượt dự toán tạo dư địa tài fiscal lớn để đẩy mạnh các dự án cơ sở hạ tầng trọng điểm.",
+        "event_summary": "Lãnh đạo TP. Hà Nội công bố ước tính tăng trưởng kinh tế năm 2026 đạt mức cao 10,26% tại phiên họp Chính phủ.",
+        "transmission_mechanism": "Thúc đẩy nhu cầu đầu tư hạ tầng, giải ngân vốn đầu công và kích thích hoạt động kinh doanh bán lẻ tại khu vực trọng điểm phía Bắc.",
         "beneficiaries": [
           "Xây dựng/Đầu tư công",
           "Bất động sản"
         ],
         "pressured_sectors": [],
         "expected_lag": "1–2 quý",
-        "watch_confirmation": "Tiến độ giải ngân vốn đầu tư công tại các địa phương trọng điểm."
-      },
-      {
-        "news_id": "N010",
-        "title": "Washington cảnh báo doanh nghiệp Mỹ về rủi ro khi làm ăn với Trung Quốc",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/washington-canh-bao-doanh-nghiep-my-ve-rui-ro-khi-lam-an-voi-trung-quoc.htm",
-        "published_at": "Tue, 01 Dec 2026 03:10:29 GMT",
-        "category": "geopolitics",
-        "impact": "high",
-        "event_summary": "Chính quyền Mỹ đưa ra cảnh báo cho các doanh nghiệp và cá nhân Mỹ hoạt động kinh doanh tại Trung Quốc.",
-        "transmission_mechanism": "Gia tăng rủi ro chiến tranh thương mại, thúc đẩy nhanh hơn làn sóng dịch chuyển chuỗi cung ứng FDI sang các quốc gia thay thế như Việt Nam.",
-        "beneficiaries": [
-          "Cảng biển/Logistics",
-          "Bất động sản"
-        ],
-        "pressured_sectors": [],
-        "expected_lag": "1–2 quý",
-        "watch_confirmation": "Dòng vốn FDI đăng ký và thực hiện vào Việt Nam."
+        "watch_confirmation": "Tiến độ triển khai các dự án hạ tầng lớn và số liệu giải ngân đầu tư công thực tế."
       },
       {
         "news_id": "N027",
-        "title": "Bay hiệu chuẩn đường băng thứ 2, chuẩn bị đưa sân bay Long Thành vào khai thác",
+        "title": "Thông tin mới về siêu dự án đường sắt 5,6 tỷ USD kết nối Hà Nội và Quảng Ninh",
         "source": "CafeF",
-        "link": "https://cafef.vn/bay-hieu-chuan-duong-bang-thu-2-chuan-bi-dua-san-bay-long-thanh-vao-khai-thac-188261201191818802.chn",
-        "published_at": "Tue, 01 Dec 26 19:21:00 +0700",
+        "link": "https://cafef.vn/sieu-du-an-duong-sat-56-ty-usd-do-vinspeed-cua-ty-phu-pham-nhat-vuong-dau-tu-co-thong-tin-moi-18826120211201771.chn",
+        "published_at": "Wed, 02 Dec 26 11:23:00 +0700",
         "category": "policy",
         "impact": "high",
-        "event_summary": "Sân bay Long Thành tiến hành bay hiệu chuẩn hệ thống dẫn đường và đèn hiệu để chuẩn bị đưa vào khai thác.",
-        "transmission_mechanism": "Đánh dấu bước tiến lớn trong hạ tầng giao thông quốc gia, thúc đẩy hoạt động vận tải hàng không và logistics vùng kinh tế trọng điểm phía Nam.",
+        "event_summary": "Dự án đường sắt tốc độ cao trị giá 5,6 tỷ USD do tư nhân đầu tư có bước tiến triển mới nhằm rút ngắn thời gian di chuyển.",
+        "transmission_mechanism": "Tạo hiệu ứng lan tỏa mạnh mẽ cho thị trường bất động sản vùng phụ cận và nhu cầu vật liệu xây dựng như thép, xi măng.",
         "beneficiaries": [
-          "Hàng không",
-          "Cảng biển/Logistics",
-          "Xây dựng/Đầu tư công"
+          "Xây dựng/Đầu tư công",
+          "Thép",
+          "Bất động sản"
         ],
         "pressured_sectors": [],
-        "expected_lag": "1–2 quý",
-        "watch_confirmation": "Lịch trình chính thức đưa sân bay vào vận hành thương mại."
+        "expected_lag": "2–4 quý",
+        "watch_confirmation": "Phê duyệt quy hoạch chi tiết và tiến độ khởi công dự án."
       },
       {
-        "news_id": "N028",
-        "title": "14 tỷ giao dịch trong kho dữ liệu ngành thuế: Quản lý chặt thương mại điện tử",
+        "news_id": "N029",
+        "title": "Hai tuyến đường cao tốc Bắc – Nam điều chỉnh tăng phí từ ngày 1-1-2027",
         "source": "CafeF",
-        "link": "https://cafef.vn/14-ty-giao-dich-trong-kho-du-lieu-nganh-thue-het-thoi-giau-doanh-thu-188261201155807467.chn",
-        "published_at": "Tue, 01 Dec 26 18:12:00 +0700",
+        "link": "https://cafef.vn/hai-tuyen-duong-cao-toc-bac-nam-tang-phi-tu-ngay-1-1-2027-188261202102648381.chn",
+        "published_at": "Wed, 02 Dec 26 11:00:00 +0700",
         "category": "policy",
         "impact": "medium",
-        "event_summary": "Cơ quan thuế đã hình thành kho dữ liệu thương mại điện tử với hơn 14 tỷ lượt giao dịch để minh bạch hóa doanh thu.",
-        "transmission_mechanism": "Tăng cường quản lý thuế đối với các hộ kinh doanh và doanh nghiệp bán lẻ, đảm bảo công bằng môi trường kinh doanh.",
+        "event_summary": "Các tuyến cao tốc Diễn Châu – Bãi Vọt và Cam Lâm – Vĩnh Hảo chuẩn bị tăng mức phí sử dụng đường bộ theo lộ trình BOT.",
+        "transmission_mechanism": "Làm tăng chi phí vận tải logistics ngắn hạn nhưng cải thiện dòng tiền và biên lợi nhuận cho các doanh nghiệp sở hữu dự án hạ tầng BOT.",
+        "beneficiaries": [
+          "Cảng biển/Logistics"
+        ],
+        "pressured_sectors": [
+          "Hàng hóa thiết yếu"
+        ],
+        "expected_lag": "1 quý",
+        "watch_confirmation": "Lộ trình thực hiện và phản ứng của các doanh nghiệp vận tải."
+      },
+      {
+        "news_id": "N032",
+        "title": "NHNN đề xuất bãi bỏ các quy định điều kiện kinh doanh dịch vụ ngoại hối",
+        "source": "CafeF",
+        "link": "https://cafef.vn/nhnn-de-xuat-bai-bo-hai-nghi-dinh-ve-dieu-kien-kinh-doanh-dich-vu-ngoai-hoi-18826120211382588.chn",
+        "published_at": "Wed, 02 Dec 26 12:37:00 +0700",
+        "category": "fx",
+        "impact": "medium",
+        "event_summary": "Ngân hàng Nhà nước tiến hành rà soát, đề xuất bãi bỏ một số nghị định về điều kiện hoạt động cung ứng dịch vụ ngoại hối.",
+        "transmission_mechanism": "Cải thiện thủ tục hành chính, tạo môi trường kinh doanh thông thoáng hơn cho các tổ chức tín dụng cung cấp dịch vụ ngoại tệ.",
         "beneficiaries": [
           "Ngân hàng"
         ],
-        "pressured_sectors": [
-          "Bán lẻ"
-        ],
+        "pressured_sectors": [],
         "expected_lag": "1–2 quý",
-        "watch_confirmation": "Mức độ tuân thủ thuế và tác động đến doanh thu các doanh nghiệp bán lẻ."
+        "watch_confirmation": "Quyết định chính thức thông qua dự thảo bãi bỏ nghị định."
       },
       {
-        "news_id": "N034",
-        "title": "Đầu tư công tăng tốc, nhà thầu cần vốn theo vòng đời dự án",
+        "news_id": "N035",
+        "title": "SHB phát hành thành công trái phiếu quốc tế tại thị trường Singapore",
         "source": "CafeF",
-        "link": "https://cafef.vn/dau-tu-cong-tang-toc-nha-thau-can-von-theo-vong-doi-du-an-188261201134650666.chn",
-        "published_at": "Wed, 02 Dec 26 08:00:00 +0700",
+        "link": "https://cafef.vn/tong-giam-doc-shb-danh-cong-tai-so-giao-dich-chung-khoan-lon-nhat-dong-nam-a-ghi-dau-thuong-vu-phat-hanh-trai-phieu-quoc-te-tai-singapore-18826120212134512.chn",
+        "published_at": "Wed, 02 Dec 26 12:13:00 +0700",
         "category": "monetary",
-        "impact": "high",
-        "event_summary": "Nhu cầu vốn lưu động và hạn mức bảo lãnh của nhà thầu tăng mạnh trong bối cảnh đầu tư công và vốn FDI vào khu công nghiệp tăng tốc.",
-        "transmission_mechanism": "Tác động trực tiếp làm tăng nhu cầu tín dụng ngắn hạn và dịch vụ tài chính cho các doanh nghiệp thi công hạ tầng.",
+        "impact": "medium",
+        "event_summary": "Lãnh đạo Ngân hàng SHB thực hiện nghi thức đánh cồng tại Singapore, ghi nhận dấu mốc phát hành trái phiếu quốc tế thành công.",
+        "transmission_mechanism": "Mở rộng kênh huy động vốn ngoại với chi phí cạnh tranh, giúp củng cố bộ đệm vốn cấp 2 và thanh khoản ngoại tệ dài hạn.",
         "beneficiaries": [
-          "Xây dựng/Đầu tư công",
           "Ngân hàng"
         ],
         "pressured_sectors": [],
         "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Tốc độ giải ngân vốn đầu tư công thực tế."
+        "watch_confirmation": "Quy mô và lãi suất phát hành thực tế của các đợt tiếp theo."
+      },
+      {
+        "news_id": "N023",
+        "title": "Bộ Công Thương triển khai giải pháp bảo đảm nguồn cung và bình ổn thị trường dịp Tết",
+        "source": "CafeF",
+        "link": "https://cafef.vn/bo-cong-thuong-trien-khai-5-nhom-giai-phap-bao-dam-nguon-cung-binh-on-thi-truong-dip-tet-188261202133641787.chn",
+        "published_at": "Wed, 02 Dec 26 14:10:00 +0700",
+        "category": "policy",
+        "impact": "medium",
+        "event_summary": "Bộ Công Thương áp dụng các nhóm giải pháp nhằm bảo đảm nguồn hàng thiết yếu và bình ổn giá cả thị trường dịp Tết Nguyên đán.",
+        "transmission_mechanism": "Hỗ trợ ổn định chuỗi cung ứng hàng hóa, kích thích sức mua bán lẻ nội địa trong những tháng cuối năm.",
+        "beneficiaries": [
+          "Bán lẻ"
+        ],
+        "pressured_sectors": [],
+        "expected_lag": "1 quý",
+        "watch_confirmation": "Chỉ số tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng."
       }
     ]
   }
