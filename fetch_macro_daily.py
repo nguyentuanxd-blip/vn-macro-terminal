@@ -30,17 +30,21 @@ from collectors.market_api import (
     now_iso_vn,
 )
 from collectors.rss_collector import collect_rss_news
+from collectors.valuation_collector import collect_all_valuation_inputs
 from core.ai_synthesizer import synthesize_with_ai
 from core.cycle_engine import evaluate_commodities_cycle, evaluate_macro_cycle
 from core.transmission_engine import load_json_config, run_transmission_engine
+from core.valuation_engine import build_market_valuation_payload, write_json_atomic
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 CONFIG_DIR = BASE_DIR / "config"
 
 SNAPSHOT_PATH = DATA_DIR / "macro_latest.json"
+VALUATION_SNAPSHOT_PATH = DATA_DIR / "market_valuation_latest.json"
 OVERRIDES_PATH = DATA_DIR / "manual_overrides.json"
 HISTORY_CSV_PATH = DATA_DIR / "history" / "indicators_history.csv"
+VALUATION_HISTORY_CSV_PATH = DATA_DIR / "history" / "valuation_history.csv"
 AI_CACHE_PATH = DATA_DIR / "ai_cache.json"
 FACTORS_CFG_PATH = CONFIG_DIR / "factors.json"
 MATRIX_CFG_PATH = CONFIG_DIR / "transmission_matrix.json"
@@ -193,6 +197,28 @@ def run_pipeline() -> dict[str, Any]:
     cycle_info = evaluate_macro_cycle(combined_map)
     commodities_cycle = evaluate_commodities_cycle(combined_map)
 
+    # 4b. Market Valuation & Risk Premium Engine (V1.0 — Fault-Isolated, Pure Python, Atomic Output)
+    prev_valuation = load_previous_snapshot(VALUATION_SNAPSHOT_PATH)
+    market_valuation: dict[str, Any] | None = prev_valuation if prev_valuation else None
+    try:
+        val_inputs, val_history = collect_all_valuation_inputs(
+            csv_path=VALUATION_HISTORY_CSV_PATH,
+            prev_snapshot=prev_valuation,
+        )
+        market_valuation = build_market_valuation_payload(
+            collected=val_inputs,
+            history_rows=val_history,
+            as_of=fetched_at,
+        )
+        write_json_atomic(VALUATION_SNAPSHOT_PATH, market_valuation)
+        print(
+            f"[VAL] Lưu {VALUATION_SNAPSHOT_PATH.name} | VNINDEX={market_valuation['vnindex']} | "
+            f"PE={market_valuation['pe_ttm']} | Dep12M={market_valuation['deposit_rate_12m_pct']}% | "
+            f"DepSpread={market_valuation['deposit_spread_pp']}pp | Regime={market_valuation['valuation_regime']}"
+        )
+    except Exception as val_exc:
+        print(f"[VAL][WARN] Lỗi module Market Valuation (cô lập lỗi, giữ snapshot cũ): {val_exc}")
+
     # 5. RSS Collector + Free-Tier Safe AI Synthesizer (5-tier cascade + Input Hash Cache)
     rss_pool, rss_meta = collect_rss_news()
     ai_out = synthesize_with_ai(
@@ -201,6 +227,7 @@ def run_pipeline() -> dict[str, Any]:
         cycle_info=cycle_info,
         rss_pool=rss_pool,
         cache_path=AI_CACHE_PATH,
+        market_valuation=market_valuation,
     )
 
     auto_ok = sum(1 for v in auto_map.values() if v.get("freshness_status") == "FRESH")
@@ -220,6 +247,7 @@ def run_pipeline() -> dict[str, Any]:
         "transmission": transmission,
         "cycle": cycle_info,
         "commodities_cycle": commodities_cycle,
+        "market_valuation": market_valuation,
         "news": ai_out["news"],
         "meta": {
             "auto_fresh_count": auto_ok,

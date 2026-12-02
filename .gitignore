@@ -7,3 +7,6 @@ venv/
 _site/
 .DS_Store
 Thumbs.db
+
+data/*_prev.json
+*.tmp

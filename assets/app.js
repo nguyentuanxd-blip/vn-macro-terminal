@@ -86,6 +86,13 @@ let sectorChart = null;
 let miniCharts = {};
 let currentScenarioSectors = [];
 let currentScenarioAssets = [];
+let valuationData = null;
+let valuationHistoryRows = [];
+let valHistoryChart = null;
+let valSimWired = false;
+let valTimeframe = "3Y";
+let valForceSnapshot = false;
+let valChartControlsWired = false;
 
 // =========================================================================
 // BOOT & DATA LOADING
@@ -97,15 +104,19 @@ async function loadAllData() {
 
   try {
     const bust = `t=${Date.now()}`;
-    const [snapRes, fRes, mRes] = await Promise.all([
+    const [snapRes, fRes, mRes, valRes, valCsvRes] = await Promise.all([
       fetch(`./data/macro_latest.json?${bust}`, { cache: "no-store" }),
       fetch(`./config/factors.json?${bust}`, { cache: "no-store" }),
-      fetch(`./config/transmission_matrix.json?${bust}`, { cache: "no-store" })
+      fetch(`./config/transmission_matrix.json?${bust}`, { cache: "no-store" }),
+      fetch(`./data/market_valuation_latest.json?${bust}`, { cache: "no-store" }).catch(() => null),
+      fetch(`./data/history/valuation_history.csv?${bust}`, { cache: "no-store" }).catch(() => null)
     ]);
     if (!snapRes.ok) throw new Error(`Snapshot HTTP ${snapRes.status}`);
     snapshot = await snapRes.json();
     factorsCfg = fRes.ok ? await fRes.json() : { quick_sliders: [], factors: [] };
     matrixCfg = mRes.ok ? await mRes.json() : { sectors: [], asset_channels: [] };
+    valuationData = snapshot.market_valuation || (valRes && valRes.ok ? await valRes.json() : null);
+    valuationHistoryRows = (valCsvRes && valCsvRes.ok) ? parseValuationCsv(await valCsvRes.text()) : [];
 
     resetScenarioToObserved();
     renderAll();
@@ -255,6 +266,7 @@ function renderAll() {
   renderCycleTab();
   renderNewsControls();
   renderNewsGrid();
+  renderMarketValuation();
 }
 
 function renderHeader() {
@@ -286,6 +298,10 @@ function renderHeader() {
 
   const cPhase = snapshot.cycle?.cycle_phase || "unknown";
   document.getElementById("kpiCycle").textContent = CYCLE_META[cPhase]?.short || "—";
+  const kpiVn = document.getElementById("kpiVnindex");
+  if (kpiVn) kpiVn.textContent = valuationData?.vnindex != null ? Number(valuationData.vnindex).toLocaleString("en-US", { maximumFractionDigits: 2 }) : "—";
+  const kpiDs = document.getElementById("kpiDepSpread");
+  if (kpiDs) kpiDs.textContent = valuationData?.deposit_spread_pp != null ? `${valuationData.deposit_spread_pp >= 0 ? "+" : ""}${Number(valuationData.deposit_spread_pp).toFixed(2)} pp` : "—";
   document.getElementById("kpiOnRate").textContent = indMap.vn_interbank_on?.value != null ? `${indMap.vn_interbank_on.value}%` : "—";
   document.getElementById("kpiUsdVnd").textContent = indMap.usd_vnd_sell?.value != null ? `${Number(indMap.usd_vnd_sell.value).toLocaleString("en-US")}` : "—";
   document.getElementById("kpiDxy").textContent = indMap.dxy?.value != null ? `${indMap.dxy.value}` : "—";
@@ -943,6 +959,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.classList.add("active");
     document.getElementById(btn.dataset.tab).classList.add("active");
     if (btn.dataset.tab === "tab-matrix" && sectorChart) sectorChart.resize();
+    if (btn.dataset.tab === "tab-valuation" && valHistoryChart) valHistoryChart.resize();
   });
 });
 
@@ -988,5 +1005,601 @@ document.getElementById("sectorDrawerBackdrop").addEventListener("click", e => {
 });
 
 document.getElementById("refreshBtn").addEventListener("click", loadAllData);
+
+// =========================================================================
+// TAB 5: MARKET VALUATION & RISK PREMIUM (V1.0)
+// =========================================================================
+const VAL_REGIME_STYLE = {
+  DEFENSIVE: { label: "DEFENSIVE (< 0 pp)", bg: "rgba(239,68,68,0.2)", color: "#fca5a5", border: "#ef4444" },
+  CAUTIOUS: { label: "CAUTIOUS (0 – 1 pp)", bg: "rgba(245,158,11,0.2)", color: "#fde68a", border: "#f59e0b" },
+  SELECTIVE_ACCUMULATION: { label: "SELECTIVE ACCUMULATION (1 – 2 pp)", bg: "rgba(56,189,248,0.2)", color: "#7dd3fc", border: "#38bdf8" },
+  CONSTRUCTIVE: { label: "CONSTRUCTIVE (2 – 3 pp)", bg: "rgba(16,185,129,0.2)", color: "#6ee7b7", border: "#10b981" },
+  ATTRACTIVE: { label: "ATTRACTIVE (3 – 4 pp)", bg: "rgba(34,197,94,0.22)", color: "#86efac", border: "#22c55e" },
+  HIGH_ATTRACTIVENESS: { label: "HIGH ATTRACTIVENESS (≥ 4 pp)", bg: "rgba(6,182,212,0.24)", color: "#67e8f9", border: "#06b6d4" },
+  SIGNAL_SUSPENDED_STALE_DATA: { label: "⚠ SIGNAL SUSPENDED (STALE / MISSING DATA)", bg: "rgba(239,68,68,0.28)", color: "#fecaca", border: "#ef4444" }
+};
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      out.push(cur);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function parseValuationCsv(text) {
+  const lines = String(text || "").split(/\r?\n/).filter(l => l.trim().length > 0);
+  if (lines.length < 2) return [];
+  const headers = parseCsvLine(lines[0]).map(h => h.trim());
+  const rows = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = parseCsvLine(lines[i]);
+    const obj = {};
+    headers.forEach((h, idx) => { obj[h] = (cols[idx] ?? "").trim(); });
+    if (obj.date) {
+      const toNum = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+      rows.push({
+        date: obj.date,
+        vnindex: toNum(obj.vnindex),
+        pe_ttm: toNum(obj.pe_ttm),
+        pb: toNum(obj.pb),
+        deposit_rate_12m_pct: toNum(obj.deposit_rate_12m_pct),
+        big4_deposit_rate_12m_pct: toNum(obj.big4_deposit_rate_12m_pct),
+        government_bond_10y_pct: toNum(obj.government_bond_10y_pct)
+      });
+    }
+  }
+  return rows;
+}
+
+function qualityBadgeHtml(status) {
+  const s = String(status || "MISSING").toUpperCase();
+  const clsMap = {
+    FRESH: "fresh-FRESH",
+    FALLBACK: "fresh-MANUAL",
+    STALE: "fresh-STALE",
+    MISSING: "fresh-UNAVAILABLE"
+  };
+  return `<span class="badge ${clsMap[s] || "fresh-UNAVAILABLE"}">${escapeHtml(s)}</span>`;
+}
+
+function fmtNum(v, dec = 2, suffix = "", signed = false) {
+  if (v === null || v === undefined || !Number.isFinite(Number(v))) return "N/A";
+  const n = Number(v);
+  const sign = signed && n > 0 ? "+" : "";
+  return `${sign}${n.toFixed(dec)}${suffix}`;
+}
+
+function renderMarketValuation() {
+  const mv = valuationData;
+  const bannerEl = document.getElementById("valRegimeBanner");
+  if (!bannerEl) return;
+
+  if (!mv) {
+    bannerEl.innerHTML = `<div class="val-regime-banner regime-suspended">Chưa có dữ liệu <code>market_valuation</code> trong snapshot hiện tại.</div>`;
+    return;
+  }
+
+  document.getElementById("valAsOfBadge").textContent = `Cập nhật: ${mv.as_of || "—"}`;
+
+  // C. Regime Panel
+  const regKey = mv.valuation_regime || "SIGNAL_SUSPENDED_STALE_DATA";
+  const regSt = VAL_REGIME_STYLE[regKey] || VAL_REGIME_STYLE.SIGNAL_SUSPENDED_STALE_DATA;
+  const suspended = regKey === "SIGNAL_SUSPENDED_STALE_DATA";
+  bannerEl.innerHTML = `
+    <div class="val-regime-banner ${suspended ? "regime-suspended" : ""}">
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px">Trạng thái theo <code>deposit_spread_pp</code> (chưa backtest)</div>
+        <span class="val-regime-badge" style="background:${regSt.bg};color:${regSt.color};border:1px solid ${regSt.border}">
+          ${escapeHtml(regSt.label)}
+        </span>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:12px;color:var(--text-muted)">Deposit Spread hiện tại</div>
+        <div style="font-size:24px;font-weight:800;color:${regSt.color}">
+          ${fmtNum(mv.deposit_spread_pp, 2, " pp", true)}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const tr = mv.spread_trend || {};
+  const dq = mv.data_quality || {};
+  const pePctLabel = mv.pe_percentile != null
+    ? `${Number(mv.pe_percentile).toFixed(1)}% (${dq.valid_pe_sessions ?? 0} phiên)`
+    : `INSUFFICIENT_HISTORY (${dq.valid_pe_sessions ?? 0}/250 phiên)`;
+
+  document.getElementById("valRegimeMetaGrid").innerHTML = `
+    <div class="val-meta-box">
+      <div class="val-meta-label">Thay đổi Deposit Spread (20 / 60 phiên)</div>
+      <div class="val-meta-val">${fmtNum(tr.deposit_spread_chg_20d_pp, 2, " pp", true)} / ${fmtNum(tr.deposit_spread_chg_60d_pp, 2, " pp", true)}</div>
+    </div>
+    <div class="val-meta-box">
+      <div class="val-meta-label">Thay đổi Bond Spread (20 / 60 phiên)</div>
+      <div class="val-meta-val">${fmtNum(tr.bond_spread_chg_20d_pp, 2, " pp", true)} / ${fmtNum(tr.bond_spread_chg_60d_pp, 2, " pp", true)}</div>
+    </div>
+    <div class="val-meta-box">
+      <div class="val-meta-label">Phân vị P/E lịch sử (cần ≥ 250 phiên)</div>
+      <div class="val-meta-val">${escapeHtml(pePctLabel)}</div>
+    </div>
+    <div class="val-meta-box">
+      <div class="val-meta-label">Xu hướng lãi suất (20 phiên)</div>
+      <div class="val-meta-val">${escapeHtml(tr.interest_rate_trend || "INSUFFICIENT_HISTORY")}</div>
+    </div>
+  `;
+
+  // A. KPI Cards
+  const src = mv.sources || {};
+  const wpeRef = src.pe_reference_worldperatio;
+  const peSubParts = [`P/B: <strong>${fmtNum(mv.pb, 2, "x")}</strong>`];
+  if (wpeRef && wpeRef.value != null) {
+    peSubParts.push(`Tham khảo WorldPERatio: ${Number(wpeRef.value).toFixed(2)}x (${escapeHtml(wpeRef.observed_date || "—")})`);
+  }
+  const depMeanRef = src.deposit_rate_12m_pct?.mean_10b_pct_reference;
+  const depSub = `Big 4 (Trung vị): <strong>${fmtNum(mv.big4_deposit_rate_12m_pct, 2, "%")}</strong>` +
+    (depMeanRef != null ? ` • TB 10 NH (tham khảo): ${Number(depMeanRef).toFixed(2)}%` : "");
+
+  const cards = [
+    {
+      title: "VN-Index (Đóng cửa)",
+      val: mv.vnindex != null ? Number(mv.vnindex).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "N/A",
+      sub: "Đơn vị: điểm (HOSE)",
+      meta: src.vnindex
+    },
+    {
+      title: "P/E TTM VN-Index",
+      val: fmtNum(mv.pe_ttm, 2, "x"),
+      sub: peSubParts.join(" • "),
+      meta: src.pe_ttm
+    },
+    {
+      title: "Earnings Yield (E/P)",
+      val: fmtNum(mv.earnings_yield_pct, 2, "%"),
+      sub: "Công thức thuần Python: 100 / P/E TTM",
+      meta: src.pe_ttm
+    },
+    {
+      title: "Lãi suất Huy động 12M (Trung vị 10 NH)",
+      val: fmtNum(mv.deposit_rate_12m_pct, 2, "%"),
+      sub: depSub,
+      meta: src.deposit_rate_12m_pct
+    },
+    {
+      title: "Lợi suất TPCP Việt Nam 10Y",
+      val: fmtNum(mv.government_bond_10y_pct, 2, "%"),
+      sub: "Lợi suất trái phiếu chính phủ kỳ hạn 10 năm",
+      meta: src.government_bond_10y_pct
+    },
+    {
+      title: "Deposit Spread (E/P − LS 12M)",
+      val: fmtNum(mv.deposit_spread_pp, 2, " pp", true),
+      sub: "Chênh lệch suất sinh lời cổ phiếu so với tiền gửi 12M",
+      meta: {
+        source: "Derived (E/P − Median 10 NH)",
+        observed_date: src.pe_ttm?.observed_date || src.deposit_rate_12m_pct?.observed_date,
+        quality_status: suspended ? "STALE" : (src.pe_ttm?.quality_status || "FRESH")
+      }
+    },
+    {
+      title: "Bond Spread (E/P − TPCP 10Y)",
+      val: fmtNum(mv.bond_spread_pp, 2, " pp", true),
+      sub: "Chênh lệch suất sinh lời cổ phiếu so với TPCP 10Y",
+      meta: {
+        source: "Derived (E/P − VN10Y)",
+        observed_date: src.government_bond_10y_pct?.observed_date || src.pe_ttm?.observed_date,
+        quality_status: src.government_bond_10y_pct?.quality_status || "MISSING"
+      }
+    }
+  ];
+
+  document.getElementById("valKpiGrid").innerHTML = cards.map(c => `
+    <div class="val-kpi-card">
+      <div>
+        <div class="val-kpi-top">
+          <div class="val-kpi-title">${escapeHtml(c.title)}</div>
+          ${qualityBadgeHtml(c.meta?.quality_status)}
+        </div>
+        <div class="val-kpi-num">${escapeHtml(c.val)}</div>
+        <div class="val-kpi-sub">${c.sub}</div>
+      </div>
+      <div class="val-kpi-foot">
+        <span>${escapeHtml((c.meta?.source || "—").slice(0, 38))}</span>
+        <span>${escapeHtml(c.meta?.observed_date || "N/A")}</span>
+      </div>
+    </div>
+  `).join("");
+
+  // B. Chart (History or Cold-Start)
+  renderValuationChart(mv);
+
+  // D. Interactive Sensitivity Simulator
+  initValuationSimulator(mv);
+
+  // Limitations
+  document.getElementById("valLimitationsList").innerHTML = (mv.limitations || [])
+    .map(l => `<li>${escapeHtml(l)}</li>`)
+    .join("");
+}
+
+function filterValuationRowsByTimeframe(rows, tf) {
+  if (!rows.length || tf === "ALL") return rows;
+  const lastDateStr = rows[rows.length - 1].date;
+  const lastMs = Date.parse(lastDateStr);
+  if (!Number.isFinite(lastMs)) return rows;
+  const daysMap = { "6M": 183, "1Y": 366, "3Y": 1096, "5Y": 1827 };
+  const cutoffMs = lastMs - (daysMap[tf] || 366) * 86400000;
+  return rows.filter(r => {
+    const ms = Date.parse(r.date);
+    return Number.isFinite(ms) && ms >= cutoffMs;
+  });
+}
+
+function wireValuationChartControls() {
+  if (valChartControlsWired) return;
+  valChartControlsWired = true;
+  document.querySelectorAll("[data-val-tf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      valTimeframe = btn.dataset.valTf;
+      document.querySelectorAll("[data-val-tf]").forEach(b => b.classList.toggle("active", b === btn));
+      if (valuationData) renderValuationChart(valuationData);
+    });
+  });
+  const toggleBtn = document.getElementById("valChartViewToggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      valForceSnapshot = !valForceSnapshot;
+      toggleBtn.textContent = valForceSnapshot ? "📈 Xem Lịch sử 3 Tầng" : "📊 Xem Snapshot";
+      if (valuationData) renderValuationChart(valuationData);
+    });
+  }
+}
+
+function renderValuationChart(mv) {
+  wireValuationChartControls();
+  const canvas = document.getElementById("valHistoryChart");
+  if (!canvas || typeof Chart === "undefined") return;
+  if (valHistoryChart) {
+    valHistoryChart.destroy();
+    valHistoryChart = null;
+  }
+
+  const coldBanner = document.getElementById("valColdStartBanner");
+  const modeBadge = document.getElementById("valChartModeBadge");
+  const allRows = valuationHistoryRows || [];
+
+  const cntVn = allRows.filter(r => r.vnindex != null).length;
+  const cntPe = allRows.filter(r => r.pe_ttm != null).length;
+  const cntDep = allRows.filter(r => r.deposit_rate_12m_pct != null).length;
+  const cntBond = allRows.filter(r => r.government_bond_10y_pct != null).length;
+  const cntDepSpread = allRows.filter(r => r.pe_ttm != null && r.pe_ttm > 0 && r.deposit_rate_12m_pct != null).length;
+
+  // Use Snapshot comparison bar chart if user toggled it OR if fewer than 2 rows have any valuation/bond history
+  if (valForceSnapshot || (cntPe < 2 && cntBond < 2)) {
+    coldBanner.style.display = "block";
+    coldBanner.innerHTML = `📊 <strong>Chế độ Snapshot hiện tại:</strong> Lịch sử đang có — VN-Index: <strong>${cntVn}</strong> phiên • P/E TTM: <strong>${cntPe}/250</strong> phiên • TPCP 10Y: <strong>${cntBond}</strong> phiên • LS 12M: <strong>${cntDep}</strong> phiên.`;
+    modeBadge.textContent = `Snapshot Hiện tại`;
+
+    const labels = ["Earnings Yield (E/P)", "LS Huy động 12M", "TPCP 10Y", "Deposit Spread", "Bond Spread"];
+    const dataVals = [
+      mv.earnings_yield_pct ?? 0,
+      mv.deposit_rate_12m_pct ?? 0,
+      mv.government_bond_10y_pct ?? 0,
+      mv.deposit_spread_pp ?? 0,
+      mv.bond_spread_pp ?? 0
+    ];
+    const colors = [
+      "rgba(234, 88, 12, 0.85)",
+      "rgba(59, 130, 246, 0.85)",
+      "rgba(167, 139, 250, 0.85)",
+      (mv.deposit_spread_pp ?? 0) >= 0 ? "rgba(34, 197, 94, 0.85)" : "rgba(239, 68, 68, 0.85)",
+      (mv.bond_spread_pp ?? 0) >= 0 ? "rgba(6, 182, 212, 0.85)" : "rgba(239, 68, 68, 0.85)"
+    ];
+
+    valHistoryChart = new Chart(canvas.getContext("2d"), {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Giá trị hiện tại (% / pp)",
+          data: dataVals,
+          backgroundColor: colors,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.parsed.y.toFixed(2)} ${ctx.dataIndex >= 3 ? "pp" : "%"}`
+            }
+          }
+        },
+        scales: {
+          x: { ticks: { color: "#cbd5e1", font: { size: 11.5 } }, grid: { display: false } },
+          y: {
+            position: "right",
+            ticks: { color: "#94a3b8", callback: v => `${v}%` },
+            grid: { color: ctx => (ctx.tick?.value === 0 ? "#94a3b8" : "rgba(148,163,184,0.12)") }
+          }
+        }
+      }
+    });
+    return;
+  }
+
+  // 3-Tier Unified-Right-Axis Historical Chart
+  const filtered = filterValuationRowsByTimeframe(allRows, valTimeframe);
+  // Keep rows that have at least one of pe_ttm, deposit_rate_12m_pct, or government_bond_10y_pct
+  const chartRows = filtered.filter(r => r.pe_ttm != null || r.deposit_rate_12m_pct != null || r.government_bond_10y_pct != null);
+
+  const hasDepSpreadHistory = cntDepSpread >= 2;
+  coldBanner.style.display = "block";
+  if (hasDepSpreadHistory) {
+    coldBanner.innerHTML = `✅ <strong>Chuỗi lịch sử thật (${valTimeframe}):</strong> VN-Index <strong>${cntVn}</strong> phiên • P/E TTM <strong>${cntPe}</strong> phiên • LS 12M <strong>${cntDep}</strong> phiên • TPCP 10Y <strong>${cntBond}</strong> phiên.`;
+  } else {
+    coldBanner.innerHTML = `⏳ <strong>Độ phủ lịch sử thực tế (${valTimeframe}):</strong> VN-Index <strong>${cntVn}</strong> phiên • TPCP 10Y <strong>${cntBond}</strong> phiên • P/E TTM <strong>${cntPe}</strong> phiên • LS 12M <strong>${cntDep}</strong> phiên (chưa có nguồn lịch sử 5Y miễn phí cho LS 12M nên vùng Deposit Spread hiển thị từ khi tích lũy đủ ≥ 2 phiên hoặc nạp qua <code>--import-csv</code>).`;
+  }
+  modeBadge.textContent = `3 Tầng • ${valTimeframe} (${chartRows.length} phiên)`;
+
+  const labels = chartRows.map(r => r.date);
+  const peData = chartRows.map(r => r.pe_ttm);
+  const eyData = chartRows.map(r => (r.pe_ttm != null && r.pe_ttm > 0) ? Number((100 / r.pe_ttm).toFixed(4)) : null);
+  const depData = chartRows.map(r => r.deposit_rate_12m_pct);
+  const bondData = chartRows.map(r => r.government_bond_10y_pct);
+  const depSpreadData = chartRows.map(r => (r.pe_ttm != null && r.pe_ttm > 0 && r.deposit_rate_12m_pct != null)
+    ? Number((100 / r.pe_ttm - r.deposit_rate_12m_pct).toFixed(4))
+    : null
+  );
+  const bondSpreadData = chartRows.map(r => (r.pe_ttm != null && r.pe_ttm > 0 && r.government_bond_10y_pct != null)
+    ? Number((100 / r.pe_ttm - r.government_bond_10y_pct).toFixed(4))
+    : null
+  );
+
+  // Unified right Y-axis bounds: [min(spread, -2), max(pe) + 2], step 2
+  const spreadPool = (hasDepSpreadHistory ? depSpreadData : bondSpreadData).filter(v => v != null);
+  const pePool = peData.filter(v => v != null);
+  const minVal = spreadPool.length ? Math.min(...spreadPool, -2) : -2;
+  const maxVal = pePool.length ? Math.max(...pePool) + 2 : 18;
+  const yMin = Math.floor(minVal / 2) * 2;
+  const yMax = Math.ceil(maxVal / 2) * 2;
+
+  const datasets = [
+    {
+      label: "VN-Index P/E (TTM)",
+      data: peData,
+      borderColor: "#15803d",
+      backgroundColor: "#15803d",
+      borderWidth: 2,
+      tension: 0.15,
+      pointRadius: pePool.length <= 40 ? 2.5 : 0,
+      spanGaps: true,
+      fill: false,
+      unit: "x"
+    },
+    {
+      label: "Lợi suất thị trường (E/P %)",
+      data: eyData,
+      borderColor: "#ea580c",
+      backgroundColor: "#ea580c",
+      borderWidth: 2,
+      tension: 0.15,
+      pointRadius: pePool.length <= 40 ? 2 : 0,
+      spanGaps: true,
+      fill: false,
+      unit: "%"
+    },
+    {
+      label: "Lãi suất huy động 12M (%)",
+      data: depData,
+      borderColor: "#3b82f6",
+      backgroundColor: "#3b82f6",
+      borderWidth: 2,
+      tension: 0.15,
+      pointRadius: cntDep <= 5 ? 4 : 0,
+      spanGaps: true,
+      fill: false,
+      unit: "%"
+    },
+    {
+      label: "TPCP 10Y (%)",
+      data: bondData,
+      borderColor: "rgba(167, 139, 250, 0.72)",
+      backgroundColor: "rgba(167, 139, 250, 0.72)",
+      borderWidth: 1.5,
+      borderDash: [5, 4],
+      tension: 0.15,
+      pointRadius: 0,
+      spanGaps: true,
+      fill: false,
+      unit: "%"
+    },
+    {
+      label: hasDepSpreadHistory ? "Deposit Spread (E/P − LS 12M)" : "Bond Spread (E/P − TPCP 10Y)",
+      data: hasDepSpreadHistory ? depSpreadData : bondSpreadData,
+      borderColor: "rgba(34, 197, 94, 0.85)",
+      borderWidth: 1.6,
+      tension: 0.15,
+      pointRadius: 0,
+      spanGaps: true,
+      fill: {
+        target: "origin",
+        above: "rgba(34, 197, 94, 0.28)",
+        below: "rgba(239, 68, 68, 0.28)"
+      },
+      unit: "pp"
+    }
+  ];
+
+  valHistoryChart = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: "#cbd5e1", boxWidth: 14, font: { size: 11.5 } } },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const v = ctx.parsed.y;
+              if (v === null || v === undefined) return null;
+              const u = ctx.dataset.unit || "";
+              const sign = (u === "pp" && v > 0) ? "+" : "";
+              return `${ctx.dataset.label}: ${sign}${v.toFixed(2)} ${u}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: "#94a3b8", maxTicksLimit: 10 },
+          grid: { color: "rgba(148,163,184,0.08)" }
+        },
+        y: {
+          type: "linear",
+          position: "right",
+          min: yMin,
+          max: yMax,
+          ticks: {
+            stepSize: 2,
+            color: "#cbd5e1",
+            callback: v => `${v}`
+          },
+          grid: {
+            color: ctx => (ctx.tick?.value === 0 ? "rgba(226, 232, 240, 0.75)" : "rgba(148,163,184,0.12)"),
+            lineWidth: ctx => (ctx.tick?.value === 0 ? 1.8 : 1)
+          }
+        }
+      }
+    }
+  });
+}
+
+function setSimulatorValues(depRate, reqSpread, epsGrowth) {
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const d = clamp(Number(depRate), 3.0, 12.0);
+  const s = clamp(Number(reqSpread), -2.0, 8.0);
+  const e = clamp(Number(epsGrowth), -30, 40);
+
+  document.getElementById("simDepositRange").value = d.toFixed(1);
+  document.getElementById("simDepositInput").value = d.toFixed(1);
+  document.getElementById("simSpreadRange").value = s.toFixed(1);
+  document.getElementById("simSpreadInput").value = s.toFixed(1);
+  document.getElementById("simEpsRange").value = String(Math.round(e));
+  document.getElementById("simEpsInput").value = String(Math.round(e));
+  computeAndRenderValuationSim();
+}
+
+function computeAndRenderValuationSim() {
+  const mv = valuationData;
+  const curIdx = Number(mv?.vnindex);
+  const curPe = Number(mv?.pe_ttm);
+  const depRate = parseFloat(document.getElementById("simDepositInput").value);
+  const reqSpread = parseFloat(document.getElementById("simSpreadInput").value);
+  const epsGrowth = parseFloat(document.getElementById("simEpsInput").value);
+
+  const warnEl = document.getElementById("valSimClampWarn");
+  const outEy = document.getElementById("simOutReqEy");
+  const outPe = document.getElementById("simOutTargetPe");
+  const outIdx = document.getElementById("simOutTargetIdx");
+  const outUp = document.getElementById("simOutUpside");
+
+  if (!Number.isFinite(depRate) || !Number.isFinite(reqSpread) || !Number.isFinite(epsGrowth)) {
+    outEy.textContent = outPe.textContent = outIdx.textContent = outUp.textContent = "—";
+    return;
+  }
+
+  const rawReqEy = depRate + reqSpread;
+  let reqEy = rawReqEy;
+  if (rawReqEy < 1.0) {
+    reqEy = 1.0;
+    warnEl.style.display = "block";
+    warnEl.textContent = `⚠ Chặn biên an toàn: deposit_rate + required_spread = ${rawReqEy.toFixed(2)}% < 1.0% → tự động kẹp về tối thiểu 1.0% để tránh chia cho 0/âm.`;
+  } else {
+    warnEl.style.display = "none";
+  }
+
+  const targetPe = 100.0 / reqEy;
+  outEy.textContent = `${reqEy.toFixed(2)}%`;
+  outPe.textContent = `${targetPe.toFixed(2)}x`;
+
+  if (Number.isFinite(curIdx) && curIdx > 0 && Number.isFinite(curPe) && curPe > 0) {
+    const targetIdx = curIdx * (targetPe / curPe) * (1.0 + epsGrowth / 100.0);
+    const upside = (targetIdx / curIdx - 1.0) * 100.0;
+    outIdx.textContent = targetIdx.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    outUp.textContent = `${upside >= 0 ? "+" : ""}${upside.toFixed(2)}%`;
+    outUp.style.color = upside >= 0 ? "var(--sig-pos)" : "var(--sig-neg)";
+  } else {
+    outIdx.textContent = "N/A";
+    outUp.textContent = "N/A";
+    outUp.style.color = "var(--text-muted)";
+  }
+}
+
+function initValuationSimulator(mv) {
+  const defaultDep = mv?.deposit_rate_12m_pct ?? 5.4;
+  const defaultSpread = mv?.deposit_spread_pp ?? 1.6;
+
+  if (!valSimWired) {
+    valSimWired = true;
+    const pairs = [
+      ["simDepositRange", "simDepositInput"],
+      ["simSpreadRange", "simSpreadInput"],
+      ["simEpsRange", "simEpsInput"]
+    ];
+    pairs.forEach(([rId, nId]) => {
+      const rEl = document.getElementById(rId);
+      const nEl = document.getElementById(nId);
+      rEl.addEventListener("input", () => {
+        nEl.value = rEl.value;
+        computeAndRenderValuationSim();
+      });
+      nEl.addEventListener("input", () => {
+        rEl.value = nEl.value;
+        computeAndRenderValuationSim();
+      });
+    });
+
+    document.querySelectorAll("[data-val-scenario]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.valScenario);
+        const sc = (valuationData?.scenarios || [])[idx];
+        if (sc) {
+          setSimulatorValues(
+            sc.deposit_rate_12m_pct ?? defaultDep,
+            sc.required_spread_pp,
+            sc.eps_growth_assumption_pct
+          );
+        }
+      });
+    });
+
+    document.getElementById("valSimResetBtn").addEventListener("click", () => {
+      setSimulatorValues(
+        valuationData?.deposit_rate_12m_pct ?? 5.4,
+        valuationData?.deposit_spread_pp ?? 1.6,
+        0
+      );
+    });
+  }
+
+  setSimulatorValues(defaultDep, defaultSpread, 0);
+}
 
 loadAllData();

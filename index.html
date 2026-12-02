@@ -27,6 +27,8 @@
 
     <div class="ticker-strip" id="headerKpiStrip">
       <span class="kpi-pill">Chu kỳ: <strong id="kpiCycle">—</strong></span>
+      <span class="kpi-pill">VN-Index: <strong id="kpiVnindex">—</strong></span>
+      <span class="kpi-pill">Dep. Spread: <strong id="kpiDepSpread">—</strong></span>
       <span class="kpi-pill">LS ON: <strong id="kpiOnRate">—</strong></span>
       <span class="kpi-pill">USD/VND: <strong id="kpiUsdVnd">—</strong></span>
       <span class="kpi-pill">DXY: <strong id="kpiDxy">—</strong></span>
@@ -39,6 +41,7 @@
       <button class="tab-btn" data-tab="tab-matrix" role="tab">2. Ma trận Truyền dẫn & Giả lập</button>
       <button class="tab-btn" data-tab="tab-cycle" role="tab">3. Chu kỳ Kinh tế & Hàng hóa</button>
       <button class="tab-btn" data-tab="tab-news" role="tab">4. Tin tức & Chính sách</button>
+      <button class="tab-btn" data-tab="tab-valuation" role="tab">5. Định giá & Risk Premium</button>
     </nav>
   </header>
 
@@ -231,6 +234,127 @@
         </div>
       </div>
       <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <!-- TAB 5: MARKET VALUATION & RISK PREMIUM -->
+    <section id="tab-valuation" class="tab-panel">
+      <!-- C. VALUATION REGIME PANEL -->
+      <div class="card val-regime-card" id="valRegimeCard">
+        <div class="card-header">
+          <div class="card-title">⚖️ Khung Trạng thái Định giá (Market Valuation &amp; Risk Premium V1.0)</div>
+          <span id="valAsOfBadge" style="font-size:11.5px;color:var(--text-muted)"></span>
+        </div>
+        <div id="valRegimeBanner"></div>
+        <div class="val-regime-meta-grid" id="valRegimeMetaGrid"></div>
+        <div class="val-context-notes">
+          <div>⚠️ <strong>Lưu ý hiệu chuẩn:</strong> Khung 6 bậc trạng thái dựa trên <code>deposit_spread_pp</code> là ngưỡng quy ước V1.0, <strong>chưa backtest định lượng</strong> trên dữ liệu lịch sử dài hạn.</div>
+          <div>📌 <strong>Bối cảnh chu kỳ lợi nhuận:</strong> P/E TTM có thể tăng cao giả tạo khi lợi nhuận (EPS) tạo đáy chu kỳ — luôn đối chiếu thêm <strong>P/B</strong> và xu hướng lãi suất trước khi ra quyết định phân bổ.</div>
+        </div>
+      </div>
+
+      <!-- A. KPI CARDS -->
+      <div class="val-kpi-grid" id="valKpiGrid"></div>
+
+      <!-- B. HISTORICAL 3-TIER / COLD-START CHART -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 Biểu đồ Định giá 3 Tầng (P/E TTM • E/P • LS 12M • TPCP 10Y • Spread)</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="filter-bar" id="valTimeframeBar">
+              <button class="btn" type="button" data-val-tf="6M">6M</button>
+              <button class="btn" type="button" data-val-tf="1Y">1Y</button>
+              <button class="btn active" type="button" data-val-tf="3Y">3Y</button>
+              <button class="btn" type="button" data-val-tf="5Y">5Y</button>
+              <button class="btn" type="button" data-val-tf="ALL">ALL</button>
+            </div>
+            <button class="btn" type="button" id="valChartViewToggle">📊 Xem Snapshot</button>
+            <span id="valChartModeBadge" class="badge fresh-FRESH"></span>
+          </div>
+        </div>
+        <div id="valColdStartBanner" class="val-cold-banner" style="display:none"></div>
+        <div class="val-chart-box" style="height:370px">
+          <canvas id="valHistoryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- D. INTERACTIVE SENSITIVITY SIMULATOR -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎛️ Công cụ Mô phỏng Độ nhạy Định giá VN-Index (Client-Side)</div>
+          <span class="badge fresh-MANUAL">Phân tích độ nhạy định giá — không phải dự báo chắc chắn</span>
+        </div>
+
+        <div class="filter-bar" id="valScenarioBtns" style="margin-bottom:14px">
+          <button class="btn" type="button" data-val-scenario="0">🐻 Bear (Conservative)</button>
+          <button class="btn" type="button" data-val-scenario="1">⚖️ Base</button>
+          <button class="btn" type="button" data-val-scenario="2">🐂 Bull (Constructive)</button>
+          <button class="btn" type="button" id="valSimResetBtn">↺ Về thực tế</button>
+        </div>
+
+        <div class="val-sim-grid">
+          <div class="val-sim-controls">
+            <div class="val-sim-row">
+              <div class="val-sim-label">
+                <label for="simDepositRange">Lãi suất huy động 12M (%)</label>
+                <input type="number" id="simDepositInput" class="val-num-input" min="3.0" max="12.0" step="0.1" value="5.4" />
+              </div>
+              <input type="range" id="simDepositRange" min="3.0" max="12.0" step="0.1" value="5.4" />
+              <div class="val-range-ticks"><span>3.0%</span><span>7.5%</span><span>12.0%</span></div>
+            </div>
+
+            <div class="val-sim-row">
+              <div class="val-sim-label">
+                <label for="simSpreadRange">Deposit Spread yêu cầu (pp)</label>
+                <input type="number" id="simSpreadInput" class="val-num-input" min="-2.0" max="8.0" step="0.1" value="1.6" />
+              </div>
+              <input type="range" id="simSpreadRange" min="-2.0" max="8.0" step="0.1" value="1.6" />
+              <div class="val-range-ticks"><span>-2.0 pp</span><span>+3.0 pp</span><span>+8.0 pp</span></div>
+            </div>
+
+            <div class="val-sim-row">
+              <div class="val-sim-label">
+                <label for="simEpsRange">Giả định tăng trưởng EPS (%)</label>
+                <input type="number" id="simEpsInput" class="val-num-input" min="-30" max="40" step="1" value="0" />
+              </div>
+              <input type="range" id="simEpsRange" min="-30" max="40" step="1" value="0" />
+              <div class="val-range-ticks"><span>-30%</span><span>0%</span><span>+40%</span></div>
+            </div>
+          </div>
+
+          <div class="val-sim-output" id="valSimOutput">
+            <div id="valSimClampWarn" class="val-clamp-warn" style="display:none"></div>
+            <div class="val-sim-metrics">
+              <div class="val-sim-box">
+                <div class="val-sim-box-label">Required E/P (%)</div>
+                <div class="val-sim-box-val" id="simOutReqEy">—</div>
+              </div>
+              <div class="val-sim-box">
+                <div class="val-sim-box-label">Target P/E (x)</div>
+                <div class="val-sim-box-val" id="simOutTargetPe">—</div>
+              </div>
+              <div class="val-sim-box">
+                <div class="val-sim-box-label">Target VN-Index</div>
+                <div class="val-sim-box-val" id="simOutTargetIdx">—</div>
+              </div>
+              <div class="val-sim-box">
+                <div class="val-sim-box-label">Upside / Downside</div>
+                <div class="val-sim-box-val" id="simOutUpside">—</div>
+              </div>
+            </div>
+            <div class="val-sim-formula-note">
+              Công thức: <code>target_pe = 100 / max(1.0, deposit_rate + required_spread)</code> • <code>target_vnindex = current_vnindex × (target_pe / current_pe) × (1 + eps_growth / 100)</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIMITATIONS & SOURCES -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Minh bạch Nguồn dữ liệu &amp; Giới hạn (Limitations)</div>
+        </div>
+        <ul class="brief-list" id="valLimitationsList"></ul>
+      </div>
     </section>
 
     <div class="footer-note">

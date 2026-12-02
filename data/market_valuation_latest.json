@@ -1,0 +1,189 @@
+{
+  "schema_version": "market_valuation_v1.0",
+  "as_of": "2026-12-02T20:35:50+07:00",
+  "vnindex": 1669.74,
+  "pe_ttm": 10.43,
+  "pb": 1.79,
+  "pe_forward": null,
+  "earnings_yield_pct": 9.587728,
+  "deposit_rate_12m_pct": 5.4,
+  "big4_deposit_rate_12m_pct": 5.4,
+  "government_bond_10y_pct": 4.547,
+  "deposit_spread_pp": 4.187728,
+  "bond_spread_pp": 5.040728,
+  "pe_median_hist": null,
+  "pe_percentile": null,
+  "pe_history_status": "INSUFFICIENT_HISTORY",
+  "eps_growth_pct": null,
+  "valuation_regime": "HIGH_ATTRACTIVENESS",
+  "regime_config_meta": {
+    "metric": "deposit_spread_pp",
+    "backtested": false,
+    "calibration_note": "Ngưỡng quy ước khởi tạo V1.0 — chưa backtest định lượng trên dữ liệu lịch sử VN-Index."
+  },
+  "spread_trend": {
+    "deposit_spread_chg_20d_pp": null,
+    "deposit_spread_chg_60d_pp": null,
+    "bond_spread_chg_20d_pp": 0.1699,
+    "bond_spread_chg_60d_pp": 1.6023,
+    "interest_rate_trend": "STABLE",
+    "rate_delta_20d_pp": -0.026
+  },
+  "scenarios": [
+    {
+      "name": "Conservative (Spread 3.5pp, EPS +5%)",
+      "deposit_rate_12m_pct": 5.4,
+      "required_spread_pp": 3.5,
+      "eps_growth_assumption_pct": 5.0,
+      "target_pe": 11.235955,
+      "target_vnindex": 1888.7,
+      "upside_pct": 13.11
+    },
+    {
+      "name": "Base (Spread 2.5pp, EPS +10%)",
+      "deposit_rate_12m_pct": 5.4,
+      "required_spread_pp": 2.5,
+      "eps_growth_assumption_pct": 10.0,
+      "target_pe": 12.658228,
+      "target_vnindex": 2229.1,
+      "upside_pct": 33.5
+    },
+    {
+      "name": "Constructive (Spread 1.5pp, EPS +15%)",
+      "deposit_rate_12m_pct": 5.4,
+      "required_spread_pp": 1.5,
+      "eps_growth_assumption_pct": 15.0,
+      "target_pe": 14.492754,
+      "target_vnindex": 2668.17,
+      "upside_pct": 59.8
+    }
+  ],
+  "data_quality": {
+    "signal_suspended": false,
+    "sla_rules": {
+      "vnindex": "STALE > 3 trading days",
+      "government_bond_10y_pct": "STALE > 5 trading days",
+      "pe_ttm": "STALE > 3 trading days (live 24HMoney) / > 14 calendar days (CSV_MANUAL fallback)",
+      "deposit_rate_12m_pct": "STALE > 21 calendar days"
+    },
+    "status_by_metric": {
+      "vnindex": "FRESH",
+      "pe_ttm": "FRESH",
+      "pb": "FRESH",
+      "pe_forward": "MISSING",
+      "eps_growth_pct": "MISSING",
+      "deposit_rate_12m_pct": "FRESH",
+      "big4_deposit_rate_12m_pct": "FRESH",
+      "government_bond_10y_pct": "FRESH"
+    },
+    "stale_metrics": [],
+    "fallback_metrics": [],
+    "missing_metrics": [
+      "pe_forward",
+      "eps_growth_pct"
+    ],
+    "history_rows_count": 2528,
+    "valid_pe_sessions": 226
+  },
+  "sources": {
+    "vnindex": {
+      "source": "DNSE Entrade Chart API",
+      "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
+      "observed_date": "2026-12-02",
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "points",
+      "quality_status": "FRESH"
+    },
+    "pe_ttm": {
+      "source": "24HMoney (VN-Index P/E TTM)",
+      "source_url": "https://24hmoney.vn/indices/vn-index",
+      "observed_date": "2026-12-02",
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "x",
+      "quality_status": "FRESH"
+    },
+    "pb": {
+      "source": "24HMoney (VN-Index P/B)",
+      "source_url": "https://24hmoney.vn/indices/vn-index",
+      "observed_date": "2026-12-02",
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "x",
+      "quality_status": "FRESH"
+    },
+    "pe_forward": {
+      "source": "UNAVAILABLE (No free reliable consensus source)",
+      "source_url": "",
+      "observed_date": null,
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "x",
+      "quality_status": "MISSING"
+    },
+    "eps_growth_pct": {
+      "source": "UNAVAILABLE (No free reliable consensus source)",
+      "source_url": "",
+      "observed_date": null,
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "%",
+      "quality_status": "MISSING"
+    },
+    "deposit_rate_12m_pct": {
+      "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
+      "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
+      "observed_date": "2026-12-02",
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "% p.a.",
+      "quality_status": "FRESH",
+      "aggregation": "median",
+      "channel": "counter_end_of_term_personal",
+      "banks_covered": 10,
+      "mean_10b_pct_reference": 5.535,
+      "bank_rates": {
+        "ACB": 4.8,
+        "Agribank": 5.4,
+        "BID": 5.4,
+        "HDB": 5.2,
+        "MBB": 5.8,
+        "STB": 5.4,
+        "TCB": 5.65,
+        "VPB": 6.9,
+        "VCB": 5.4,
+        "CTG": 5.4
+      }
+    },
+    "big4_deposit_rate_12m_pct": {
+      "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
+      "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
+      "observed_date": "2026-12-02",
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "% p.a.",
+      "quality_status": "FRESH",
+      "aggregation": "median",
+      "banks_covered": 4,
+      "mean_big4_pct_reference": 5.4
+    },
+    "government_bond_10y_pct": {
+      "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
+      "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
+      "observed_date": "2026-12-02",
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "% p.a.",
+      "quality_status": "FRESH"
+    },
+    "pe_reference_worldperatio": {
+      "value": 10.95,
+      "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
+      "source_url": "https://worldperatio.com/area/vietnam/",
+      "observed_date": "2026-12-01",
+      "updated_at": "2026-12-02T20:36:44+07:00",
+      "unit": "x",
+      "quality_status": "FRESH"
+    }
+  },
+  "limitations": [
+    "pe_forward và eps_growth_pct trả null do chưa có nguồn consensus miễn phí đáng tin cậy cho VN-Index.",
+    "pe_ttm và pb lấy tự động từ 24HMoney (fallback CSV_MANUAL theo chuẩn HOSE/FiinPro/Vietstock), tuyệt đối không trộn WorldPERatio.",
+    "Khung 6 ngưỡng valuation_regime dựa trên deposit_spread_pp chưa được backtest định lượng.",
+    "deposit_rate_12m_pct và big4_deposit_rate_12m_pct dùng trung vị (median) kênh tại quầy, trả lãi cuối kỳ để chống outlier.",
+    "pe_median_hist và pe_percentile trả null (INSUFFICIENT_HISTORY: 226/250 phiên)."
+  ]
+}
