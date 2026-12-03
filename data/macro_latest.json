@@ -9,7 +9,7 @@
     "Ma trận truyền dẫn (Rule Engine): Nhóm tích cực nhất là Dầu khí (+2.90), Bảo hiểm (+2.51), Ngân hàng (+1.47); nhóm chịu áp lực là Điện/Nước (-1.14), Hàng không (-2.73).",
     "Chu kỳ kinh tế (expansion): Tăng trưởng thực (PMI/GDP) mở rộng cùng tín dụng và đầu tư công tích cực; lạm phát vẫn trong vùng kiểm soát."
   ],
-  "ai_commentary": "Hệ thống đang chạy ở chế độ Rule-Based Fallback; toàn bộ điểm Factor, Macro Score và Chu kỳ vẫn được tính đầy đủ từ dữ liệu thực.",
+  "ai_commentary": "Thanh khoản hệ thống và tăng trưởng tín dụng đang hỗ trợ rất tốt cho nền kinh tế, tuy nhiên áp lực tỷ giá từ sức mạnh đồng USD (DXY 104.95) và diễn biến lạm phát (CPI 3.88%) cần được giám sát chặt chẽ trong tháng cuối năm.",
   "indicators": [
     {
       "id": "vn_interbank_on",
@@ -4662,7 +4662,7 @@
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
         "Ngân hàng",
-        "Chứng khoán"
+        "Cảng biển/Logistics"
       ],
       "pressured_sectors": [
         "Bảo hiểm"
