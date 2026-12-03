@@ -255,11 +255,16 @@
       <!-- A. KPI CARDS -->
       <div class="val-kpi-grid" id="valKpiGrid"></div>
 
-      <!-- B. HISTORICAL 3-TIER / COLD-START CHART -->
+      <!-- B. HISTORICAL 3-TIER / MONTHLY / SNAPSHOT CHART -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📈 Biểu đồ Định giá 3 Tầng (P/E TTM • E/P • LS 12M • TPCP 10Y • Spread)</div>
+          <div class="card-title">📈 Biểu đồ Định giá 3 Tầng (P/E • E/P • Lãi suất • TPCP 10Y • Spread)</div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="filter-bar" id="valChartModeBar">
+              <button class="btn active" type="button" data-val-mode="daily">📈 Lịch sử 3 Tầng (Ngày)</button>
+              <button class="btn" type="button" data-val-mode="monthly">🗓️ Chu kỳ dài hạn (Tháng 2018–2026)</button>
+              <button class="btn" type="button" data-val-mode="snapshot">📊 Xem Snapshot</button>
+            </div>
             <div class="filter-bar" id="valTimeframeBar">
               <button class="btn" type="button" data-val-tf="6M">6M</button>
               <button class="btn" type="button" data-val-tf="1Y">1Y</button>
@@ -267,7 +272,6 @@
               <button class="btn" type="button" data-val-tf="5Y">5Y</button>
               <button class="btn" type="button" data-val-tf="ALL">ALL</button>
             </div>
-            <button class="btn" type="button" id="valChartViewToggle">📊 Xem Snapshot</button>
             <span id="valChartModeBadge" class="badge fresh-FRESH"></span>
           </div>
         </div>

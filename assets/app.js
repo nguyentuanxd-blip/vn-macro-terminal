@@ -88,10 +88,12 @@ let currentScenarioSectors = [];
 let currentScenarioAssets = [];
 let valuationData = null;
 let valuationHistoryRows = [];
+let valuationMonthlyRows = [];
 let valHistoryChart = null;
 let valSimWired = false;
-let valTimeframe = "3Y";
-let valForceSnapshot = false;
+let valChartMode = "daily";       // "daily" | "monthly" | "snapshot"
+let valTimeframe = "3Y";          // for daily mode
+let valMonthlyTimeframe = "ALL";  // "5Y" | "ALL" for monthly mode
 let valChartControlsWired = false;
 
 // =========================================================================
@@ -104,12 +106,13 @@ async function loadAllData() {
 
   try {
     const bust = `t=${Date.now()}`;
-    const [snapRes, fRes, mRes, valRes, valCsvRes] = await Promise.all([
+    const [snapRes, fRes, mRes, valRes, valCsvRes, valMonthlyRes] = await Promise.all([
       fetch(`./data/macro_latest.json?${bust}`, { cache: "no-store" }),
       fetch(`./config/factors.json?${bust}`, { cache: "no-store" }),
       fetch(`./config/transmission_matrix.json?${bust}`, { cache: "no-store" }),
       fetch(`./data/market_valuation_latest.json?${bust}`, { cache: "no-store" }).catch(() => null),
-      fetch(`./data/history/valuation_history.csv?${bust}`, { cache: "no-store" }).catch(() => null)
+      fetch(`./data/history/valuation_history.csv?${bust}`, { cache: "no-store" }).catch(() => null),
+      fetch(`./data/history/reference/valuation_monthly_average_2018_2026.csv?${bust}`, { cache: "no-store" }).catch(() => null)
     ]);
     if (!snapRes.ok) throw new Error(`Snapshot HTTP ${snapRes.status}`);
     snapshot = await snapRes.json();
@@ -117,6 +120,7 @@ async function loadAllData() {
     matrixCfg = mRes.ok ? await mRes.json() : { sectors: [], asset_channels: [] };
     valuationData = snapshot.market_valuation || (valRes && valRes.ok ? await valRes.json() : null);
     valuationHistoryRows = (valCsvRes && valCsvRes.ok) ? parseValuationCsv(await valCsvRes.text()) : [];
+    valuationMonthlyRows = (valMonthlyRes && valMonthlyRes.ok) ? parseValuationCsv(await valMonthlyRes.text()) : [];
 
     resetScenarioToObserved();
     renderAll();
@@ -1252,28 +1256,224 @@ function filterValuationRowsByTimeframe(rows, tf) {
   });
 }
 
+function syncValuationChartButtons() {
+  document.querySelectorAll("[data-val-mode]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.valMode === valChartMode);
+  });
+  const tfBar = document.getElementById("valTimeframeBar");
+  if (!tfBar) return;
+  if (valChartMode === "snapshot") {
+    tfBar.style.display = "none";
+    return;
+  }
+  tfBar.style.display = "flex";
+  const activeTf = valChartMode === "monthly" ? valMonthlyTimeframe : valTimeframe;
+  document.querySelectorAll("[data-val-tf]").forEach(btn => {
+    const tf = btn.dataset.valTf;
+    if (valChartMode === "monthly") {
+      const allowed = (tf === "5Y" || tf === "ALL");
+      btn.style.display = allowed ? "inline-flex" : "none";
+      btn.textContent = tf === "ALL" ? "ALL (2018–2026)" : tf;
+    } else {
+      btn.style.display = "inline-flex";
+      btn.textContent = tf;
+    }
+    btn.classList.toggle("active", tf === activeTf);
+  });
+}
+
 function wireValuationChartControls() {
   if (valChartControlsWired) return;
   valChartControlsWired = true;
-  document.querySelectorAll("[data-val-tf]").forEach(btn => {
+  document.querySelectorAll("[data-val-mode]").forEach(btn => {
     btn.addEventListener("click", () => {
-      valTimeframe = btn.dataset.valTf;
-      document.querySelectorAll("[data-val-tf]").forEach(b => b.classList.toggle("active", b === btn));
+      valChartMode = btn.dataset.valMode;
+      syncValuationChartButtons();
       if (valuationData) renderValuationChart(valuationData);
     });
   });
-  const toggleBtn = document.getElementById("valChartViewToggle");
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      valForceSnapshot = !valForceSnapshot;
-      toggleBtn.textContent = valForceSnapshot ? "📈 Xem Lịch sử 3 Tầng" : "📊 Xem Snapshot";
+  document.querySelectorAll("[data-val-tf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (valChartMode === "monthly") {
+        valMonthlyTimeframe = btn.dataset.valTf;
+      } else {
+        valTimeframe = btn.dataset.valTf;
+      }
+      syncValuationChartButtons();
       if (valuationData) renderValuationChart(valuationData);
     });
+  });
+}
+
+function renderValuationMonthlyChart(mv, canvas, coldBanner, modeBadge) {
+  const mRows = valuationMonthlyRows || [];
+  const dRows = valuationHistoryRows || [];
+
+  // Build month-end lookup maps from daily valuation_history.csv (same homogeneous WGB bond source & real Big4 deposit)
+  const bondEomByYm = {};
+  const big4EomByYm = {};
+  for (const r of dRows) {
+    const ym = String(r.date || "").slice(0, 7);
+    if (!ym) continue;
+    if (r.government_bond_10y_pct != null) bondEomByYm[ym] = r.government_bond_10y_pct;
+    if (r.big4_deposit_rate_12m_pct != null) big4EomByYm[ym] = r.big4_deposit_rate_12m_pct;
   }
+
+  let seriesRows = mRows.map(r => {
+    const ym = String(r.date || "").slice(0, 7);
+    const pe = (r.pe_ttm != null && r.pe_ttm > 0) ? r.pe_ttm : null;
+    const ey = pe != null ? Number((100 / pe).toFixed(4)) : null;
+    const bond = bondEomByYm[ym] ?? null;
+    const big4 = big4EomByYm[ym] ?? null;
+    const bondSpread = (ey != null && bond != null) ? Number((ey - bond).toFixed(4)) : null;
+    return { ym, pe, ey, bond, big4, bondSpread };
+  }).filter(r => r.ym);
+
+  if (valMonthlyTimeframe === "5Y" && seriesRows.length > 60) {
+    seriesRows = seriesRows.slice(-60);
+  }
+
+  coldBanner.style.display = "block";
+  coldBanner.innerHTML = `🗓️ <strong>Chu kỳ dài hạn theo tháng:</strong> Dữ liệu bình quân tháng (DuLieuKinhTe 2018–2026) kết hợp TPCP 10Y cuối tháng (WGB) — tách riêng khỏi chuỗi đóng cửa theo ngày.`;
+  const rangeTxt = seriesRows.length ? `${seriesRows[0].ym} → ${seriesRows[seriesRows.length - 1].ym}` : "—";
+  modeBadge.textContent = `Tháng (${seriesRows.length} tháng • ${rangeTxt})`;
+
+  const labels = seriesRows.map(r => r.ym);
+  const peData = seriesRows.map(r => r.pe);
+  const eyData = seriesRows.map(r => r.ey);
+  const bondData = seriesRows.map(r => r.bond);
+  const big4Data = seriesRows.map(r => r.big4);
+  const bondSpreadData = seriesRows.map(r => r.bondSpread);
+
+  const spreadPool = bondSpreadData.filter(v => v != null);
+  const pePool = peData.filter(v => v != null);
+  const minVal = spreadPool.length ? Math.min(...spreadPool, -2) : -2;
+  const maxVal = pePool.length ? Math.max(...pePool) + 2 : 22;
+  const yMin = Math.floor(minVal / 2) * 2;
+  const yMax = Math.ceil(maxVal / 2) * 2;
+
+  const datasets = [
+    {
+      label: "P/E VN-Index (Bình quân tháng)",
+      data: peData,
+      borderColor: "#15803d",
+      backgroundColor: "#15803d",
+      borderWidth: 2,
+      tension: 0.18,
+      pointRadius: 1.5,
+      spanGaps: true,
+      fill: false,
+      unit: "x"
+    },
+    {
+      label: "Lợi suất thị trường (E/P tháng %)",
+      data: eyData,
+      borderColor: "#ea580c",
+      backgroundColor: "#ea580c",
+      borderWidth: 2,
+      tension: 0.18,
+      pointRadius: 1.5,
+      spanGaps: true,
+      fill: false,
+      unit: "%"
+    },
+    {
+      label: "TPCP 10Y cuối tháng (WGB %)",
+      data: bondData,
+      borderColor: "rgba(167, 139, 250, 0.85)",
+      backgroundColor: "rgba(167, 139, 250, 0.85)",
+      borderWidth: 1.5,
+      borderDash: [5, 4],
+      tension: 0.18,
+      pointRadius: 0,
+      spanGaps: true,
+      fill: false,
+      unit: "%"
+    }
+  ];
+
+  // Optional real Big4 12M deposit segment (only actual non-null months; spanGaps=false so zero fake bridge!)
+  if (big4Data.some(v => v != null)) {
+    datasets.push({
+      label: "LS Big4 12M cuối tháng (AriStock %)",
+      data: big4Data,
+      borderColor: "#3b82f6",
+      backgroundColor: "#3b82f6",
+      borderWidth: 1.8,
+      tension: 0.15,
+      pointRadius: 2,
+      spanGaps: false,
+      fill: false,
+      unit: "%"
+    });
+  }
+
+  datasets.push({
+    label: "Bond Spread (E/P − TPCP 10Y)",
+    data: bondSpreadData,
+    borderColor: "rgba(34, 197, 94, 0.85)",
+    borderWidth: 1.6,
+    tension: 0.18,
+    pointRadius: 0,
+    spanGaps: true,
+    fill: {
+      target: "origin",
+      above: "rgba(34, 197, 94, 0.28)",
+      below: "rgba(239, 68, 68, 0.28)"
+    },
+    unit: "pp"
+  });
+
+  valHistoryChart = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: "#cbd5e1", boxWidth: 14, font: { size: 11.5 } } },
+        tooltip: {
+          callbacks: {
+            title: items => (items.length ? `Tháng ${items[0].label}` : ""),
+            label: ctx => {
+              const v = ctx.parsed.y;
+              if (v === null || v === undefined) return null;
+              const u = ctx.dataset.unit || "";
+              const sign = (u === "pp" && v > 0) ? "+" : "";
+              return `${ctx.dataset.label}: ${sign}${v.toFixed(2)} ${u}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: "#94a3b8", maxTicksLimit: 12 },
+          grid: { color: "rgba(148,163,184,0.08)" }
+        },
+        y: {
+          type: "linear",
+          position: "right",
+          min: yMin,
+          max: yMax,
+          ticks: {
+            stepSize: 2,
+            color: "#cbd5e1",
+            callback: v => `${v}`
+          },
+          grid: {
+            color: ctx => (ctx.tick?.value === 0 ? "rgba(226, 232, 240, 0.78)" : "rgba(148,163,184,0.12)"),
+            lineWidth: ctx => (ctx.tick?.value === 0 ? 1.8 : 1)
+          }
+        }
+      }
+    }
+  });
 }
 
 function renderValuationChart(mv) {
   wireValuationChartControls();
+  syncValuationChartButtons();
   const canvas = document.getElementById("valHistoryChart");
   if (!canvas || typeof Chart === "undefined") return;
   if (valHistoryChart) {
@@ -1283,8 +1483,13 @@ function renderValuationChart(mv) {
 
   const coldBanner = document.getElementById("valColdStartBanner");
   const modeBadge = document.getElementById("valChartModeBadge");
-  const allRows = valuationHistoryRows || [];
 
+  if (valChartMode === "monthly") {
+    renderValuationMonthlyChart(mv, canvas, coldBanner, modeBadge);
+    return;
+  }
+
+  const allRows = valuationHistoryRows || [];
   const cntVn = allRows.filter(r => r.vnindex != null).length;
   const cntPe = allRows.filter(r => r.pe_ttm != null).length;
   const cntDep10 = allRows.filter(r => r.deposit_rate_12m_pct != null).length;
@@ -1293,8 +1498,8 @@ function renderValuationChart(mv) {
   const cntDepSpread10 = allRows.filter(r => r.pe_ttm != null && r.pe_ttm > 0 && r.deposit_rate_12m_pct != null).length;
   const cntDepSpreadBig4 = allRows.filter(r => r.pe_ttm != null && r.pe_ttm > 0 && r.big4_deposit_rate_12m_pct != null).length;
 
-  // Use Snapshot comparison bar chart if user toggled it OR if fewer than 2 rows have any valuation/bond history
-  if (valForceSnapshot || (cntPe < 2 && cntBond < 2)) {
+  // Use Snapshot comparison bar chart if user selected Snapshot mode OR if fewer than 2 rows have any valuation/bond history
+  if (valChartMode === "snapshot" || (cntPe < 2 && cntBond < 2)) {
     coldBanner.style.display = "block";
     coldBanner.innerHTML = `📊 <strong>Chế độ Snapshot hiện tại:</strong> Lịch sử đang có — VN-Index: <strong>${cntVn}</strong> phiên • P/E TTM: <strong>${cntPe}</strong> phiên • TPCP 10Y (WGB): <strong>${cntBond}</strong> phiên • LS Big4 12M: <strong>${cntBig4}</strong> phiên • LS 10 NH: <strong>${cntDep10}</strong> phiên.`;
     modeBadge.textContent = `Snapshot Hiện tại`;

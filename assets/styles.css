@@ -563,3 +563,10 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
     height: 260px;
   }
 }
+
+#valChartModeBar .btn.active,
+#valTimeframeBar .btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
