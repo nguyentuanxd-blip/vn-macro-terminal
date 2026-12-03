@@ -81,6 +81,8 @@ jobs:
           [ -f data/market_valuation_latest.json ] && cp data/market_valuation_latest.json _site/data/market_valuation_latest.json || true
           cp data/history/indicators_history.csv _site/data/history/indicators_history.csv
           [ -f data/history/valuation_history.csv ] && cp data/history/valuation_history.csv _site/data/history/valuation_history.csv || true
+          [ -f data/history/valuation_standardized_daily.csv ] && cp data/history/valuation_standardized_daily.csv _site/data/history/valuation_standardized_daily.csv || true
+          [ -d data/history/reference ] && cp -r data/history/reference _site/data/history/reference || true
           touch _site/.nojekyll
           ls -la _site
 

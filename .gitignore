@@ -10,3 +10,4 @@ Thumbs.db
 
 data/*_prev.json
 *.tmp
+*.backup_*.csv

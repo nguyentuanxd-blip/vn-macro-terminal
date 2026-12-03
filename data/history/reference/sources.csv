@@ -1,0 +1,15 @@
+series,source_url,frequency,status_or_note
+VN-Index P/E TTM,https://aristock.vn/vi-mo/vn-index-pe,daily,Public 15 latest + dated extremes; full history free login; 2017 onward
+VN-Index P/B,https://aristock.vn/vi-mo/vn-index-pb,daily,Public 15 latest + dated extremes; full history free login; 2017 onward
+Big4 12M deposit,https://aristock.vn/vi-mo/vn-dep12-big4,weekly before Nov 2023; then daily,Simplize/CafeF via AriStock; 2016 onward; full history not extracted
+HNX 10Y par yield,https://aristock.vn/vi-mo/vn-gb-10y,daily,2013 onward; full history not extracted; source notes anomaly Oct 2024
+VN-Index P/E monthly average,https://dulieukinhte.com/du-lieu-dong/pe-vn-index-68524,monthly average,"2018-01 to 2026-11 in export; source labels PE, not explicitly TTM; check before production use"
+VN-Index P/B monthly average,https://dulieukinhte.com/du-lieu-dong/pb-vn-index-68532,monthly average,"2018-01 to 2026-11 in export; date represents month label, not closing"
+State bank 12M reference,https://tuoitre.vn/co-ngan-hang-bat-ngo-nguoc-dong-tang-cuoc-dua-ha-lai-suat-ve-dich-the-nao-20231231083339718.htm,irregular observations,WiGroup; constituents not confirmed
+State bank 12M reference,https://tuoitre.vn/ha-them-lai-suat-binh-quan-tien-gui-12-thang-lap-day-moi-vua-xuong-dau-4-20240115180305495.htm,irregular observations,WiGroup; constituents not confirmed
+VBMA 10Y monthly,https://vbma.org.vn/storage/reports/October2021/VBMA_MONTHLY%20BOND%20MARKET%20REPORT%20%28SEP%202021%291.pdf#page=4,monthly,Secondary market; PDF text accessible; screenshot unavailable
+VBMA 10Y monthly,https://vbma.org.vn/storage/reports/September2022/VBMA_MONTHLY%20BOND%20MARKET%20REPORT%208%202022.pdf#page=6,monthly,Secondary market; PDF text accessible; screenshot unavailable
+10Y year-end reference,https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/,annual,Different vendor benchmark; do not merge silently with HNX
+Vnstock Analytics,https://www.vnstocks.com/docs/vnstock/dinh-gia-analytics,daily,VND source; Bronze+ entitlement required
+Vietstock DataFeed,https://datafeed.vietstock.vn/Home/ApiDocumentation?selectedApiId=20,daily,"API documentation, history access not confirmed"
+Simplize,https://simplize.vn/lai-suat-ngan-hang,daily/current,Public bank rate table; full historical export not tested

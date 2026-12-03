@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
 """
-Standalone Historical Backfill & External CSV Import Tool (V1.1 — DATA-FIRST, 0 NEW DEPS):
-1. Default mode: Backfills real verified history (from 2020-01-01 to present) into
-   data/history/valuation_history.csv:
-   - vnindex: DNSE Entrade API (fallback: VCI Chart API)
-   - government_bond_10y_pct: WorldGovernmentBonds wp-json historical API
-   - pe_ttm & pb: 24HMoney key-statistic-history (types 6,5,4,3,2) + live SSR
-   - deposit_rate_12m_pct & big4_deposit_rate_12m_pct: CafeF current day only
-     (NO free 5Y daily API -> past dates strictly left empty/null; NEVER interpolated)
-2. --import-csv <path>: Merges user-exported CSV (AmiBroker / DataPro / Vietstock / WiChart)
-   normalizing DD/MM/YYYY or YYYY-MM-DD dates and overwriting ONLY non-empty columns.
+Standalone Historical Backfill & External CSV Import Tool (V1.2 — DATA-FIRST, 0 NEW DEPS):
+1. Default mode: Backfills real verified history (from 2018-01-01 to present) into
+   data/history/valuation_history.csv (and standardized 7-column daily export
+   data/history/valuation_standardized_daily.csv):
+   - vnindex: DNSE Entrade API (fallback: VCI Chart API) -> 2018-01-02 .. present
+   - government_bond_10y_pct: WorldGovernmentBonds wp-json API -> 2018-01-01 .. present
+     (homogeneous daily series; NEVER mixed with HNX/VBMA)
+   - pe_ttm & pb: AriStock public daily chart + 15-row table (vn-index-pe, vn-index-pb,
+     3Y daily 2023-12..present) merged with 24HMoney (2023-03..present), non-null upsert
+   - big4_deposit_rate_12m_pct: AriStock public daily/weekly (vn-dep12-big4, 2023-12..present)
+   - deposit_rate_12m_pct: CafeF 10-bank median (current day + accumulated daily)
+   - gov_bond_10y_hnx (AriStock vn-gb-10y): saved strictly SEPARATELY in
+     data/history/reference/gov_bond_10y_hnx_aristock_daily.csv (never mixed into WGB!)
+2. --import-csv <path>: Merges user-exported CSV (AmiBroker / DataPro / Vietstock / WiChart),
+   normalizing DD/MM/YYYY or YYYY-MM-DD dates and overwriting ONLY non-null columns.
+   Supports both `government_bond_10y_pct` and `gov_bond_10y_pct` headers.
+3. Strict NO-INTERPOLATION guarantee: missing historical dates stay empty (null).
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import html as html_lib
+import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,7 +55,20 @@ from collectors.valuation_collector import (
 )
 
 DEFAULT_CSV_PATH = BASE_DIR / "data" / "history" / "valuation_history.csv"
-DEFAULT_START_DATE = "2020-01-01"
+STANDARDIZED_DAILY_CSV = BASE_DIR / "data" / "history" / "valuation_standardized_daily.csv"
+REFERENCE_DIR = BASE_DIR / "data" / "history" / "reference"
+DEFAULT_START_DATE = "2018-01-01"
+ARISTOCK_BASE_URL = "https://aristock.vn/vi-mo/"
+
+STANDARDIZED_FIELDNAMES = [
+    "date",
+    "pe_ttm",
+    "pb",
+    "deposit_rate_12m_pct",
+    "big4_deposit_rate_12m_pct",
+    "pe_source",
+    "gov_bond_10y_pct",
+]
 
 
 def normalize_date_flexible(raw: str | None) -> str | None:
@@ -60,6 +83,62 @@ def normalize_date_flexible(raw: str | None) -> str | None:
         except ValueError:
             continue
     return None
+
+
+def parse_aristock_html_series(html_text: str) -> dict[str, float]:
+    """
+    Extract dated observations from AriStock's public page:
+    1. Embedded chart JSON: "x":["DD/MM/YYYY",...],"s":[{"n":...,"c":0,"y":[...]}]
+    2. Public 15-row latest HTML table (DD/MM/YYYY | value with comma decimal)
+    Returns {YYYY-MM-DD: float_value} without any interpolation.
+    """
+    points: dict[str, float] = {}
+    unesc = html_lib.unescape(html_text or "")
+
+    m = re.search(r'"x":(\[[^\]]+\]),"s":\[\{"n":"[^"]+","c":\d+,"y":(\[[^\]]+\])', unesc)
+    if m:
+        try:
+            xs = json.loads(m.group(1))
+            ys = json.loads(m.group(2))
+            for d_raw, v_raw in zip(xs, ys):
+                d_iso = normalize_date_flexible(str(d_raw))
+                v_num = _clean_float(v_raw)
+                if d_iso and v_num is not None:
+                    points[d_iso] = round(v_num, 4)
+        except Exception:
+            pass
+
+    # Overlay latest 15-row HTML table (higher display precision / most recent day)
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html_text or "", re.S | re.I)[1:]:
+        tds = [
+            re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
+            for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S | re.I)
+        ]
+        if len(tds) >= 2 and re.match(r"^\d{2}/\d{2}/20\d{2}$", tds[0]):
+            d_iso = normalize_date_flexible(tds[0])
+            v_num = _clean_float(tds[1].replace(",", "."))
+            if d_iso and v_num is not None:
+                points[d_iso] = round(v_num, 4)
+
+    return points
+
+
+def backfill_aristock_series(slug: str, start_date: str = DEFAULT_START_DATE) -> dict[str, float]:
+    """Fetch public AriStock dated history for a given macro/valuation slug."""
+    url = f"{ARISTOCK_BASE_URL}{slug}"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=15)
+        resp.raise_for_status()
+        pts = parse_aristock_html_series(resp.text)
+        filtered = {d: v for d, v in pts.items() if d >= start_date}
+        print(
+            f"[BACKFILL][ARISTOCK] {slug}: {len(filtered)} phiên "
+            f"({min(filtered) if filtered else '-'} .. {max(filtered) if filtered else '-'})"
+        )
+        return filtered
+    except Exception as exc:
+        print(f"[BACKFILL][ARISTOCK][WARN] {slug} lỗi: {exc}")
+        return {}
 
 
 def backfill_vnindex(start_date: str = DEFAULT_START_DATE) -> dict[str, dict[str, Any]]:
@@ -92,7 +171,7 @@ def backfill_vnindex(start_date: str = DEFAULT_START_DATE) -> dict[str, dict[str
     try:
         resp = requests.post(
             VCI_VNINDEX_URL,
-            json={"timeFrame": "ONE_DAY", "symbols": ["VNINDEX"], "to": now_ts, "countBack": 2500},
+            json={"timeFrame": "ONE_DAY", "symbols": ["VNINDEX"], "to": now_ts, "countBack": 3000},
             headers={**HEADERS, "Origin": "https://trading.vietcap.com.vn", "Referer": "https://trading.vietcap.com.vn/"},
             timeout=20,
         )
@@ -113,7 +192,7 @@ def backfill_vnindex(start_date: str = DEFAULT_START_DATE) -> dict[str, dict[str
 
 
 def backfill_vn10y_wgb(start_date: str = DEFAULT_START_DATE) -> dict[str, dict[str, Any]]:
-    """Fetch real daily Vietnam 10Y G-Bond yields from WorldGovernmentBonds wp-json API."""
+    """Fetch real daily Vietnam 10Y G-Bond yields from WorldGovernmentBonds (homogeneous series)."""
     out: dict[str, dict[str, Any]] = {}
     try:
         resp = requests.post(
@@ -144,7 +223,6 @@ def backfill_pe_pb_24hmoney(start_date: str = DEFAULT_START_DATE) -> dict[str, d
     out: dict[str, dict[str, Any]] = {}
     h = {**HEADERS, "Origin": "https://24hmoney.vn", "Referer": "https://24hmoney.vn/"}
 
-    # Query from longest window (type=6: 5Y) down to shortest (type=2: 1M) so finer daily points win
     for t_code in ("6", "5", "4", "3", "2"):
         try:
             resp = requests.get(
@@ -172,7 +250,6 @@ def backfill_pe_pb_24hmoney(start_date: str = DEFAULT_START_DATE) -> dict[str, d
         except Exception as exc:
             print(f"[BACKFILL][PE/PB][WARN] 24HMoney type={t_code} lỗi: {exc}")
 
-    # Add latest live SSR point
     try:
         pe_live, pb_live, obs_date, _ = fetch_pe_pb_24hmoney()
         if obs_date >= start_date:
@@ -188,10 +265,7 @@ def backfill_pe_pb_24hmoney(start_date: str = DEFAULT_START_DATE) -> dict[str, d
 
 
 def backfill_deposit_current_only() -> dict[str, dict[str, Any]]:
-    """
-    Fetch current-day 12M deposit rate (median 10 banks + Big4) from CafeF.
-    Past 5Y daily deposit rates are NOT publicly available free -> strictly NOT fabricated.
-    """
+    """Fetch current-day 10-bank median + Big4 12M deposit rate from CafeF."""
     out: dict[str, dict[str, Any]] = {}
     try:
         resp = requests.get(CAFEF_DEPOSIT_URL, headers=HEADERS, timeout=12)
@@ -205,16 +279,61 @@ def backfill_deposit_current_only() -> dict[str, dict[str, Any]]:
         }
         print(
             f"[BACKFILL][DEPOSIT] CafeF hiện tại ({d}): 10NH={parsed['deposit_rate_12m_pct']}%, "
-            f"Big4={parsed['big4_deposit_rate_12m_pct']}% (không có API lịch sử 5Y free -> để trống quá khứ)"
+            f"Big4={parsed['big4_deposit_rate_12m_pct']}%"
         )
     except Exception as exc:
         print(f"[BACKFILL][DEPOSIT][WARN] CafeF lỗi: {exc}")
     return out
 
 
+def export_hnx_bond_reference(hnx_points: dict[str, float], out_path: Path) -> None:
+    """Save AriStock HNX 10Y par yield to a separate reference CSV (never mixed into WGB)."""
+    if not hnx_points:
+        return
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["date", "gov_bond_10y_pct", "source", "frequency", "source_url"])
+        writer.writeheader()
+        for d in sorted(hnx_points.keys()):
+            writer.writerow(
+                {
+                    "date": d,
+                    "gov_bond_10y_pct": round(hnx_points[d], 3),
+                    "source": "HNX par yield via AriStock",
+                    "frequency": "daily",
+                    "source_url": f"{ARISTOCK_BASE_URL}vn-gb-10y",
+                }
+            )
+
+
+def export_standardized_daily_csv(rows: list[dict[str, Any]], out_path: Path = STANDARDIZED_DAILY_CSV) -> None:
+    """Export standardized 7-column daily schema: date,pe_ttm,pb,deposit_rate_12m_pct,big4_deposit_rate_12m_pct,pe_source,gov_bond_10y_pct."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_suffix(".csv.tmp")
+    with open(tmp, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=STANDARDIZED_FIELDNAMES)
+        writer.writeheader()
+        for r in rows:
+            # Include row if any of the 6 value fields is present
+            if all(r.get(k) is None for k in ("pe_ttm", "pb", "deposit_rate_12m_pct", "big4_deposit_rate_12m_pct", "government_bond_10y_pct")):
+                continue
+            writer.writerow(
+                {
+                    "date": r["date"],
+                    "pe_ttm": "" if r.get("pe_ttm") is None else r["pe_ttm"],
+                    "pb": "" if r.get("pb") is None else r["pb"],
+                    "deposit_rate_12m_pct": "" if r.get("deposit_rate_12m_pct") is None else r["deposit_rate_12m_pct"],
+                    "big4_deposit_rate_12m_pct": "" if r.get("big4_deposit_rate_12m_pct") is None else r["big4_deposit_rate_12m_pct"],
+                    "pe_source": r.get("pe_source", "") if r.get("pe_ttm") is not None else "",
+                    "gov_bond_10y_pct": "" if r.get("government_bond_10y_pct") is None else r["government_bond_10y_pct"],
+                }
+            )
+    tmp.replace(out_path)
+
+
 def import_external_csv(import_path: Path, target_csv: Path = DEFAULT_CSV_PATH) -> int:
     """
-    Import & merge external CSV (AmiBroker / DataPro / Vietstock / WiChart).
+    Import & merge external CSV (AmiBroker / DataPro / Vietstock / WiChart / AriStock).
     Supports DD/MM/YYYY or YYYY-MM-DD dates; overwrites ONLY non-null columns.
     """
     if not import_path.exists():
@@ -230,7 +349,7 @@ def import_external_csv(import_path: Path, target_csv: Path = DEFAULT_CSV_PATH) 
         "pb": ("pb", "p/b", "vnindex_pb"),
         "deposit_rate_12m_pct": ("deposit_rate_12m_pct", "deposit_rate", "deposit_12m", "ls_12m", "ls12m", "lai_suat_12m"),
         "big4_deposit_rate_12m_pct": ("big4_deposit_rate_12m_pct", "big4_deposit_12m", "big4_ls12m", "big4"),
-        "government_bond_10y_pct": ("government_bond_10y_pct", "vn10y", "bond_10y", "tpcp_10y", "g_bond_10y"),
+        "government_bond_10y_pct": ("government_bond_10y_pct", "gov_bond_10y_pct", "vn10y", "bond_10y", "tpcp_10y", "g_bond_10y"),
         "pe_source": ("pe_source", "source_pe"),
         "deposit_source": ("deposit_source", "source_deposit"),
         "bond_source": ("bond_source", "source_bond"),
@@ -279,6 +398,7 @@ def import_external_csv(import_path: Path, target_csv: Path = DEFAULT_CSV_PATH) 
 
     if updates:
         merged = upsert_valuation_history(target_csv, existing, updates)
+        export_standardized_daily_csv(merged)
         print(f"[IMPORT] Đã gộp {len(updates)} ngày từ {import_path.name} -> tổng {len(merged)} dòng trong {target_csv.name}.")
     else:
         print(f"[IMPORT][WARN] Không có dòng hợp lệ nào trong {import_path.name}.")
@@ -291,36 +411,62 @@ def run_backfill(
     reset_mock_seed: bool = False,
 ) -> list[dict[str, Any]]:
     existing = [] if reset_mock_seed else load_valuation_history(target_csv)
-    # Remove any old mock seed notes if present
     if not reset_mock_seed:
         existing = [r for r in existing if "Phase 2 initial seed row" not in (r.get("notes") or "")]
 
     vn_map = backfill_vnindex(start_date)
     bond_map = backfill_vn10y_wgb(start_date)
-    pe_map = backfill_pe_pb_24hmoney(start_date)
+    pe_24h_map = backfill_pe_pb_24hmoney(start_date)
+
+    # AriStock public daily history (priority over 24HMoney on overlap dates, zero interpolation)
+    ari_pe = backfill_aristock_series("vn-index-pe", start_date)
+    ari_pb = backfill_aristock_series("vn-index-pb", start_date)
+    ari_big4 = backfill_aristock_series("vn-dep12-big4", start_date)
+    ari_hnx_10y = backfill_aristock_series("vn-gb-10y", start_date)
+    export_hnx_bond_reference(ari_hnx_10y, REFERENCE_DIR / "gov_bond_10y_hnx_aristock_daily.csv")
+
     dep_map = backfill_deposit_current_only()
 
     merged_updates: dict[str, dict[str, Any]] = {}
-    for src_map in (vn_map, bond_map, pe_map, dep_map):
+    for src_map in (vn_map, bond_map, pe_24h_map):
         for d, patch in src_map.items():
             merged_updates.setdefault(d, {}).update(patch)
 
+    # Overlay AriStock P/E, P/B, Big4 12M deposit (non-null only)
+    for d, v in ari_pe.items():
+        merged_updates.setdefault(d, {}).update({"pe_ttm": round(v, 2), "pe_source": "AriStock (vn-index-pe)"})
+    for d, v in ari_pb.items():
+        merged_updates.setdefault(d, {})["pb"] = round(v, 2)
+    for d, v in ari_big4.items():
+        rec = merged_updates.setdefault(d, {})
+        rec["big4_deposit_rate_12m_pct"] = round(v, 3)
+        if not rec.get("deposit_source"):
+            rec["deposit_source"] = "AriStock (vn-dep12-big4)"
+
+    # Overlay current-day CafeF 10-bank median
+    for d, patch in dep_map.items():
+        merged_updates.setdefault(d, {}).update(patch)
+
     rows = upsert_valuation_history(target_csv, existing, merged_updates)
+    export_standardized_daily_csv(rows)
+
     n_vn = sum(1 for r in rows if r.get("vnindex") is not None)
     n_pe = sum(1 for r in rows if r.get("pe_ttm") is not None)
     n_pb = sum(1 for r in rows if r.get("pb") is not None)
     n_bond = sum(1 for r in rows if r.get("government_bond_10y_pct") is not None)
     n_dep = sum(1 for r in rows if r.get("deposit_rate_12m_pct") is not None)
+    n_b4 = sum(1 for r in rows if r.get("big4_deposit_rate_12m_pct") is not None)
     print(
         f"[BACKFILL][DONE] {target_csv.name}: tổng={len(rows)} ngày | "
-        f"vnindex={n_vn}, pe_ttm={n_pe}, pb={n_pb}, vn10y={n_bond}, deposit_12m={n_dep}"
+        f"vnindex={n_vn}, pe_ttm={n_pe}, pb={n_pb}, vn10y_wgb={n_bond}, "
+        f"deposit_10b={n_dep}, big4_dep={n_b4}, hnx_10y_ref={len(ari_hnx_10y)}"
     )
     return rows
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Backfill real historical valuation data or import external CSV.")
-    parser.add_argument("--start-date", default=DEFAULT_START_DATE, help="Start date YYYY-MM-DD (default: 2020-01-01)")
+    parser.add_argument("--start-date", default=DEFAULT_START_DATE, help="Start date YYYY-MM-DD (default: 2018-01-01)")
     parser.add_argument("--csv-path", default=str(DEFAULT_CSV_PATH), help="Target valuation_history.csv path")
     parser.add_argument("--import-csv", default="", help="Path to external CSV to merge into valuation_history.csv")
     parser.add_argument("--reset", action="store_true", help="Rebuild CSV from scratch (drops prior rows)")

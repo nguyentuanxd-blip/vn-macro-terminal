@@ -16,12 +16,13 @@ Market Valuation & Risk Premium Quantitative Engine (V1.0 — Pure Python, DATA-
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 import os
 import shutil
 import statistics
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +30,10 @@ VN_TZ = timezone(timedelta(hours=7))
 
 SCHEMA_VERSION = "market_valuation_v1.0"
 MIN_HISTORY_FOR_PERCENTILE = 250
+MIN_HISTORY_FOR_5Y_DAILY = 750
+MIN_HISTORY_FOR_5Y_MONTHLY = 48
 MIN_HISTORY_FOR_RATE_TREND = 21
+DEFAULT_MONTHLY_REF_CSV = Path(__file__).resolve().parent.parent / "data" / "history" / "reference" / "valuation_monthly_average_2018_2026.csv"
 
 # Explicitly separated 6-tier regime configuration (NOT yet backtested)
 VALUATION_REGIME_CONFIG: dict[str, Any] = {
@@ -170,12 +174,142 @@ def classify_valuation_regime(
 # =========================================================================
 
 
+def _compute_distribution_block(
+    current_val: float | None,
+    series: list[float],
+    min_obs: int,
+    frequency: str,
+    window_label: str,
+    source_note: str = "",
+) -> dict[str, Any]:
+    n = len(series)
+    cur = _valid_num(current_val)
+    if n < min_obs or cur is None:
+        return {
+            "window": window_label,
+            "frequency": frequency,
+            "source_note": source_note,
+            "n_obs": n,
+            "required_obs": min_obs,
+            "median": None,
+            "mean": None,
+            "std": None,
+            "percentile": None,
+            "zscore": None,
+            "status": "INSUFFICIENT_HISTORY",
+        }
+    med = round(float(statistics.median(series)), 4)
+    mean = float(statistics.mean(series))
+    std = float(statistics.stdev(series)) if n >= 2 else 0.0
+    le_cnt = sum(1 for x in series if x <= cur)
+    pct = round(le_cnt / n * 100.0, 2)
+    z = round((cur - mean) / std, 3) if std > 1e-9 else None
+    return {
+        "window": window_label,
+        "frequency": frequency,
+        "source_note": source_note,
+        "n_obs": n,
+        "required_obs": min_obs,
+        "median": med,
+        "mean": round(mean, 4),
+        "std": round(std, 4),
+        "percentile": pct,
+        "zscore": z,
+        "status": "READY",
+    }
+
+
+def _load_monthly_pe_reference(csv_path: Path | None) -> list[tuple[str, float]]:
+    if not csv_path or not csv_path.exists():
+        return []
+    out: list[tuple[str, float]] = []
+    try:
+        with open(csv_path, "r", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                d = (row.get("date") or "").strip()[:10]
+                pe = _valid_num(row.get("pe_ttm"))
+                if d and pe is not None and pe > 0:
+                    out.append((d, pe))
+    except Exception:
+        return []
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def compute_valuation_distributions(
+    current_pe: float | None,
+    current_bond_spread: float | None,
+    current_big4_spread: float | None,
+    history_rows: list[dict[str, Any]],
+    monthly_ref_csv: Path | None = DEFAULT_MONTHLY_REF_CSV,
+) -> dict[str, Any]:
+    """
+    Compute frequency-consistent 3Y/5Y Percentiles & Z-scores:
+    - Daily 3Y (<= 1096 calendar days): pe_ttm, bond_spread_pp, big4_deposit_spread_pp
+    - Daily 5Y (<= 1827 calendar days): pe_ttm (strictly daily, never mixed with monthly)
+    - Monthly 5Y Reference (60 months from DuLieuKinhTe monthly average, strictly separate)
+    """
+    dated_rows: list[tuple[date, dict[str, Any]]] = []
+    for r in history_rows:
+        try:
+            d = date.fromisoformat(str(r.get("date", ""))[:10])
+            dated_rows.append((d, r))
+        except ValueError:
+            continue
+
+    ref_dt = dated_rows[-1][0] if dated_rows else datetime.now(VN_TZ).date()
+    cut_3y = ref_dt - timedelta(days=1096)
+    cut_5y = ref_dt - timedelta(days=1827)
+
+    pe_3y_daily: list[float] = []
+    pe_5y_daily: list[float] = []
+    bond_sp_3y_daily: list[float] = []
+    big4_sp_3y_daily: list[float] = []
+
+    for d, r in dated_rows:
+        pe = _valid_num(r.get("pe_ttm"))
+        ey = compute_earnings_yield_pct(pe)
+        br = _valid_num(r.get("government_bond_10y_pct"))
+        b4 = _valid_num(r.get("big4_deposit_rate_12m_pct"))
+        if pe is not None and pe > 0:
+            if d >= cut_5y:
+                pe_5y_daily.append(pe)
+            if d >= cut_3y:
+                pe_3y_daily.append(pe)
+        if d >= cut_3y and ey is not None:
+            if br is not None:
+                bond_sp_3y_daily.append(round(ey - br, 6))
+            if b4 is not None:
+                big4_sp_3y_daily.append(round(ey - b4, 6))
+
+    monthly_pts = _load_monthly_pe_reference(monthly_ref_csv)
+    pe_5y_monthly = [v for _, v in monthly_pts[-60:]]
+
+    return {
+        "pe_3y_daily": _compute_distribution_block(
+            current_pe, pe_3y_daily, MIN_HISTORY_FOR_PERCENTILE, "daily", "3Y", "AriStock + 24HMoney (daily)"
+        ),
+        "pe_5y_daily": _compute_distribution_block(
+            current_pe, pe_5y_daily, MIN_HISTORY_FOR_5Y_DAILY, "daily", "5Y", "AriStock + 24HMoney (daily)"
+        ),
+        "pe_5y_monthly_ref": _compute_distribution_block(
+            current_pe, pe_5y_monthly, MIN_HISTORY_FOR_5Y_MONTHLY, "monthly_average_reference", "5Y", "DuLieuKinhTe (monthly average; reference only)"
+        ),
+        "bond_spread_3y_daily": _compute_distribution_block(
+            current_bond_spread, bond_sp_3y_daily, MIN_HISTORY_FOR_PERCENTILE, "daily", "3Y", "E/P (daily) - WGB VN10Y (daily)"
+        ),
+        "big4_deposit_spread_3y_daily": _compute_distribution_block(
+            current_big4_spread, big4_sp_3y_daily, 60, "daily_big4_proxy", "3Y", "E/P (daily) - AriStock Big4 12M"
+        ),
+    }
+
+
 def compute_pe_history_stats(
     current_pe: float | None,
     history_rows: list[dict[str, Any]],
 ) -> dict[str, Any]:
     """
-    Compute pe_median_hist and pe_percentile ONLY when >= 250 valid P/E sessions exist.
+    Compute pe_median_hist, pe_percentile, and pe_zscore ONLY when >= 250 valid daily P/E sessions exist.
     Otherwise return None + status='INSUFFICIENT_HISTORY'.
     """
     pe_series = [
@@ -190,18 +324,22 @@ def compute_pe_history_stats(
         return {
             "pe_median_hist": None,
             "pe_percentile": None,
+            "pe_zscore": None,
             "status": "INSUFFICIENT_HISTORY",
             "valid_sessions": n,
             "required_sessions": MIN_HISTORY_FOR_PERCENTILE,
         }
 
     med = round(float(statistics.median(pe_series)), 4)
-    # Empirical percentile rank (proportion <= current_pe) in [0, 100]
+    mean = float(statistics.mean(pe_series))
+    std = float(statistics.stdev(pe_series)) if n >= 2 else 0.0
     le_count = sum(1 for x in pe_series if x <= cur)
     pct = round(le_count / n * 100.0, 2)
+    z = round((cur - mean) / std, 3) if std > 1e-9 else None
     return {
         "pe_median_hist": med,
         "pe_percentile": pct,
+        "pe_zscore": z,
         "status": "READY",
         "valid_sessions": n,
         "required_sessions": MIN_HISTORY_FOR_PERCENTILE,
@@ -335,9 +473,16 @@ def build_market_valuation_payload(
 
     ey_pct = compute_earnings_yield_pct(pe_val)
     dep_spread = compute_spread_pp(ey_pct, dep_val)
+    big4_spread = compute_spread_pp(ey_pct, b4_val)
     bond_spread = compute_spread_pp(ey_pct, bond_val)
 
     pe_hist = compute_pe_history_stats(pe_val, history_rows)
+    hist_stats = compute_valuation_distributions(
+        current_pe=pe_val,
+        current_bond_spread=bond_spread,
+        current_big4_spread=big4_spread,
+        history_rows=history_rows,
+    )
     spread_trend = compute_spread_and_rate_trends(history_rows, dep_spread, bond_spread)
     regime = classify_valuation_regime(
         dep_spread,
@@ -408,7 +553,9 @@ def build_market_valuation_payload(
         "bond_spread_pp": bond_spread,
         "pe_median_hist": pe_hist["pe_median_hist"],
         "pe_percentile": pe_hist["pe_percentile"],
+        "pe_zscore": pe_hist["pe_zscore"],
         "pe_history_status": pe_hist["status"],
+        "historical_stats": hist_stats,
         "eps_growth_pct": None,
         "valuation_regime": regime,
         "regime_config_meta": {

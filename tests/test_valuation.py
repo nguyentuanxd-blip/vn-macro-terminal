@@ -393,3 +393,54 @@ def test_case9_24hmoney_parser_and_external_csv_import(tmp_path: Path):
     assert rows[0]["pb"] == 1.79
     assert rows[0]["deposit_rate_12m_pct"] == 5.40
 
+
+def test_case10_aristock_parser_and_frequency_consistent_zscore(tmp_path: Path):
+    from core.valuation_engine import compute_valuation_distributions
+    from scripts.backfill_valuation_history import parse_aristock_html_series
+
+    sample_ari = (
+        'data-cfg="{&quot;x&quot;:[&quot;04/12/2023&quot;,&quot;02/12/2026&quot;],'
+        '&quot;s&quot;:[{&quot;n&quot;:&quot;P/E VN-Index (TTM)&quot;,&quot;c&quot;:0,&quot;y&quot;:[13.8123,10.4985]}]}"'
+        '<table><tr><th>Kỳ</th><th>Giá trị</th></tr>'
+        '<tr><td>02/12/2026</td><td>10,50</td></tr></table>'
+    )
+    pts = parse_aristock_html_series(sample_ari)
+    assert pts["2023-12-04"] == pytest.approx(13.8123, abs=1e-4)
+    assert pts["2026-12-02"] == pytest.approx(10.50, abs=1e-4)
+
+    # Build 260 daily observations in 3Y window + separate 60-month reference CSV
+    start = date(2025, 1, 1)
+    daily_rows = [
+        {
+            "date": (start + timedelta(days=i)).isoformat(),
+            "pe_ttm": 10.0 + (i % 10) * 0.5,
+            "government_bond_10y_pct": 3.0 + (i % 5) * 0.2,
+            "big4_deposit_rate_12m_pct": 4.8 + (i % 4) * 0.2,
+        }
+        for i in range(260)
+    ]
+    monthly_csv = tmp_path / "monthly.csv"
+    with open(monthly_csv, "w", encoding="utf-8", newline="") as f:
+        f.write("date,pe_ttm\n")
+        for m in range(60):
+            yr = 2021 + (m // 12)
+            mo = (m % 12) + 1
+            f.write(f"{yr:04d}-{mo:02d}-28,{11.0 + (m % 8) * 0.7:.2f}\n")
+
+    dist = compute_valuation_distributions(
+        current_pe=10.5,
+        current_bond_spread=5.0,
+        current_big4_spread=4.1,
+        history_rows=daily_rows,
+        monthly_ref_csv=monthly_csv,
+    )
+    assert dist["pe_3y_daily"]["status"] == "READY"
+    assert dist["pe_3y_daily"]["frequency"] == "daily"
+    assert dist["pe_3y_daily"]["zscore"] is not None
+    assert dist["pe_5y_daily"]["status"] == "INSUFFICIENT_HISTORY"  # never mixed with monthly!
+    assert dist["pe_5y_monthly_ref"]["status"] == "READY"
+    assert dist["pe_5y_monthly_ref"]["frequency"] == "monthly_average_reference"
+    assert dist["pe_5y_monthly_ref"]["zscore"] is not None
+    assert dist["bond_spread_3y_daily"]["status"] == "READY"
+    assert dist["big4_deposit_spread_3y_daily"]["status"] == "READY"
+

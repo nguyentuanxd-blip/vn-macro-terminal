@@ -1117,9 +1117,15 @@ function renderMarketValuation() {
 
   const tr = mv.spread_trend || {};
   const dq = mv.data_quality || {};
+  const hs = mv.historical_stats || {};
+  const pe3y = hs.pe_3y_daily || {};
+  const pe5m = hs.pe_5y_monthly_ref || {};
   const pePctLabel = mv.pe_percentile != null
-    ? `${Number(mv.pe_percentile).toFixed(1)}% (${dq.valid_pe_sessions ?? 0} phiên)`
+    ? `3Y Daily: ${Number(mv.pe_percentile).toFixed(1)}% (Z: ${mv.pe_zscore != null ? (mv.pe_zscore >= 0 ? "+" : "") + Number(mv.pe_zscore).toFixed(2) : "—"}, ${dq.valid_pe_sessions ?? 0} phiên)`
     : `INSUFFICIENT_HISTORY (${dq.valid_pe_sessions ?? 0}/250 phiên)`;
+  const pe5yLabel = pe5m.status === "READY"
+    ? `5Y Monthly Ref: ${Number(pe5m.percentile).toFixed(1)}% (Z: ${pe5m.zscore != null ? (pe5m.zscore >= 0 ? "+" : "") + Number(pe5m.zscore).toFixed(2) : "—"}, ${pe5m.n_obs} tháng)`
+    : `5Y Daily: ${hs.pe_5y_daily?.n_obs ?? 0}/750 phiên`;
 
   document.getElementById("valRegimeMetaGrid").innerHTML = `
     <div class="val-meta-box">
@@ -1131,12 +1137,12 @@ function renderMarketValuation() {
       <div class="val-meta-val">${fmtNum(tr.bond_spread_chg_20d_pp, 2, " pp", true)} / ${fmtNum(tr.bond_spread_chg_60d_pp, 2, " pp", true)}</div>
     </div>
     <div class="val-meta-box">
-      <div class="val-meta-label">Phân vị P/E lịch sử (cần ≥ 250 phiên)</div>
+      <div class="val-meta-label">Phân vị &amp; Z-Score P/E (3Y Daily)</div>
       <div class="val-meta-val">${escapeHtml(pePctLabel)}</div>
     </div>
     <div class="val-meta-box">
-      <div class="val-meta-label">Xu hướng lãi suất (20 phiên)</div>
-      <div class="val-meta-val">${escapeHtml(tr.interest_rate_trend || "INSUFFICIENT_HISTORY")}</div>
+      <div class="val-meta-label">Tham chiếu 5Y &amp; Xu hướng lãi suất</div>
+      <div class="val-meta-val">${escapeHtml(pe5yLabel)} • LS: ${escapeHtml(tr.interest_rate_trend || "INSUFFICIENT_HISTORY")}</div>
     </div>
   `;
 
@@ -1281,14 +1287,16 @@ function renderValuationChart(mv) {
 
   const cntVn = allRows.filter(r => r.vnindex != null).length;
   const cntPe = allRows.filter(r => r.pe_ttm != null).length;
-  const cntDep = allRows.filter(r => r.deposit_rate_12m_pct != null).length;
+  const cntDep10 = allRows.filter(r => r.deposit_rate_12m_pct != null).length;
+  const cntBig4 = allRows.filter(r => r.big4_deposit_rate_12m_pct != null).length;
   const cntBond = allRows.filter(r => r.government_bond_10y_pct != null).length;
-  const cntDepSpread = allRows.filter(r => r.pe_ttm != null && r.pe_ttm > 0 && r.deposit_rate_12m_pct != null).length;
+  const cntDepSpread10 = allRows.filter(r => r.pe_ttm != null && r.pe_ttm > 0 && r.deposit_rate_12m_pct != null).length;
+  const cntDepSpreadBig4 = allRows.filter(r => r.pe_ttm != null && r.pe_ttm > 0 && r.big4_deposit_rate_12m_pct != null).length;
 
   // Use Snapshot comparison bar chart if user toggled it OR if fewer than 2 rows have any valuation/bond history
   if (valForceSnapshot || (cntPe < 2 && cntBond < 2)) {
     coldBanner.style.display = "block";
-    coldBanner.innerHTML = `📊 <strong>Chế độ Snapshot hiện tại:</strong> Lịch sử đang có — VN-Index: <strong>${cntVn}</strong> phiên • P/E TTM: <strong>${cntPe}/250</strong> phiên • TPCP 10Y: <strong>${cntBond}</strong> phiên • LS 12M: <strong>${cntDep}</strong> phiên.`;
+    coldBanner.innerHTML = `📊 <strong>Chế độ Snapshot hiện tại:</strong> Lịch sử đang có — VN-Index: <strong>${cntVn}</strong> phiên • P/E TTM: <strong>${cntPe}</strong> phiên • TPCP 10Y (WGB): <strong>${cntBond}</strong> phiên • LS Big4 12M: <strong>${cntBig4}</strong> phiên • LS 10 NH: <strong>${cntDep10}</strong> phiên.`;
     modeBadge.textContent = `Snapshot Hiện tại`;
 
     const labels = ["Earnings Yield (E/P)", "LS Huy động 12M", "TPCP 10Y", "Deposit Spread", "Bond Spread"];
@@ -1344,34 +1352,39 @@ function renderValuationChart(mv) {
 
   // 3-Tier Unified-Right-Axis Historical Chart
   const filtered = filterValuationRowsByTimeframe(allRows, valTimeframe);
-  // Keep rows that have at least one of pe_ttm, deposit_rate_12m_pct, or government_bond_10y_pct
-  const chartRows = filtered.filter(r => r.pe_ttm != null || r.deposit_rate_12m_pct != null || r.government_bond_10y_pct != null);
+  const chartRows = filtered.filter(
+    r => r.pe_ttm != null || r.deposit_rate_12m_pct != null || r.big4_deposit_rate_12m_pct != null || r.government_bond_10y_pct != null
+  );
 
-  const hasDepSpreadHistory = cntDepSpread >= 2;
+  // Use 10-bank Deposit Spread if >= 10 paired sessions; else Big4 Deposit Spread if >= 2 paired sessions; else Bond Spread
+  const useDep10Spread = cntDepSpread10 >= 10;
+  const useBig4Spread = !useDep10Spread && cntDepSpreadBig4 >= 2;
   coldBanner.style.display = "block";
-  if (hasDepSpreadHistory) {
-    coldBanner.innerHTML = `✅ <strong>Chuỗi lịch sử thật (${valTimeframe}):</strong> VN-Index <strong>${cntVn}</strong> phiên • P/E TTM <strong>${cntPe}</strong> phiên • LS 12M <strong>${cntDep}</strong> phiên • TPCP 10Y <strong>${cntBond}</strong> phiên.`;
-  } else {
-    coldBanner.innerHTML = `⏳ <strong>Độ phủ lịch sử thực tế (${valTimeframe}):</strong> VN-Index <strong>${cntVn}</strong> phiên • TPCP 10Y <strong>${cntBond}</strong> phiên • P/E TTM <strong>${cntPe}</strong> phiên • LS 12M <strong>${cntDep}</strong> phiên (chưa có nguồn lịch sử 5Y miễn phí cho LS 12M nên vùng Deposit Spread hiển thị từ khi tích lũy đủ ≥ 2 phiên hoặc nạp qua <code>--import-csv</code>).`;
-  }
+  coldBanner.innerHTML = `✅ <strong>Độ phủ lịch sử thật (${valTimeframe}):</strong> VN-Index <strong>${cntVn}</strong> phiên • TPCP 10Y (WGB) <strong>${cntBond}</strong> phiên • P/E TTM <strong>${cntPe}</strong> phiên • LS Big4 12M (AriStock) <strong>${cntBig4}</strong> phiên • LS 10 NH (CafeF) <strong>${cntDep10}</strong> phiên.`;
   modeBadge.textContent = `3 Tầng • ${valTimeframe} (${chartRows.length} phiên)`;
 
   const labels = chartRows.map(r => r.date);
   const peData = chartRows.map(r => r.pe_ttm);
   const eyData = chartRows.map(r => (r.pe_ttm != null && r.pe_ttm > 0) ? Number((100 / r.pe_ttm).toFixed(4)) : null);
-  const depData = chartRows.map(r => r.deposit_rate_12m_pct);
+  const depLineData = chartRows.map(r => useDep10Spread ? r.deposit_rate_12m_pct : (r.big4_deposit_rate_12m_pct ?? r.deposit_rate_12m_pct));
   const bondData = chartRows.map(r => r.government_bond_10y_pct);
-  const depSpreadData = chartRows.map(r => (r.pe_ttm != null && r.pe_ttm > 0 && r.deposit_rate_12m_pct != null)
-    ? Number((100 / r.pe_ttm - r.deposit_rate_12m_pct).toFixed(4))
-    : null
-  );
-  const bondSpreadData = chartRows.map(r => (r.pe_ttm != null && r.pe_ttm > 0 && r.government_bond_10y_pct != null)
-    ? Number((100 / r.pe_ttm - r.government_bond_10y_pct).toFixed(4))
-    : null
-  );
+  const spreadData = chartRows.map(r => {
+    if (r.pe_ttm == null || r.pe_ttm <= 0) return null;
+    const ey = 100 / r.pe_ttm;
+    if (useDep10Spread) return r.deposit_rate_12m_pct != null ? Number((ey - r.deposit_rate_12m_pct).toFixed(4)) : null;
+    if (useBig4Spread) {
+      const dr = r.big4_deposit_rate_12m_pct ?? r.deposit_rate_12m_pct;
+      return dr != null ? Number((ey - dr).toFixed(4)) : null;
+    }
+    return r.government_bond_10y_pct != null ? Number((ey - r.government_bond_10y_pct).toFixed(4)) : null;
+  });
+  const spreadLabel = useDep10Spread
+    ? "Deposit Spread (E/P − LS 12M)"
+    : (useBig4Spread ? "Deposit Spread (E/P − LS Big4 12M)" : "Bond Spread (E/P − TPCP 10Y)");
+  const depLineLabel = useDep10Spread ? "Lãi suất huy động 12M (%)" : "LS huy động Big4 12M (%)";
 
   // Unified right Y-axis bounds: [min(spread, -2), max(pe) + 2], step 2
-  const spreadPool = (hasDepSpreadHistory ? depSpreadData : bondSpreadData).filter(v => v != null);
+  const spreadPool = spreadData.filter(v => v != null);
   const pePool = peData.filter(v => v != null);
   const minVal = spreadPool.length ? Math.min(...spreadPool, -2) : -2;
   const maxVal = pePool.length ? Math.max(...pePool) + 2 : 18;
@@ -1404,19 +1417,19 @@ function renderValuationChart(mv) {
       unit: "%"
     },
     {
-      label: "Lãi suất huy động 12M (%)",
-      data: depData,
+      label: depLineLabel,
+      data: depLineData,
       borderColor: "#3b82f6",
       backgroundColor: "#3b82f6",
       borderWidth: 2,
       tension: 0.15,
-      pointRadius: cntDep <= 5 ? 4 : 0,
+      pointRadius: cntBig4 <= 5 ? 4 : 0,
       spanGaps: true,
       fill: false,
       unit: "%"
     },
     {
-      label: "TPCP 10Y (%)",
+      label: "TPCP 10Y (WGB %)",
       data: bondData,
       borderColor: "rgba(167, 139, 250, 0.72)",
       backgroundColor: "rgba(167, 139, 250, 0.72)",
@@ -1429,8 +1442,8 @@ function renderValuationChart(mv) {
       unit: "%"
     },
     {
-      label: hasDepSpreadHistory ? "Deposit Spread (E/P − LS 12M)" : "Bond Spread (E/P − TPCP 10Y)",
-      data: hasDepSpreadHistory ? depSpreadData : bondSpreadData,
+      label: spreadLabel,
+      data: spreadData,
       borderColor: "rgba(34, 197, 94, 0.85)",
       borderWidth: 1.6,
       tension: 0.15,
