@@ -1,204 +1,166 @@
 {
-  "input_hash": "8cd9c600962719275f6bf2ad1b75a9980f8a1847d98b725fb7c76ff5531c83a2",
+  "input_hash": "2fdcc9ae509967a061eec34da2120f4679334175cac80ec8c009c60bb38fbf26",
   "ai_model": "gemini-3.5-flash-lite",
   "result": {
     "daily_brief": [
-      "Kinh tế Việt Nam tiếp tục duy trì pha tăng trưởng mạnh (expansion) với GDP Q3/2026 đạt 7.4% và PMI tháng 11 đạt 52.1 điểm, cùng tăng trưởng tín dụng YTD đạt 12.8%.",
-      "Áp lực tỷ giá hiện hữu khi USD/VND bán ra tại VCB neo ở mức 26,490 VND (tăng 120 VND) trong bối cảnh DXY đạt 104.99 điểm và lợi suất US10Y ở mức 5.08%.",
-      "Thanh khoản hệ thống ổn định với lãi suất liên ngân hàng ON ở mức 3.85% và NHNN bơm ròng OMO & Tín phiếu 45,000 tỷ VND trong tuần qua.",
-      "Thị trường chứng khoán duy trì mức định giá hấp dẫn với VN-Index ở 1,669.74 điểm, P/E TTM 10.39 lần, chênh lệch lợi suất thu nhập so với tiền gửi (deposit_spread_pp) đạt 4.22 pp."
+      "Tăng trưởng kinh tế duy trì nền tảng vững chắc với GDP YoY đạt 7.4% và PMI sản xuất ở mức 52.1 điểm trong bối cảnh giải ngân đầu tư công đạt 68.5% kế hoạch năm.",
+      "Thanh khoản hệ thống ổn định với lãi suất liên ngân hàng qua đêm ở mức 3.85% (giảm 0.25%) và NHNN hút ròng 45,000 tỷ VND qua kênh OMO/tín phiếu tuần qua.",
+      "Áp lực tỷ giá hiện hữu với USD/VND bán ra tại VCB neo ở mức 26,490 trong khi chỉ số DXY đứng ở 105.07 điểm và lợi suất TPCP Mỹ 10Y ở mức 5.08%.",
+      "Thị trường chứng khoán ghi nhận VN-Index ở 1,649.74 điểm với P/E TTM là 10.27 và chênh lệch lợi suất so với tiền gửi 12 tháng đạt 4.33 pp, duy trì trạng thái định giá hấp dẫn cao."
     ],
-    "ai_commentary": "Định giá thị trường ở mức hấp dẫn cao với P/E 10.39 lần là điểm tựa vững chắc, song cần theo dõi sát áp lực tỷ giá USD/VND và động thái điều hành lãi suất của NHNN để quản trị rủi ro thanh khoản.",
+    "ai_commentary": "Thanh khoản hệ thống và đầu tư công duy trì tích cực là điểm tựa cho các ngành hạ tầng và ngân hàng, tuy nhiên áp lực từ tỷ giá và lãi suất quốc tế đòi hỏi sự linh hoạt trong điều hành chính sách tiền tệ.",
     "news": [
       {
         "news_id": "N001",
-        "title": "Sự cứng rắn của Fed và đồng USD mạnh đặt BOJ vào thế khó",
+        "title": "Giá vàng thế giới vượt mốc 3.700 USD/oz khi lo ngại lãi suất hạ nhiệt",
+        "source": "VnEconomy",
+        "link": "https://vneconomy.vn/gia-vang-len-cao-nhat-2-tuan-khi-nha-dau-tu-bot-lo-ve-lai-suat.htm",
+        "published_at": "Fri, 04 Dec 2026 00:57:28 GMT",
+        "category": "commodity",
+        "impact": "medium",
+        "event_summary": "Giá vàng thế giới tăng mạnh trong phiên ngày 3/12, vượt mốc 3.700 USD/oz do dữ liệu việc làm Mỹ yếu và giá dầu giảm.",
+        "transmission_mechanism": "Tác động tâm lý lan truyền đến thị trường vàng trong nước và tỷ giá tự do, làm tăng nhu cầu trú ẩn tài sản.",
+        "beneficiaries": [
+          "Bảo hiểm"
+        ],
+        "pressured_sectors": [
+          "Ngân hàng"
+        ],
+        "expected_lag": "Ngay lập tức",
+        "watch_confirmation": "Biến động giá vàng miếng SJC và vàng nhẫn so với giá thế giới."
+      },
+      {
+        "news_id": "N004",
+        "title": "Bảo hiểm tiền gửi với hạn mức 350 triệu đồng bảo vệ 93% người gửi tiền",
+        "source": "VnEconomy",
+        "link": "https://vneconomy.vn/han-muc-350-trieu-dong-93-nguoi-gui-tien-duoc-bao-hiem-toan-bo.htm",
+        "published_at": "Thu, 03 Dec 2026 09:00:41 GMT",
+        "category": "policy",
+        "impact": "medium",
+        "event_summary": "Lãnh đạo Bảo hiểm tiền gửi Việt Nam cho biết hạn mức 350 triệu đồng giúp bảo hiểm toàn bộ cho 93% người gửi tiền.",
+        "transmission_mechanism": "Củng cố niềm tin của người gửi tiền vào hệ thống tổ chức tín dụng, giữ ổn định nguồn huy động vốn dân cư.",
+        "beneficiaries": [
+          "Ngân hàng"
+        ],
+        "pressured_sectors": [],
+        "expected_lag": "1–2 quý",
+        "watch_confirmation": "Tăng trưởng tiền gửi tại các ngân hàng thương mại."
+      },
+      {
+        "news_id": "N005",
+        "title": "Lập trường cứng rắn của Fed và đồng USD mạnh gây áp lực lên BOJ",
         "source": "VnEconomy",
         "link": "https://vneconomy.vn/su-cung-ran-cua-fed-va-dong-usd-manh-dat-boj-vao-the-kho.htm",
         "published_at": "Thu, 03 Dec 2026 07:18:06 GMT",
         "category": "geopolitics",
         "impact": "high",
-        "event_summary": "Fed duy trì lập trường chính sách tiền tệ cứng rắn và USD mạnh gây áp lực cho các ngân hàng trung ương lớn.",
-        "transmission_mechanism": "Làm gia tăng chỉ số DXY, qua đó gây áp lực tỷ giá lên đồng VND và chi phí nhập khẩu nguyên liệu.",
+        "event_summary": "Fed duy trì chính sách tiền tệ cứng rắn và đồng USD mạnh tiếp tục tạo áp lực điều hành lớn lên Ngân hàng Trung ương Nhật Bản.",
+        "transmission_mechanism": "Thúc đẩy chỉ số DXY duy trì ở mức cao (105.07 điểm), gây áp lực tỷ giá USD/VND trong nước.",
         "beneficiaries": [
           "Xuất khẩu Dệt may/Thủy sản"
         ],
         "pressured_sectors": [
-          "Ngân hàng",
+          "Chứng khoán",
           "Bất động sản"
         ],
         "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Biến động tỷ giá USD/VND tại các ngân hàng thương mại và động thái can thiệp của NHNN."
+        "watch_confirmation": "Động thái can thiệp tỷ giá của NHNN và diễn biến DXY."
       },
       {
-        "news_id": "N004",
-        "title": "Giá vàng giảm và USD biến động ngược chiều thế giới",
+        "news_id": "N007",
+        "title": "ECB giữ lập trường lãi suất thận trọng dù lạm phát Eurozone giảm mạnh",
         "source": "VnEconomy",
-        "link": "https://vneconomy.vn/gia-vang-giam-603-gia-usd-bien-dong-nguoc-chieu-the-gioi.htm",
-        "published_at": "Thu, 03 Dec 2026 06:37:48 GMT",
-        "category": "fx",
+        "link": "https://vneconomy.vn/ecb-giu-lap-truong-cung-ran-ve-lai-suat-du-lam-phat-o-eurozone-giam-manh-hon-du-bao.htm",
+        "published_at": "Thu, 03 Dec 2026 06:52:14 GMT",
+        "category": "monetary",
         "impact": "medium",
-        "event_summary": "Giá vàng trong nước biến động cùng chiều thế giới trong khi tỷ giá USD ghi nhận diễn biến riêng.",
-        "transmission_mechanism": "Tác động đến tâm lý găm giữ ngoại tệ và dòng tiền nhàn rỗi trong nền kinh tế.",
+        "event_summary": "ECB giữ nguyên quan điểm cứng rắn về lãi suất mặc dù lạm phát tại khu vực Eurozone giảm nhanh hơn dự báo.",
+        "transmission_mechanism": "Duy trì mặt bằng chi phí vốn quốc tế ở mức cao, ảnh hưởng đến chi phí huy động ngoại tệ của các doanh nghiệp.",
         "beneficiaries": [
-          "Ngân hàng"
+          "Cảng biển/Logistics"
         ],
         "pressured_sectors": [
-          "Bất động sản"
+          "Hàng không"
         ],
-        "expected_lag": "1-2 tuần",
-        "watch_confirmation": "Diễn biến chênh lệch giá vàng nội - ngoại và tỷ giá tự do."
+        "expected_lag": "1–2 quý",
+        "watch_confirmation": "Quyết định lãi suất tiếp theo của ECB."
       },
       {
-        "news_id": "N005",
-        "title": "Áp trần miễn thuế nhập khẩu 1 triệu đồng cho đơn hàng thương mại điện tử từ 1/3/2027",
+        "news_id": "N009",
+        "title": "Áp trần miễn thuế nhập khẩu 1 triệu đồng với đơn hàng TMĐT từ 1/3/2027",
         "source": "VnEconomy",
         "link": "https://vneconomy.vn/ap-tran-mien-thue-nhap-khau-1-trieu-dong-moi-don-hang-qua-san-dien-tu-tu-132027.htm",
         "published_at": "Thu, 03 Dec 2026 06:36:18 GMT",
         "category": "policy",
         "impact": "medium",
-        "event_summary": "Chính phủ quyết định áp dụng cơ chế miễn thuế nhập khẩu với đơn hàng qua sàn điện tử trị giá đến 1 triệu đồng từ tháng 3/2027.",
-        "transmission_mechanism": "Tác động trực tiếp đến chi phí logistics xuyên biên giới và cấu trúc cạnh tranh của các nhà bán lẻ nội địa.",
+        "event_summary": "Chính sách mới quy định hàng hóa nhập khẩu qua thương mại điện tử dưới 1 triệu đồng được miễn thuế nhập khẩu từ 1/3/2027.",
+        "transmission_mechanism": "Tác động trực tiếp đến chuỗi cung ứng logistics xuyên biên giới và các doanh nghiệp bán lẻ trực tuyến.",
         "beneficiaries": [
           "Cảng biển/Logistics"
         ],
         "pressured_sectors": [
           "Bán lẻ"
         ],
-        "expected_lag": "1-2 quý",
-        "watch_confirmation": "Văn bản hướng dẫn chi tiết và tác động đến thị phần của các nền tảng thương mại điện tử."
+        "expected_lag": "1–2 quý",
+        "watch_confirmation": "Lượng hàng hóa qua các cửa khẩu và kho bãi logistics."
       },
       {
-        "news_id": "N006",
-        "title": "CPI tháng 11 giảm nhờ giá xăng dầu hạ nhiệt",
+        "news_id": "N010",
+        "title": "CPI tháng 11 giảm 1.41% nhờ giá xăng dầu và hàng hóa hạ nhiệt",
         "source": "VnEconomy",
         "link": "https://vneconomy.vn/cpi-thang-11-giam-141-nho-gia-xang-dau-va-nhieu-nhom-hang-hoa-ha-nhiet.htm",
         "published_at": "Thu, 03 Dec 2026 06:11:58 GMT",
-        "category": "monetary",
+        "category": "commodity",
         "impact": "high",
-        "event_summary": "Chỉ số giá tiêu dùng tháng 11/2026 giảm 1.41% so với tháng trước do áp lực từ giá nhiên liệu giảm.",
-        "transmission_mechanism": "Giảm áp lực lạm phát chung, tạo dư địa cho chính sách tiền tệ duy trì ổn định.",
+        "event_summary": "Chỉ số CPI tháng 11/2026 giảm 1.41% so với tháng trước do sự điều chỉnh giảm của giá xăng dầu và nhiều nhóm hàng thiết yếu.",
+        "transmission_mechanism": "Giảm áp lực lạm phát cơ bản, tạo dư địa cho chính sách tiền tệ duy trì hỗ trợ thanh khoản nền kinh tế.",
         "beneficiaries": [
-          "Ngân hàng",
-          "Bất động sản"
+          "Bán lẻ",
+          "Điện/Nước"
         ],
         "pressured_sectors": [
           "Dầu khí"
         ],
         "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Số liệu CPI chính thức cả năm và diễn biến giá dầu Brent toàn cầu."
+        "watch_confirmation": "Diễn biến giá dầu Brent trên thị trường thế giới."
       },
       {
-        "news_id": "N009",
-        "title": "Chính phủ muốn giữ CPI cả năm trong khoảng 4.5%",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/chinh-phu-muon-giu-cpi-ca-nam-trong-khoang-45.htm",
-        "published_at": "Thu, 03 Dec 2026 01:26:27 GMT",
-        "category": "policy",
-        "impact": "medium",
-        "event_summary": "Chính phủ đặt mục tiêu kiểm soát lạm phát cả năm quanh mức 4.5% trước áp lực cầu tiêu dùng cuối năm.",
-        "transmission_mechanism": "Định hướng mặt bằng lãi suất ổn định, tránh sốc chi phí cho các doanh nghiệp sản xuất.",
-        "beneficiaries": [
-          "Ngân hàng",
-          "Xây dựng/Đầu tư công"
-        ],
-        "pressured_sectors": [
-          "Điện/Nước"
-        ],
-        "expected_lag": "1 quý",
-        "watch_confirmation": "Báo cáo lạm phát tháng 12 và động thái điều hành giá các mặt hàng do nhà nước quản lý."
-      },
-      {
-        "news_id": "N011",
-        "title": "Vốn FDI đăng ký vào Việt Nam 11 tháng đạt 58.11 tỷ USD",
+        "news_id": "N016",
+        "title": "Vốn FDI đăng ký 11 tháng đầu năm 2026 đạt 58.11 tỷ USD, tăng 72.5%",
         "source": "VnEconomy",
         "link": "https://vneconomy.vn/von-dau-tu-nuoc-ngoai-fdi-vao-viet-nam-11-thang-nam-2026-dat-5811-ty-usd.htm",
         "published_at": "Thu, 03 Dec 2026 02:57:55 GMT",
         "category": "policy",
         "impact": "high",
-        "event_summary": "Tổng vốn FDI đăng ký 11 tháng đầu năm tăng 72.5% so với cùng kỳ, đạt 58.11 tỷ USD.",
-        "transmission_mechanism": "Thúc đẩy nhu cầu thuê đất khu công nghiệp, xây dựng hạ tầng và tạo dòng ngoại tệ trung dài hạn.",
+        "event_summary": "Tính đến 30/11/2026, tổng vốn FDI đăng ký vào Việt Nam đạt 58.11 tỷ USD, ghi nhận mức tăng trưởng mạnh mẽ 72.5% YoY.",
+        "transmission_mechanism": "Thúc đẩy nhu cầu thuê đất khu công nghiệp, đẩy mạnh đầu tư hạ tầng và xây dựng các dự án mới.",
         "beneficiaries": [
           "Bất động sản",
-          "Xây dựng/Đầu tư công",
-          "Cảng biển/Logistics"
+          "Xây dựng/Đầu tư công"
         ],
         "pressured_sectors": [],
-        "expected_lag": "1-2 quý",
-        "watch_confirmation": "Tỷ lệ giải ngân vốn FDI thực tế và diện tích đất khu công nghiệp cho thuê mới."
+        "expected_lag": "1–2 quý",
+        "watch_confirmation": "Tốc độ giải ngân vốn FDI thực tế trong tháng tiếp theo."
       },
       {
-        "news_id": "N016",
-        "title": "Bộ Công Thương triển khai giải pháp bình ổn thị trường Tết Nguyên đán 2027",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/bo-cong-thuong-trien-khai-5-nhom-giai-phap-binh-on-thi-truong-dip-tet-nguyen-dan-2027.htm",
-        "published_at": "Wed, 02 Dec 2026 13:44:54 GMT",
-        "category": "policy",
-        "impact": "medium",
-        "event_summary": "Bộ Công Thương chủ động dự trữ hàng hóa và kiểm soát giá cả chuẩn bị cho dịp Tết Nguyên đán 2027.",
-        "transmission_mechanism": "Đảm bảo nguồn cung thiết yếu, hỗ trợ các doanh nghiệp bán lẻ duy trì doanh số ổn định.",
-        "beneficiaries": [
-          "Bán lẻ"
-        ],
-        "pressured_sectors": [],
-        "expected_lag": "1 tháng",
-        "watch_confirmation": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng tháng 12."
-      },
-      {
-        "news_id": "N019",
-        "title": "Bộ Tài chính đề xuất giải pháp thúc đẩy tăng trưởng hai con số",
-        "source": "VnEconomy",
-        "link": "https://vneconomy.vn/bo-tai-chinh-de-xuat-ba-nhom-giai-phap-thuc-day-tang-truong-hai-con-so.htm",
-        "published_at": "Wed, 02 Dec 2026 09:41:35 GMT",
-        "category": "policy",
-        "impact": "high",
-        "event_summary": "Bộ Tài chính tham mưu các giải pháp kích cầu tiêu dùng và đẩy mạnh giải ngân đầu tư công để đạt mục tiêu tăng trưởng.",
-        "transmission_mechanism": "Bơm vốn trực tiếp vào nền kinh tế qua các dự án cơ sở hạ tầng, kích thích nhu cầu vật liệu xây dựng.",
-        "beneficiaries": [
-          "Xây dựng/Đầu tư công",
-          "Thép",
-          "Cảng biển/Logistics"
-        ],
-        "pressured_sectors": [],
-        "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Số liệu giải ngân đầu tư công thực tế theo tháng."
-      },
-      {
-        "news_id": "N023",
-        "title": "Việt Nam sắp có cửa khẩu thông minh hơn 860 tỷ đồng tại Kim Thành",
+        "news_id": "N035",
+        "title": "Tỷ giá USD trong nước biến động khi chênh lệch lãi suất thu hẹp",
         "source": "CafeF",
-        "link": "https://cafef.vn/viet-nam-sap-co-cua-khau-thong-minh-hon-860-ty-dong-rong-787ha-ky-vong-rut-thoi-gian-luu-bai-hang-hoa-tu-2-3-ngay-xuong-duoi-24-gio-188261203134733619.chn",
-        "published_at": "Thu, 03 Dec 26 13:51:00 +0700",
-        "category": "policy",
-        "impact": "medium",
-        "event_summary": "Dự án Cửa khẩu thông minh Kim Thành được kỳ vọng rút ngắn thời gian thông quan hàng hóa xuống dưới 24 giờ.",
-        "transmission_mechanism": "Tối ưu hóa chi phí vận tải, nâng cao hiệu suất chuỗi cung ứng xuất nhập khẩu hàng hóa.",
+        "link": "https://cafef.vn/ty-gia-usd-bat-ngo-tang-vot-chuyen-gi-dang-xay-ra-188261204003330219.chn",
+        "published_at": "Fri, 04 Dec 26 00:32:00 +0700",
+        "category": "fx",
+        "impact": "high",
+        "event_summary": "Tỷ giá USD tại các ngân hàng thương mại tăng vọt trong bối cảnh chênh lệch lãi suất VND - USD thu hẹp và DXY phục hồi.",
+        "transmission_mechanism": "Làm gia tăng chi phí nhập khẩu nguyên liệu và nghĩa vụ trả nợ gốc/lãi bằng USD của doanh nghiệp.",
         "beneficiaries": [
-          "Cảng biển/Logistics",
           "Xuất khẩu Dệt may/Thủy sản"
         ],
-        "pressured_sectors": [],
-        "expected_lag": "2-4 quý",
-        "watch_confirmation": "Tiến độ thi công và các văn bản hợp tác thương mại biên mậu."
-      },
-      {
-        "news_id": "N027",
-        "title": "Tháng thứ ba liên tiếp Việt Nam ghi nhận xuất siêu trong năm 2026",
-        "source": "CafeF",
-        "link": "https://cafef.vn/thang-thu-ba-lien-tiep-trong-nam-2026-viet-nam-ghi-nhan-xuat-sieu-188261203094205761.chn",
-        "published_at": "Thu, 03 Dec 26 10:38:00 +0700",
-        "category": "policy",
-        "impact": "high",
-        "event_summary": "Tháng 11 đánh dấu tháng thứ ba liên tiếp nền kinh tế duy trì thặng dư thương mại.",
-        "transmission_mechanism": "Củng cố dự trữ ngoại hối quốc gia, hỗ trợ ổn định tỷ giá USD/VND và cân đối vĩ mô.",
-        "beneficiaries": [
-          "Ngân hàng",
-          "Xuất khẩu Dệt may/Thủy sản",
-          "Cảng biển/Logistics"
+        "pressured_sectors": [
+          "Thép",
+          "Dầu khí"
         ],
-        "pressured_sectors": [],
         "expected_lag": "Ngay lập tức",
-        "watch_confirmation": "Cán cân thương mại tổng thể cả năm và số liệu xuất nhập khẩu."
+        "watch_confirmation": "Biến động tỷ giá USD/VND niêm yết tại Vietcombank."
       }
     ]
   }
