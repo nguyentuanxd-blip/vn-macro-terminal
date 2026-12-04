@@ -7,7 +7,10 @@ to prevent 3x/day duplication and keep Git history compact.
 from __future__ import annotations
 
 import csv
+import io
 from pathlib import Path
+
+from core.snapshot_io import write_text_atomic
 from typing import Any
 
 FIELDNAMES = ["indicator_id", "observation_date", "value", "unit", "source_name", "freshness_status"]
@@ -73,10 +76,11 @@ def update_history_csv(history_path: Path, indicators: list[dict[str, Any]]) -> 
         flat_rows.extend(pts)
         compact_series[iid] = [{"date": p["observation_date"], "value": p["value"]} for p in pts[-60:]]
 
-    with open(history_path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
-        writer.writeheader()
-        writer.writerows(flat_rows)
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=FIELDNAMES)
+    writer.writeheader()
+    writer.writerows(flat_rows)
+    write_text_atomic(history_path, buffer.getvalue())
 
     print(f"[HISTORY] Đã cập nhật {history_path.name} ({len(flat_rows)} bản ghi, {len(grouped)} chỉ báo).")
     return compact_series

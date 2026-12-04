@@ -1,19 +1,28 @@
 # VN Macro Terminal
 
-Hệ thống Web Dashboard theo dõi Vĩ mô & Ma trận Truyền dẫn thị trường Việt Nam, vận hành 100% miễn phí trên **GitHub Actions + GitHub Pages**.
+Dashboard vĩ mô và Ma trận Truyền dẫn 14 ngành. Chạy bằng GitHub Actions và Pages trên repo public, với runner Linux tiêu chuẩn. Có thể bật Gemini Free Tier để sắp thứ tự tin.
 
-## Kiến trúc Pipeline 3 lớp (`fetch_macro_daily.py`)
-1. **Lớp 1 — API định lượng trực tiếp:** `yfinance` (DXY, US10Y, Brent, Vàng, Ngô, Đồng) + Vietcombank XML chính thức (USD/VND).
-2. **Lớp 2 — RSS chính thống & Google News RSS:** VnEconomy, CafeF, Vietstock, CNBC Economy + các cụm từ khóa chuyên biệt (OMO/NHNN, HRC/Quặng/Than cốc, Ure, Drewry WCI/BDI).
-3. **Lớp 3 — AI Agent (`gemini-2.5-flash`):** Trích xuất chỉ số VN & hàng hóa công nghiệp (bật Google Search grounding + fallback RSS), lọc 8–10 tin vĩ mô trọng yếu giữ nguyên URL gốc, sinh tóm tắt điều hành (`daily_brief`), pha chu kỳ kinh tế (`cycle_phase`) và 6 điểm truyền dẫn (`matrix_inputs`).
+## Lịch cập nhật
 
-## Lịch chạy tự động (Thứ 2 – Thứ 6, giờ Việt Nam)
-- `07:30` sáng (`30 0 * * 1-5` UTC)
-- `12:00` trưa (`0 5 * * 1-5` UTC)
-- `16:00` chiều (`0 9 * * 1-5` UTC)
+Ba slot mỗi ngày theo giờ Việt Nam gồm 07:37, 12:17 và 20:17. Workflow ghi slot theo lịch kích hoạt vào snapshot. GitHub có thể trì hoãn lượt chạy. Dùng `workflow_dispatch` để chạy bù.
 
-## Biến môi trường / GitHub Secrets
-- `GEMINI_API_KEY` *(bắt buộc)*: API Key miễn phí từ Google AI Studio.
-- `TELEGRAM_BOT_TOKEN` *(tùy chọn)*: Bot token để gửi tóm tắt nhanh qua Telegram.
-- `TELEGRAM_CHAT_ID` *(tùy chọn)*: Chat ID nhận tin nhắn Telegram.
-- `DASHBOARD_URL` *(tùy chọn)*: Link GitHub Pages gắn trong tin nhắn Telegram.
+## Dữ liệu và trạng thái phát hành
+
+- Yahoo Finance, Vietcombank XML, FRED, U.S. Treasury, EIA và Fed H.10 cung cấp các quan sát thị trường. Treasury 2Y, 10Y và spread dùng ID riêng. Spread chỉ dùng cặp lợi suất cùng ngày. Giá Brent spot EIA và Brent futures có chuỗi riêng.
+- Bản ghi giữ giá trị, ngày quan sát và lần tải thành công khi nguồn lỗi. Snapshot ghi riêng trạng thái thu thập và tuổi dữ liệu. Các rule engine nhận đầu vào đủ mới. Dữ liệu nhập tay giữ trong `data/manual_overrides.json`.
+- `DEGRADED` trên dashboard nêu các nguồn hoặc đầu vào quan trọng đang suy giảm. Mỗi feed RSS có trạng thái riêng trong snapshot.
+- Workflow kiểm tra snapshot khi đóng gói và đối chiếu manifest cùng checksum của tệp sau deploy.
+
+## Cấu hình Gemini và thông báo
+
+- **Repository variable** `GEMINI_MODEL` và **secret** `GEMINI_API_KEY` là tùy chọn. Dùng một model văn bản được xác nhận có quota Free Tier trong AI Studio của dự án chưa bật billing. Mỗi lần cache miss có tối đa một yêu cầu và thời hạn 12 giây. Python tạo mọi số liệu và gắn URL từ nguồn gốc. Bản tin theo quy tắc hoạt động khi Gemini bị tắt, hết quota hoặc gặp lỗi.
+- `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID` dùng cho thông báo tùy chọn. Workflow điền `DASHBOARD_URL` từ GitHub Pages.
+
+## Kiểm tra cục bộ
+
+```sh
+python -m pip install -r requirements.txt pytest
+python -m pytest -q
+```
+
+Để thử toàn bộ pipeline, chạy `fetch_macro_daily.py` trên bản sao dữ liệu với `NO_AI=1` và các biến Telegram để trống. Chạy `python scripts/pages_artifact.py build _site` từ gốc bản sao để kiểm tra artifact trong thư mục staging mới.

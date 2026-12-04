@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """
 VN Macro Terminal V2.5 — Information & Deep Transmission Pipeline (DATA-FIRST)
-1. Fault-isolated Market APIs (yfinance, Vietcombank XML, FRED public CSV)
+1. Fault-isolated Market APIs (Yahoo, VCB, FRED, U.S. Treasury, Fed H.10, EIA)
 2. Manual Overrides (data/manual_overrides.json) with MANUAL freshness
 3. Deduplicated Time-Series CSV (data/history/indicators_history.csv)
 4. Pure-Python 18-Factor x 4-Channel Transmission Engine & 6-Axis Cycle Engine
-5. Free-Tier Safe 5-Tier Gemini Synthesizer + Input Hash Cache + Strict news_id
+5. Optional single Gemini Free Tier call for selection of verified news IDs
 6. Optional Telegram Summary Push
 """
 
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 import os
 import sys
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -25,16 +26,21 @@ from collectors.history_store import update_history_csv
 from collectors.manual_overrides import load_manual_overrides
 from collectors.market_api import (
     collect_fred,
+    compute_freshness,
     collect_vietcombank,
     collect_yfinance,
     now_iso_vn,
 )
 from collectors.rss_collector import collect_rss_news
+from collectors.us_sources import (
+    EIA, H10, TREASURY, collect_us_source, parse_eia, parse_h10, parse_treasury,
+)
 from collectors.valuation_collector import collect_all_valuation_inputs
 from core.ai_synthesizer import synthesize_with_ai
 from core.cycle_engine import evaluate_commodities_cycle, evaluate_macro_cycle
 from core.transmission_engine import load_json_config, run_transmission_engine
-from core.valuation_engine import build_market_valuation_payload, write_json_atomic
+from core.valuation_engine import build_market_valuation_payload
+from core.snapshot_io import write_json_atomic
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -63,6 +69,7 @@ ORDERED_INDICATOR_IDS = [
     "usd_vnd_buy_cash",
     "dxy",
     "fred_dtwexbgs",
+    "fed_h10_broad_usd",
     # Real Macro
     "vn_pmi",
     "vn_gdp_yoy",
@@ -74,6 +81,7 @@ ORDERED_INDICATOR_IDS = [
     # Commodity
     "brent",
     "fred_brent",
+    "eia_brent_spot",
     "gold",
     "copper",
     "corn",
@@ -86,6 +94,9 @@ ORDERED_INDICATOR_IDS = [
     "us10y",
     "fred_dgs10",
     "fred_dgs2",
+    "treasury_10y",
+    "treasury_2y",
+    "treasury_spread_10y_2y",
     "yield_spread_10y_2y",
     "china_stimulus_index",
     "us_tariff_risk_index",
@@ -150,7 +161,45 @@ def send_telegram_summary(payload: dict[str, Any]) -> None:
         resp.raise_for_status()
         print("[TG] Đã gửi tóm tắt Telegram thành công.")
     except Exception as exc:
-        print(f"[TG][WARN] Gửi Telegram thất bại (không ảnh hưởng pipeline): {exc}")
+        print(f"[TG][WARN] Gửi Telegram thất bại: {type(exc).__name__}")
+
+
+def annotate_observation(record, fetched_at):
+    # H.10 publishes daily observations on a weekly schedule. EIA spot has a publication lag.
+    frequency = record.get("frequency", "daily")
+    if record["id"] in {"fed_h10_broad_usd", "fred_dtwexbgs", "eia_brent_spot", "fred_brent"}:
+        frequency = "weekly"
+    observation = record.get("observation_date")
+    status = "UNAVAILABLE"
+    if record.get("value") is not None and observation:
+        status = compute_freshness(observation, frequency, reference_date=date.fromisoformat(fetched_at[:10]))
+    fetch_status = record.get("fetch_status") or ("UNAVAILABLE" if record.get("value") is None else "LIVE")
+    return {
+        **record,
+        "series_id": record["id"],
+        "observation_period": observation,
+        "published_at": record.get("published_at"),
+        "retrieved_at": (record.get("retrieved_at") or record.get("fetched_at")) if fetch_status != "MANUAL" else None,
+        "last_attempt_at": fetched_at,
+        "methodology_version": record.get("methodology_version", "legacy:1"),
+        "observation_status": status,
+        "fetch_status": fetch_status,
+        "freshness_status": "MANUAL" if fetch_status == "MANUAL" and status != "UNAVAILABLE" else status,
+    }
+
+
+def merge_indicators(auto, manual, fetched_at):
+    combined = {key: annotate_observation(rec, fetched_at) for key, rec in auto.items()}
+    for key, rec in manual.items():
+        candidate = annotate_observation(rec, fetched_at)
+        current = combined.get(key)
+        if current is None:
+            combined[key] = candidate
+        elif (candidate["observation_status"] == "FRESH" and candidate.get("source_url", "").startswith(("https://", "http://"))
+              and (current["observation_status"] != "FRESH"
+                   or (current["fetch_status"] != "LIVE" and candidate["observation_date"] >= current["observation_date"]))):
+            combined[key] = candidate
+    return combined
 
 
 def run_pipeline() -> dict[str, Any]:
@@ -168,17 +217,32 @@ def run_pipeline() -> dict[str, Any]:
         if isinstance(item, dict) and item.get("id")
     }
 
-    # 1. Fault-isolated automated collectors
-    yf_data, yf_meta = collect_yfinance(prev_indicators, fetched_at)
-    vcb_data, vcb_meta = collect_vietcombank(prev_indicators, fetched_at)
-    fred_data, fred_meta = collect_fred(prev_indicators, fetched_at)
+    # Independent hosts may fail independently. FRED itself uses a single batch.
+    treasury_params = {"data": "daily_treasury_yield_curve", "field_tdr_date_value": now_dt.year}
+    h10_params = {
+        "rel": "H10", "series": "122e3bcb627e8e53f1bf72a1a09cfb81", "lastobs": 10,
+        "from": "", "to": "", "filetype": "csv", "label": "include", "layout": "seriescolumn", "type": "package",
+    }
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        sources = {
+            name: executor.submit(collector, prev_indicators, fetched_at)
+            for name, collector in (("yfinance", collect_yfinance), ("vietcombank", collect_vietcombank), ("fred", collect_fred))
+        }
+        for key, provider, ids, url, params, parser in (
+            ("treasury", "U.S. Treasury", ("treasury_2y", "treasury_10y", "treasury_spread_10y_2y"), TREASURY, treasury_params, parse_treasury),
+            ("eia", "U.S. EIA", ("eia_brent_spot",), EIA, {}, parse_eia),
+            ("fed_h10", "Federal Reserve Board H.10", ("fed_h10_broad_usd",), H10, h10_params, parse_h10),
+        ):
+            sources[key] = executor.submit(collect_us_source, provider, ids, url, params, parser, prev_indicators, fetched_at)
+        auto_map = {}
+        source_health = {}
+        for key, future in sources.items():
+            records, metadata = future.result()
+            auto_map.update(records)
+            source_health[key] = metadata
 
-    auto_map = {**yf_data, **vcb_data, **fred_data}
-
-    # 2. Manual overrides (only fills indicators not freshly supplied by auto APIs)
     manual_map = load_manual_overrides(OVERRIDES_PATH, fetched_at, existing_auto=auto_map)
-
-    combined_map = {**manual_map, **auto_map}
+    combined_map = merge_indicators(auto_map, manual_map, fetched_at)
     indicators_list = [combined_map[iid] for iid in ORDERED_INDICATOR_IDS if iid in combined_map]
     # Append any extra indicator IDs if added to manual_overrides.json later
     known_set = set(ORDERED_INDICATOR_IDS)
@@ -193,13 +257,15 @@ def run_pipeline() -> dict[str, Any]:
     factors_cfg = load_json_config(FACTORS_CFG_PATH)
     matrix_cfg = load_json_config(MATRIX_CFG_PATH)
 
-    transmission = run_transmission_engine(combined_map, factors_cfg, matrix_cfg)
-    cycle_info = evaluate_macro_cycle(combined_map)
-    commodities_cycle = evaluate_commodities_cycle(combined_map)
+    scoring_map = {key: rec for key, rec in combined_map.items() if rec["observation_status"] == "FRESH"}
+    transmission = run_transmission_engine(scoring_map, factors_cfg, matrix_cfg)
+    cycle_info = evaluate_macro_cycle(scoring_map)
+    commodities_cycle = evaluate_commodities_cycle(scoring_map)
 
     # 4b. Market Valuation & Risk Premium Engine (V1.0 — Fault-Isolated, Pure Python, Atomic Output)
     prev_valuation = load_previous_snapshot(VALUATION_SNAPSHOT_PATH)
     market_valuation: dict[str, Any] | None = prev_valuation if prev_valuation else None
+    valuation_error = None
     try:
         val_inputs, val_history = collect_all_valuation_inputs(
             csv_path=VALUATION_HISTORY_CSV_PATH,
@@ -217,7 +283,9 @@ def run_pipeline() -> dict[str, Any]:
             f"DepSpread={market_valuation['deposit_spread_pp']}pp | Regime={market_valuation['valuation_regime']}"
         )
     except Exception as val_exc:
-        print(f"[VAL][WARN] Lỗi module Market Valuation (cô lập lỗi, giữ snapshot cũ): {val_exc}")
+        valuation_error = type(val_exc).__name__
+        market_valuation = prev_valuation or None
+        print(f"[VAL][WARN] Giữ snapshot định giá cũ: {valuation_error}")
 
     # 5. RSS Collector + Free-Tier Safe AI Synthesizer (5-tier cascade + Input Hash Cache)
     rss_pool, rss_meta = collect_rss_news()
@@ -230,10 +298,26 @@ def run_pipeline() -> dict[str, Any]:
         market_valuation=market_valuation,
     )
 
-    auto_ok = sum(1 for v in auto_map.values() if v.get("freshness_status") == "FRESH")
-    manual_ok = sum(1 for v in manual_map.values() if v.get("freshness_status") == "MANUAL")
-    stale_cnt = sum(1 for v in indicators_list if v.get("freshness_status") == "STALE")
-    unavail_cnt = sum(1 for v in indicators_list if v.get("freshness_status") == "UNAVAILABLE")
+    auto_ok = sum(rec["observation_status"] == "FRESH" and rec["fetch_status"] == "LIVE" for rec in indicators_list)
+    manual_ok = sum(rec["fetch_status"] == "MANUAL" and rec["value"] is not None for rec in indicators_list)
+    stale_cnt = sum(rec["observation_status"] == "STALE" for rec in indicators_list)
+    unavail_cnt = sum(rec["observation_status"] == "UNAVAILABLE" for rec in indicators_list)
+    reasons = [
+        key for key, health in source_health.items() if health["ok"] < health["total"] or health.get("error")
+    ]
+    for key in ("usd_vnd_sell", "treasury_spread_10y_2y", "eia_brent_spot"):
+        if key not in scoring_map:
+            reasons.append(f"indicator:{key}")
+    if rss_meta["sources_ok"] < rss_meta["sources_total"]:
+        reasons.append("rss")
+    valuation_sources = (market_valuation or {}).get("sources", {})
+    if valuation_error or any(
+        valuation_sources.get(metric, {}).get("quality_status") in (None, "STALE", "MISSING")
+        for metric in ("vnindex", "pe_ttm", "deposit_rate_12m_pct", "government_bond_10y_pct")
+    ):
+        reasons.append("valuation")
+    schedule_slots = {"37 0 * * *": "07:37 ICT", "17 5 * * *": "12:17 ICT", "17 13 * * *": "20:17 ICT"}
+    slot = schedule_slots.get(os.environ.get("MACRO_SCHEDULE"), "manual")
 
     payload: dict[str, Any] = {
         "schema_version": "2.5",
@@ -255,9 +339,11 @@ def run_pipeline() -> dict[str, Any]:
             "stale_count": stale_cnt,
             "unavailable_count": unavail_cnt,
             "total_indicators": len(indicators_list),
-            "yfinance": yf_meta,
-            "vietcombank": vcb_meta,
-            "fred": fred_meta,
+            **source_health,
+            "data_status": "DEGRADED" if reasons else "OK",
+            "degraded_reasons": reasons,
+            "run_slot": slot,
+            "valuation_error": valuation_error,
             "rss": rss_meta,
             "ai_status": ai_out["ai_status"],
             "ai_model": ai_out["ai_model"],
@@ -266,12 +352,12 @@ def run_pipeline() -> dict[str, Any]:
         },
     }
 
-    SNAPSHOT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    SNAPSHOT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json_atomic(SNAPSHOT_PATH, payload)
     print(
         f"[DONE] Lưu {SNAPSHOT_PATH.name} | ID={snapshot_id} | Auto={auto_ok}, Manual={manual_ok}, "
         f"Factors={transmission['factor_coverage']['valid']}/{transmission['factor_coverage']['total']}, "
-        f"Cycle={cycle_info['cycle_phase']}, AI={ai_out['ai_status']} ({ai_out['ai_model']})"
+        f"Cycle={cycle_info['cycle_phase']}, AI={ai_out['ai_status']} ({ai_out['ai_model']}) | "
+        f"Data={payload['meta']['data_status']} ({reasons})"
     )
     return payload
 

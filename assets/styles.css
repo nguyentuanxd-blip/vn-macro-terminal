@@ -105,6 +105,7 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--border);
   color: var(--text-muted);
 }
+.kpi-pill[hidden] { display: none; }
 .kpi-pill strong { color: #fff; font-weight: 700; }
 .kpi-pill.stale-warn {
   background: var(--fresh-stale-bg);

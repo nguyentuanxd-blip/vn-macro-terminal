@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import csv
 import io
+import math
+import time
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 import requests
@@ -179,14 +181,14 @@ def now_iso_vn() -> str:
     return datetime.now(VN_TZ).strftime("%Y-%m-%dT%H:%M:%S+07:00")
 
 
-def compute_freshness(observation_date: str | None, frequency: str, is_manual: bool = False) -> str:
+def compute_freshness(observation_date: str | None, frequency: str, is_manual: bool = False, reference_date: date | None = None) -> str:
     if is_manual:
         return "MANUAL"
     if not observation_date:
         return "UNAVAILABLE"
     try:
-        obs_dt = datetime.strptime(observation_date[:10], "%Y-%m-%d").replace(tzinfo=VN_TZ)
-        age_days = (datetime.now(VN_TZ) - obs_dt).days
+        observed = date.fromisoformat(observation_date)
+        age_days = ((reference_date or datetime.now(VN_TZ).date()) - observed).days
     except Exception:
         return "STALE"
 
@@ -196,7 +198,7 @@ def compute_freshness(observation_date: str | None, frequency: str, is_manual: b
         "monthly": 45,
         "quarterly": 120,
     }.get(frequency, 7)
-    return "FRESH" if age_days <= max_age else "STALE"
+    return "FRESH" if 0 <= age_days <= max_age else "STALE"
 
 
 def preserve_or_unavailable(
@@ -206,15 +208,18 @@ def preserve_or_unavailable(
 ) -> dict[str, Any]:
     ind_id = spec["id"]
     prev = prev_indicators.get(ind_id)
-    if isinstance(prev, dict) and prev.get("value") is not None:
+    if (isinstance(prev, dict) and isinstance(prev.get("value"), (int, float))
+            and math.isfinite(prev["value"]) and prev.get("observation_date")
+            and prev.get("fetch_status") != "MANUAL" and prev.get("freshness_status") != "MANUAL"):
         kept = dict(prev)
         kept["freshness_status"] = compute_freshness(
             kept.get("observation_date"),
             kept.get("frequency", spec.get("frequency", "daily")),
-            is_manual=(kept.get("freshness_status") == "MANUAL"),
+            reference_date=date.fromisoformat(fetched_at[:10]),
         )
         # Preserve original observation_date! Never overwrite with today.
-        kept["fetched_at"] = fetched_at
+        kept["fetch_status"] = "LAST_KNOWN_GOOD"
+        kept["last_attempt_at"] = fetched_at
         return kept
 
     return {
@@ -228,7 +233,9 @@ def preserve_or_unavailable(
         "change_unit": spec.get("change_unit", "%"),
         "unit": spec.get("unit", ""),
         "observation_date": None,
-        "fetched_at": fetched_at,
+        "fetched_at": None,
+        "last_attempt_at": fetched_at,
+        "fetch_status": "UNAVAILABLE",
         "source_name": spec.get("source_name", ""),
         "source_url": spec.get("source_url", ""),
         "freshness_status": "UNAVAILABLE",
@@ -245,10 +252,11 @@ def collect_yfinance(prev_indicators: dict[str, dict[str, Any]], fetched_at: str
     for spec in YFINANCE_SPECS:
         ind_id = spec["id"]
         try:
-            hist = yf.Ticker(spec["symbol"]).history(period="10d")
+            hist = yf.Ticker(spec["symbol"]).history(period="10d", timeout=6)
             if hist.empty or "Close" not in hist:
                 raise ValueError("Empty history")
             closes = hist["Close"].dropna()
+            closes = closes[closes.map(math.isfinite)]
             if len(closes) == 0:
                 raise ValueError("No non-null Close values")
 
@@ -256,6 +264,9 @@ def collect_yfinance(prev_indicators: dict[str, dict[str, Any]], fetched_at: str
             prev_val = round(float(closes.iloc[-2]), spec["decimals"]) if len(closes) >= 2 else None
             obs_date = closes.index[-1].strftime("%Y-%m-%d")
 
+            kept = preserve_or_unavailable(spec, prev_indicators, fetched_at)
+            if not (kept.get("observation_date") or "") <= obs_date <= fetched_at[:10]:
+                raise ValueError("Older or future observation")
             change_val = None
             if prev_val is not None and prev_val != 0:
                 change_val = round((latest_val - prev_val) / prev_val * 100.0, 2)
@@ -333,13 +344,13 @@ def collect_vietcombank(prev_indicators: dict[str, dict[str, Any]], fetched_at: 
     errors: list[str] = []
 
     try:
-        resp = requests.get(VCB_XML_URL, headers=HEADERS, timeout=15)
+        resp = requests.get(VCB_XML_URL, headers=HEADERS, timeout=(3, 7))
         resp.raise_for_status()
         root = ET.fromstring(resp.content)
 
         # Parse DateTime from XML if present, fallback to today VN
         dt_node = root.find("DateTime")
-        obs_date = datetime.now(VN_TZ).strftime("%Y-%m-%d")
+        obs_date = None
         if dt_node is not None and dt_node.text:
             for fmt in ("%m/%d/%Y %I:%M:%S %p", "%d/%m/%Y %H:%M:%S", "%Y-%m-%d"):
                 try:
@@ -347,6 +358,9 @@ def collect_vietcombank(prev_indicators: dict[str, dict[str, Any]], fetched_at: 
                     break
                 except ValueError:
                     continue
+
+        if not obs_date or obs_date > fetched_at[:10]:
+            raise ValueError("VCB observation date missing or invalid")
 
         usd_node = None
         for node in root.findall(".//Exrate"):
@@ -363,6 +377,10 @@ def collect_vietcombank(prev_indicators: dict[str, dict[str, Any]], fetched_at: 
                 results[ind_id] = preserve_or_unavailable(spec, prev_indicators, fetched_at)
                 continue
             val = round(float(raw), 0)
+            kept = preserve_or_unavailable(spec, prev_indicators, fetched_at)
+            if not math.isfinite(val) or val <= 0 or obs_date < (kept.get("observation_date") or ""):
+                results[ind_id] = kept
+                continue
             prev_rec = prev_indicators.get(ind_id, {})
             prev_val = prev_rec.get("value") if isinstance(prev_rec, dict) else None
             if prev_rec.get("observation_date") == obs_date:
@@ -392,6 +410,7 @@ def collect_vietcombank(prev_indicators: dict[str, dict[str, Any]], fetched_at: 
             ok_count += 1
         print(f"[API][VCB] USD/VND Buy={results['usd_vnd_buy_cash']['value']} Transfer={results['usd_vnd_buy_transfer']['value']} Sell={results['usd_vnd_sell']['value']} ({obs_date})")
     except Exception as exc:
+        ok_count = 0
         errors.append(str(exc))
         print(f"[API][VCB][WARN] Vietcombank XML lỗi: {exc}")
         for spec in vcb_specs:
@@ -400,107 +419,88 @@ def collect_vietcombank(prev_indicators: dict[str, dict[str, Any]], fetched_at: 
     return results, {"ok": ok_count, "total": len(vcb_specs), "errors": errors}
 
 
-def _fetch_fred_series(series_id: str) -> list[tuple[str, float]]:
-    cosd = (datetime.now(VN_TZ) - timedelta(days=90)).strftime("%Y-%m-%d")
-    url = f"{FRED_CSV_BASE}{series_id}&cosd={cosd}"
-    resp = requests.get(url, headers=HEADERS, timeout=12)
-    resp.raise_for_status()
-    rows: list[tuple[str, float]] = []
-    reader = csv.reader(io.StringIO(resp.text))
-    next(reader, None)  # skip header
+
+FRED_SPREAD_SPEC = {
+    "id": "yield_spread_10y_2y",
+    "name": "Chênh lệch Lợi suất Mỹ 10Y–2Y (FRED)",
+    "pillar": "global",
+    "frequency": "daily",
+    "unit": "%",
+    "change_unit": "đpt",
+    "source_name": "FRED Derived (DGS10 - DGS2)",
+    "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
+    "signal_fn": lambda v: "positive" if v >= 0.25 else ("neutral" if v >= 0 else "negative"),
+}
+
+
+def parse_fred_csv(content: str, cutoff: date) -> dict:
+    reader = csv.DictReader(io.StringIO(content.lstrip("\ufeff")))
+    ids = [spec["series"] for spec in FRED_SPECS]
+    if not reader.fieldnames or not set(ids).issubset(reader.fieldnames):
+        raise ValueError("Missing FRED series columns")
+    date_key = reader.fieldnames[0]
+    if date_key.lower() not in {"date", "observation_date"}:
+        raise ValueError("Missing FRED date column")
+    series = {key: {} for key in ids}
     for row in reader:
-        if len(row) >= 2 and row[1] not in ("", "."):
+        observed = date.fromisoformat(row[date_key])
+        if observed > cutoff:
+            continue
+        for key in ids:
             try:
-                rows.append((row[0].strip(), float(row[1].strip())))
-            except ValueError:
+                value = float(row[key])
+            except (ValueError, TypeError):
                 continue
-    return rows
+            if math.isfinite(value):
+                series[key][observed] = value
+    return series
 
 
-def collect_fred(prev_indicators: dict[str, dict[str, Any]], fetched_at: str) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
-    results: dict[str, dict[str, Any]] = {}
-    series_cache: dict[str, list[tuple[str, float]]] = {}
-    ok_count = 0
-    errors: list[str] = []
-
-    for spec in FRED_SPECS:
+def collect_fred(prev_indicators, fetched_at):
+    as_of = date.fromisoformat(fetched_at[:10])
+    url = FRED_CSV_BASE + ",".join(spec["series"] for spec in FRED_SPECS)
+    status = None
+    error = None
+    started = time.monotonic()
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=(3, 7))
+        status = response.status_code
+        response.raise_for_status()
+        series = parse_fred_csv(response.text, as_of)
+    except (requests.RequestException, ValueError) as exc:
+        series = {}
+        error = f"HTTP {status}" if status and status >= 400 else type(exc).__name__
+    ten, two = series.get("DGS10", {}), series.get("DGS2", {})
+    series["spread"] = {day: ten[day] - two[day] for day in ten.keys() & two.keys()}
+    results = {}
+    for spec in [*FRED_SPECS, FRED_SPREAD_SPEC]:
+        points = sorted(series.get(spec.get("series", "spread"), {}).items())
         ind_id = spec["id"]
-        try:
-            rows = _fetch_fred_series(spec["series"])
-            if not rows:
-                raise ValueError("No valid observations in FRED CSV")
-            series_cache[spec["series"]] = rows
-            obs_date, latest_val = rows[-1]
-            latest_val = round(latest_val, spec["decimals"])
-            prev_val = round(rows[-2][1], spec["decimals"]) if len(rows) >= 2 else None
-
-            change_val = None
-            if prev_val is not None:
-                if spec["change_unit"] == "%":
-                    change_val = round((latest_val - prev_val) / prev_val * 100.0, 2) if prev_val != 0 else None
-                else:
-                    change_val = round(latest_val - prev_val, spec["decimals"])
-
-            results[ind_id] = {
-                "id": ind_id,
-                "name": spec["name"],
-                "pillar": spec["pillar"],
-                "frequency": spec["frequency"],
-                "value": latest_val,
-                "previous_value": prev_val,
-                "change": change_val,
-                "change_unit": spec["change_unit"],
-                "unit": spec["unit"],
-                "observation_date": obs_date,
-                "fetched_at": fetched_at,
-                "source_name": spec["source_name"],
-                "source_url": spec["source_url"],
-                "freshness_status": compute_freshness(obs_date, spec["frequency"]),
-                "signal": spec["signal_fn"](latest_val),
-                "sensitive_sectors": spec["sensitive_sectors"],
-            }
-            ok_count += 1
-            print(f"[API][FRED] {spec['series']}: {latest_val} {spec['unit']} ({obs_date})")
-        except Exception as exc:
-            errors.append(f"{spec['series']}: {exc}")
-            print(f"[API][FRED][WARN] {spec['series']} lỗi: {exc}")
-            results[ind_id] = preserve_or_unavailable(spec, prev_indicators, fetched_at)
-
-    # Derived indicator: yield_spread_10y_2y = DGS10 - DGS2
-    spread_spec = {
-        "id": "yield_spread_10y_2y",
-        "name": "Chênh lệch Lợi suất Mỹ 10Y–2Y (Spread)",
-        "pillar": "global",
-        "frequency": "daily",
-        "unit": "%",
-        "change_unit": "đpt",
-        "source_name": "FRED Derived (DGS10 - DGS2)",
-        "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
-        "sensitive_sectors": ["Xuất khẩu Dệt may/Thủy sản", "Cảng biển/Logistics", "CNTT", "Chứng khoán"],
-    }
-    d10 = results.get("fred_dgs10", {})
-    d2 = results.get("fred_dgs2", {})
-    if d10.get("value") is not None and d2.get("value") is not None:
-        spread_val = round(float(d10["value"]) - float(d2["value"]), 2)
-        prev_spread = None
-        if d10.get("previous_value") is not None and d2.get("previous_value") is not None:
-            prev_spread = round(float(d10["previous_value"]) - float(d2["previous_value"]), 2)
-        chg_spread = round(spread_val - prev_spread, 2) if prev_spread is not None else None
-        obs_date = d10.get("observation_date") or d2.get("observation_date")
-        signal = "positive" if spread_val >= 0.25 else ("neutral" if spread_val >= 0.0 else "negative")
-        results["yield_spread_10y_2y"] = {
-            **spread_spec,
-            "value": spread_val,
-            "previous_value": prev_spread,
-            "change": chg_spread,
-            "observation_date": obs_date,
-            "fetched_at": fetched_at,
-            "freshness_status": compute_freshness(obs_date, "daily"),
-            "signal": signal,
+        kept = preserve_or_unavailable(spec, prev_indicators, fetched_at)
+        if not points or points[-1][0].isoformat() < (kept.get("observation_date") or ""):
+            results[ind_id] = kept
+            continue
+        observed, val = points[-1]
+        val = round(val, 2)
+        prev = round(points[-2][1], 2) if len(points) > 1 else None
+        change = None
+        if prev is not None:
+            if spec["change_unit"] != "%":
+                change = round(val - prev, 2)
+            elif prev != 0:
+                change = round((val / prev - 1) * 100, 2)
+        results[ind_id] = {
+            **{k: v for k, v in spec.items() if k != "signal_fn"},
+            "value": val, "previous_value": prev, "change": change,
+            "observation_date": observed.isoformat(), "fetched_at": fetched_at,
+            "fetch_status": "LIVE",
+            "freshness_status": compute_freshness(observed.isoformat(), "daily", reference_date=as_of),
+            "signal": spec["signal_fn"](val),
         }
-        ok_count += 1
-        print(f"[API][FRED] yield_spread_10y_2y: {spread_val:+.2f}% ({obs_date})")
-    else:
-        results["yield_spread_10y_2y"] = preserve_or_unavailable(spread_spec, prev_indicators, fetched_at)
 
-    return results, {"ok": ok_count, "total": len(FRED_SPECS) + 1, "errors": errors}
+    missing = [key for key, rec in results.items() if rec.get("fetch_status") != "LIVE"]
+    return results, {
+        "url": url, "http_status": status, "ok": len(results) - len(missing), "total": len(results),
+        "failed_series": missing, "error": error or ("EMPTY_OR_OLDER_SERIES" if missing else None),
+        "elapsed_ms": round((time.monotonic() - started) * 1000),
+    }

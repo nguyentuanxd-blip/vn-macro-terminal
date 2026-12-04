@@ -441,8 +441,8 @@ def parse_24hmoney_vnindex_html(html: str) -> tuple[float, float | None, str]:
         m_d = re.search(r"(\d{2})\\u002F(\d{2})\\u002F(\d{4})", html)
         if m_d:
             obs_date = f"{m_d.group(3)}-{m_d.group(2)}-{m_d.group(1)}"
-    if not obs_date:
-        obs_date = datetime.now(VN_TZ).strftime("%Y-%m-%d")
+    if not _parse_date_str(obs_date):
+        raise ValueError("24HMoney did not supply a valid observation date")
 
     return pe_val, pb_val, obs_date
 
@@ -595,6 +595,9 @@ def parse_cafef_deposit_html(html: str) -> dict[str, Any]:
     if m_dt:
         obs_date = f"{m_dt.group(3)}-{m_dt.group(2)}-{m_dt.group(1)}"
 
+    if not _parse_date_str(obs_date):
+        raise ValueError("CafeF did not supply a valid observation date")
+
     tables = re.findall(r"<table[^>]*>.*?</table>", html, re.S | re.I)
     bank_rates: dict[str, float] = {}
 
@@ -648,7 +651,7 @@ def parse_cafef_deposit_html(html: str) -> dict[str, Any]:
     return {
         "deposit_rate_12m_pct": median_10,
         "big4_deposit_rate_12m_pct": median_big4,
-        "observed_date": obs_date or datetime.now(VN_TZ).strftime("%Y-%m-%d"),
+        "observed_date": obs_date,
         "bank_rates": bank_rates,
         "banks_covered": len(vals_10),
         "big4_covered": len(vals_big4),

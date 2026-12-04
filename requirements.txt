@@ -2,3 +2,4 @@ yfinance
 feedparser
 requests
 google-genai
+xlrd==2.0.2

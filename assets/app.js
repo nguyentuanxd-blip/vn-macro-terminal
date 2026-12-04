@@ -291,6 +291,15 @@ function renderHeader() {
     }
   }
 
+  const healthPill = document.getElementById("dataHealthPill");
+  const reasonLabels = {
+    yfinance: "Yahoo Finance", vietcombank: "Vietcombank", fred: "FRED", treasury: "U.S. Treasury",
+    eia: "EIA", fed_h10: "Fed H.10", rss: "RSS", valuation: "Định giá"
+  };
+  healthPill.hidden = meta.data_status !== "DEGRADED";
+  const reasons = (meta.degraded_reasons || []).map(key => reasonLabels[key] || key.replace(/^indicator:/, ""));
+  healthPill.textContent = healthPill.hidden ? "" : `DEGRADED · ${reasons.join(", ")}`;
+
   // AI Status Pill
   const aiMap = {
     PRIMARY: "Primary AI",
@@ -400,6 +409,8 @@ function renderIndicators() {
     const chgText = ind.change !== null && ind.change !== undefined
       ? `${ind.change > 0 ? "+" : ""}${ind.change}${ind.change_unit === "%" ? "%" : " " + (ind.change_unit || "")}`
       : "—";
+    const freshness = ind.observation_status || ind.freshness_status || "UNAVAILABLE";
+    const origin = { MANUAL: "MANUAL", LAST_KNOWN_GOOD: "LKG" }[ind.fetch_status];
     const hasHist = Array.isArray(histSeries[ind.id]) && histSeries[ind.id].length >= 1;
 
     return `
@@ -416,7 +427,7 @@ function renderIndicators() {
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
               <span class="badge sig-${escapeAttr(ind.signal || "unknown")}">${sigLabels[ind.signal] || "Chưa rõ"}</span>
-              <span class="badge fresh-${escapeAttr(ind.freshness_status || "UNAVAILABLE")}">${escapeHtml(ind.freshness_status || "N/A")}</span>
+              <span class="badge fresh-${escapeAttr(freshness)}">${escapeHtml(freshness)}${origin && origin !== freshness ? ` · ${origin}` : ""}</span>
             </div>
           </div>
 

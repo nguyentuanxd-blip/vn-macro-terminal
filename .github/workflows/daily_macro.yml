@@ -2,89 +2,65 @@ name: Daily VN Macro Update & Deploy (V2.5)
 
 on:
   schedule:
-    - cron: '37 0 * * 1-5'   # 07:37 sáng giờ VN (UTC+7)
-    - cron: '17 5 * * 1-5'   # 12:17 trưa giờ VN (UTC+7)
-    - cron: '17 13 * * 1-5'  # 20:17 tối giờ VN (UTC+7)
-    - cron: '17 13 * * 0'    # 20:17 tối Chủ nhật giờ VN (đón tin tuần mới)
+    - cron: '37 0 * * *'   # 07:37 ICT
+    - cron: '17 5 * * *'   # 12:17 ICT
+    - cron: '17 13 * * *'  # 20:17 ICT
   workflow_dispatch:
 
 concurrency:
   group: vn-macro-daily-pages
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+env:
+  PYTHONUTF8: '1'
 
 jobs:
   update-and-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: read
     outputs:
-      snapshot_id: ${{ steps.read-snap.outputs.snapshot_id }}
+      snapshot_id: ${{ steps.stage.outputs.snapshot_id }}
+      manifest_sha256: ${{ steps.stage.outputs.manifest_sha256 }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
+          cache: pip
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt pytest
+        run: python -m pip install -r requirements.txt pytest
 
       - name: Run unit and resilience tests
-        run: pytest -v
+        run: python -m pytest -q
 
-      - name: Fetch daily macro data (V2.5 Data-First)
+      - name: Fetch daily macro data
         env:
+          MACRO_SCHEDULE: ${{ github.event.schedule }}
+          # Set GEMINI_MODEL only after confirming the model in the project's AI Studio Free tier.
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_ENABLE_GROUNDING: 'false'
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python -u fetch_macro_daily.py
 
-      - name: Read generated snapshot_id
-        id: read-snap
+      - name: Assemble and validate the public Pages artifact
+        id: stage
         run: |
-          SID=$(python -c "import json; print(json.load(open('data/macro_latest.json', encoding='utf-8'))['snapshot_id'])")
-          echo "snapshot_id=$SID" >> "$GITHUB_OUTPUT"
-          echo "Generated snapshot_id: $SID"
+          python scripts/pages_artifact.py build _site
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from pathlib import Path
+          import hashlib
+          import json
 
-      - name: Commit and push updated data
-        run: |
-          git config --local user.name "github-actions[bot]"
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/macro_latest.json data/history/indicators_history.csv data/ai_cache.json
-          [ -f data/market_valuation_latest.json ] && git add data/market_valuation_latest.json || true
-          [ -f data/history/valuation_history.csv ] && git add data/history/valuation_history.csv || true
-          if git diff --staged --quiet; then
-            echo "No data changes to commit"
-          else
-            git commit -m "chore(data): update V2.5 macro snapshot [skip ci]"
-            git push
-          fi
-
-      - name: Assemble clean public _site directory
-        run: |
-          rm -rf _site
-          mkdir -p _site/assets _site/config _site/data/history
-          cp index.html _site/index.html
-          cp -r assets/* _site/assets/
-          cp config/factors.json config/transmission_matrix.json _site/config/
-          cp data/macro_latest.json _site/data/macro_latest.json
-          [ -f data/market_valuation_latest.json ] && cp data/market_valuation_latest.json _site/data/market_valuation_latest.json || true
-          cp data/history/indicators_history.csv _site/data/history/indicators_history.csv
-          [ -f data/history/valuation_history.csv ] && cp data/history/valuation_history.csv _site/data/history/valuation_history.csv || true
-          [ -f data/history/valuation_standardized_daily.csv ] && cp data/history/valuation_standardized_daily.csv _site/data/history/valuation_standardized_daily.csv || true
-          [ -d data/history/reference ] && cp -r data/history/reference _site/data/history/reference || true
-          touch _site/.nojekyll
-          ls -la _site
+          manifest = Path("_site/manifest.json").read_bytes()
+          print("snapshot_id=" + json.loads(manifest)["snapshot_id"])
+          print("manifest_sha256=" + hashlib.sha256(manifest).hexdigest())
+          PY
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -94,44 +70,46 @@ jobs:
         with:
           path: _site
 
+      - name: Commit and push validated data
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/macro_latest.json data/history/indicators_history.csv
+          for file in data/ai_cache.json data/market_valuation_latest.json data/history/valuation_history.csv; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): update V2.5 macro snapshot [skip ci]"
+            git push
+          fi
+
   deploy-and-verify:
     needs: update-and-build
     runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Verify live HTTP 200 and snapshot_id parity
+      - name: Verify live manifest, snapshot and checksums
         env:
           EXPECTED_SNAPSHOT_ID: ${{ needs.update-and-build.outputs.snapshot_id }}
-          LIVE_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          EXPECTED_MANIFEST_SHA256: ${{ needs.update-and-build.outputs.manifest_sha256 }}
+          LIVE_BASE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          python - <<'EOF'
-          import json, os, sys, time, urllib.request
-
-          expected = os.environ["EXPECTED_SNAPSHOT_ID"]
-          base = os.environ["LIVE_BASE_URL"].rstrip("/")
-
-          for attempt in range(1, 7):
-              try:
-                  with urllib.request.urlopen(f"{base}/?t={int(time.time())}", timeout=15) as r1:
-                      html_code = r1.getcode()
-                  with urllib.request.urlopen(f"{base}/data/macro_latest.json?t={int(time.time())}", timeout=15) as r2:
-                      json_code = r2.getcode()
-                      live_data = json.loads(r2.read().decode("utf-8"))
-                  live_id = live_data.get("snapshot_id")
-                  print(f"[Attempt {attempt}] HTML={html_code}, JSON={json_code}, live_id={live_id}, expected={expected}")
-                  if html_code == 200 and json_code == 200 and live_id == expected:
-                      print("SUCCESS: Live dashboard verified with matching snapshot_id!")
-                      sys.exit(0)
-              except Exception as exc:
-                  print(f"[Attempt {attempt}] Waiting for Pages propagation: {exc}")
-              time.sleep(8)
-
-          print("ERROR: Live snapshot_id did not match expected after retries.")
-          sys.exit(1)
-          EOF
+          for attempt in 1 2 3 4 5 6; do
+            if python scripts/pages_artifact.py verify "$LIVE_BASE_URL" "$EXPECTED_SNAPSHOT_ID" "$EXPECTED_MANIFEST_SHA256"; then
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1

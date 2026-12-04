@@ -179,11 +179,12 @@
       "id": "us_eu_demand",
       "name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
       "group": "Ngoại hối & Quốc tế",
-      "indicator_ids": ["yield_spread_10y_2y", "copper"],
+      "indicator_ids": ["treasury_spread_10y_2y", "yield_spread_10y_2y", "copper"],
       "polarity_note": "+2: Cầu toàn cầu mở rộng khỏe; -2: Rủi ro suy thoái Mỹ/EU",
       "mapping": {
         "type": "thresholds",
-        "primary": "yield_spread_10y_2y",
+        "primary": "treasury_spread_10y_2y",
+        "fallback": "yield_spread_10y_2y",
         "breakpoints": [
           {"max": -0.5, "score": -2.0},
           {"max": 0.0, "score": -1.0},
@@ -262,12 +263,11 @@
       "id": "oil_brent",
       "name": "Giá Dầu thô Brent",
       "group": "Hàng hóa & Biên lợi nhuận",
-      "indicator_ids": ["brent", "fred_brent"],
+      "indicator_ids": ["brent"],
       "polarity_note": "+2: Dầu Brent cao (>90 USD); -2: Dầu Brent thấp (<65 USD)",
       "mapping": {
         "type": "thresholds",
         "primary": "brent",
-        "fallback": "fred_brent",
         "breakpoints": [
           {"max": 65.0, "score": -2.0},
           {"max": 74.0, "score": -0.8},

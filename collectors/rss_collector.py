@@ -1,6 +1,6 @@
 """
 RSS & Google News Collector (Fault-Isolated):
-- Verified Official VN/Global RSS: VnEconomy, CafeF, Vietstock, Báo Chính phủ, CNBC Economy
+- Official VN/Global RSS: VnEconomy, CafeF, Vietstock, CNBC Economy
 - 6 Specialized Google News RSS topics (VN & EN)
 - Title/URL deduplication, deterministic news_id, authentic link preserved in Python
 """
@@ -8,6 +8,8 @@ RSS & Google News Collector (Fault-Isolated):
 from __future__ import annotations
 
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 from typing import Any
 
@@ -28,9 +30,10 @@ OFFICIAL_RSS_FEEDS = [
     ("CafeF", "https://cafef.vn/vi-mo-dau-tu.rss"),
     ("CafeF", "https://cafef.vn/tai-chinh-ngan-hang.rss"),
     ("Vietstock", "https://vietstock.vn/761/kinh-te/vi-mo.rss"),
-    ("Báo Chính phủ", "https://baochinhphu.vn/rss/kinh-te.rss"),
     ("CNBC Economy", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
 ]
+
+DISABLED_FEEDS = [("Báo Chính phủ", "https://baochinhphu.vn/rss/kinh-te.rss", "HTTP_404")]
 
 GOOGLE_NEWS_TOPICS = [
     ("Google News VN", "lãi suất liên ngân hàng OMO tín phiếu NHNN", "vi", "VN", "VN:vi"),
@@ -48,10 +51,14 @@ def _clean_html(text: str) -> str:
     return clean
 
 
-def _fetch_feed(source_name: str, url: str, limit: int = 10) -> list[dict[str, str]]:
+def _fetch_feed(source_name: str, url: str, limit: int = 10) -> tuple[list[dict[str, str]], dict]:
+    started = time.monotonic()
+    status = None
+    error = None
     items: list[dict[str, str]] = []
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=12)
+        resp = requests.get(url, headers=HEADERS, timeout=(3, 6))
+        status = resp.status_code
         resp.raise_for_status()
         parsed = feedparser.parse(resp.content)
         for entry in parsed.entries[:limit]:
@@ -69,9 +76,14 @@ def _fetch_feed(source_name: str, url: str, limit: int = 10) -> list[dict[str, s
                         "excerpt": excerpt,
                     }
                 )
-    except Exception as exc:
-        print(f"[RSS][WARN] Lỗi nguồn {source_name} ({url[:60]}): {exc}")
-    return items
+    except (requests.RequestException, ValueError) as exc:
+        error = f"HTTP_{status}" if status and status >= 400 else type(exc).__name__
+    return items, {
+        "source": source_name, "url": url, "http_status": status, "items": len(items),
+        "status": "OK" if items else "ERROR" if error else "EMPTY",
+        "error": error or ("NO_VALID_ITEMS" if not items else None),
+        "elapsed_ms": round((time.monotonic() - started) * 1000),
+    }
 
 
 def collect_rss_news() -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -90,27 +102,31 @@ def collect_rss_news() -> tuple[list[dict[str, Any]], dict[str, Any]]:
             seen_titles.add(norm_title)
             pool.append(item)
 
-    for src, url in OFFICIAL_RSS_FEEDS:
-        batch = _fetch_feed(src, url, limit=10)
-        if batch:
-            ok_sources += 1
-            ingest(batch)
-
+    feeds = [(src, url, 10) for src, url in OFFICIAL_RSS_FEEDS]
     for src, query, hl, gl, ceid in GOOGLE_NEWS_TOPICS:
         q = urllib.parse.quote(query)
-        gurl = f"https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={ceid}"
-        batch = _fetch_feed(src, gurl, limit=6)
-        if batch:
-            ok_sources += 1
-            ingest(batch)
+        feeds.append((src, f"https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={ceid}", 6))
+
+    health = []
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        for batch, status in executor.map(lambda feed: _fetch_feed(*feed), feeds):
+            health.append(status)
+            if batch:
+                ok_sources += 1
+                ingest(batch)
+    health.extend(
+        {"source": src, "url": url, "status": "DISABLED", "error": reason, "items": 0}
+        for src, url, reason in DISABLED_FEEDS
+    )
 
     # Assign stable news_id for strict AI verification
     for idx, item in enumerate(pool, start=1):
         item["news_id"] = f"N{idx:03d}"
 
-    print(f"[RSS] Thu thập {len(pool)} tin duy nhất từ {ok_sources}/{len(OFFICIAL_RSS_FEEDS) + len(GOOGLE_NEWS_TOPICS)} nguồn.")
+    print(f"[RSS] Thu thập {len(pool)} tin duy nhất từ {ok_sources}/{len(feeds)} nguồn.")
     return pool, {
         "total_items": len(pool),
         "sources_ok": ok_sources,
-        "sources_total": len(OFFICIAL_RSS_FEEDS) + len(GOOGLE_NEWS_TOPICS),
+        "sources_total": len(feeds),
+        "feeds": health,
     }

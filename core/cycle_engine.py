@@ -58,9 +58,12 @@ def evaluate_macro_cycle(indicators_map: dict[str, dict[str, Any]]) -> dict[str,
     })
 
     # 2. global_growth (Yield Spread 10Y-2Y + Copper)
-    spread = _get_val(indicators_map, "yield_spread_10y_2y")
+    spread_id = "treasury_spread_10y_2y"
+    if _get_val(indicators_map, spread_id) is None:
+        spread_id = "yield_spread_10y_2y"
+    spread = _get_val(indicators_map, spread_id)
     copper = _get_val(indicators_map, "copper")
-    ev2 = [x for x in (_fmt_ev(indicators_map, "yield_spread_10y_2y", "Spread 10Y-2Y"), _fmt_ev(indicators_map, "copper", "Đồng")) if x]
+    ev2 = [x for x in (_fmt_ev(indicators_map, spread_id, "Spread 10Y-2Y"), _fmt_ev(indicators_map, "copper", "Đồng")) if x]
     score2 = None
     if spread is not None or copper is not None:
         parts = []
@@ -80,7 +83,7 @@ def evaluate_macro_cycle(indicators_map: dict[str, dict[str, Any]]) -> dict[str,
 
     # 3. inflation (CPI + Brent) -> higher score means higher inflation pressure
     cpi = _get_val(indicators_map, "vn_cpi_yoy")
-    brent = _get_val(indicators_map, "brent") or _get_val(indicators_map, "fred_brent")
+    brent = _get_val(indicators_map, "brent")
     ev3 = [x for x in (_fmt_ev(indicators_map, "vn_cpi_yoy", "CPI YoY"), _fmt_ev(indicators_map, "brent", "Brent")) if x]
     score3 = None
     if cpi is not None or brent is not None:
@@ -235,7 +238,7 @@ def evaluate_macro_cycle(indicators_map: dict[str, dict[str, Any]]) -> dict[str,
 
 def evaluate_commodities_cycle(indicators_map: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     """7-group Commodity Cycle table with explicit PRICE_TREND_ONLY confidence labeling."""
-    brent = _get_val(indicators_map, "brent") or _get_val(indicators_map, "fred_brent")
+    brent = _get_val(indicators_map, "brent")
     brent_chg = _get_chg(indicators_map, "brent")
     hrc = _get_val(indicators_map, "china_hrc")
     ore = _get_val(indicators_map, "iron_ore_62")
