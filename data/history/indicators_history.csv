@@ -2,28 +2,28 @@ indicator_id,observation_date,value,unit,source_name,freshness_status
 brent,2026-12-01,89.44,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-02,92.6,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-03,89.52,USD/thùng,Yahoo Finance,FRESH
-brent,2026-12-04,91.44,USD/thùng,Yahoo Finance,FRESH
+brent,2026-12-04,91.63,USD/thùng,Yahoo Finance,FRESH
 china_hrc,2026-11-29,515.0,USD/tấn,Mysteel / TradingEconomics,MANUAL
 china_stimulus_index,2026-11-28,0.5,điểm,PBOC / Bộ Tài chính TQ,MANUAL
 coking_coal,2026-11-29,205.0,USD/tấn,TradingEconomics,MANUAL
 copper,2026-12-01,5.608,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-02,5.7,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-03,5.602,USD/lb,Yahoo Finance,FRESH
-copper,2026-12-04,5.676,USD/lb,Yahoo Finance,FRESH
+copper,2026-12-04,5.578,USD/lb,Yahoo Finance,FRESH
 corn,2026-12-01,457.0,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-02,465.25,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-03,464.0,USc/bushel,Yahoo Finance,FRESH
-corn,2026-12-04,460.0,USc/bushel,Yahoo Finance,FRESH
+corn,2026-12-04,444.5,USc/bushel,Yahoo Finance,FRESH
 dxy,2026-12-01,104.14,điểm,Yahoo Finance,FRESH
 dxy,2026-12-02,105.01,điểm,Yahoo Finance,FRESH
 dxy,2026-12-03,105.11,điểm,Yahoo Finance,FRESH
-dxy,2026-12-04,104.94,điểm,Yahoo Finance,FRESH
+dxy,2026-12-04,104.9,điểm,Yahoo Finance,FRESH
 eia_brent_spot,2026-12-01,98.28,USD/thùng,U.S. EIA,FRESH
 fed_h10_broad_usd,2026-11-27,123.9881,điểm,Federal Reserve Board H.10,FRESH
 gold,2026-12-01,3678.0,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-02,3695.9,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-03,3724.5,USD/oz,Yahoo Finance,FRESH
-gold,2026-12-04,3820.1,USD/oz,Yahoo Finance,FRESH
+gold,2026-12-04,3783.3,USD/oz,Yahoo Finance,FRESH
 iron_ore_62,2026-11-29,104.0,USD/tấn,TradingEconomics,MANUAL
 shipping_wci,2026-11-28,3280.0,USD/FEU,Drewry WCI,MANUAL
 treasury_10y,2026-12-03,5.08,%,U.S. Treasury,FRESH
