@@ -1,8 +1,8 @@
 {
   "schema_version": "2.5",
-  "snapshot_id": "20261205-131634-75a0e7",
-  "updated_at": "2026-12-05 13:16:34 ICT (UTC+7)",
-  "generated_at_iso": "2026-12-05T13:16:34+07:00",
+  "snapshot_id": "20261205-211944-f40dca",
+  "updated_at": "2026-12-05 21:19:44 ICT (UTC+7)",
+  "generated_at_iso": "2026-12-05T21:19:44+07:00",
   "daily_brief": [
     "Tỷ giá & Ngoại hối: USD/VND bán ra VCB 26280.0 VND · DXY 104.9 điểm",
     "Brent futures: 91.63 USD/thùng (-1.41% so với phiên trước).",
@@ -22,7 +22,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -39,7 +39,7 @@
       "series_id": "vn_interbank_on",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -53,7 +53,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -69,7 +69,7 @@
       "series_id": "vn_interbank_1w",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -83,7 +83,7 @@
       "change_unit": "tỷ VND",
       "unit": "tỷ VND",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -99,7 +99,7 @@
       "series_id": "vn_omo_net",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -113,7 +113,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-25",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -130,7 +130,7 @@
       "series_id": "vn_credit_growth_ytd",
       "observation_period": "2026-11-25",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -144,7 +144,7 @@
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-05",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -159,8 +159,8 @@
       "series_id": "usd_vnd_sell",
       "observation_period": "2026-12-05",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -176,7 +176,7 @@
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-05",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -189,8 +189,8 @@
       "series_id": "usd_vnd_buy_transfer",
       "observation_period": "2026-12-05",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -206,7 +206,7 @@
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-05",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -219,8 +219,8 @@
       "series_id": "usd_vnd_buy_cash",
       "observation_period": "2026-12-05",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -236,7 +236,7 @@
       "change_unit": "%",
       "unit": "điểm",
       "observation_date": "2026-12-04",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
       "freshness_status": "FRESH",
@@ -251,8 +251,8 @@
       "series_id": "dxy",
       "observation_period": "2026-12-04",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -269,7 +269,7 @@
       "unit": "điểm",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
@@ -301,7 +301,7 @@
       "previous_value": 124.1034,
       "change": -0.0929,
       "observation_date": "2026-11-27",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -309,8 +309,8 @@
       "series_id": "fed_h10_broad_usd",
       "observation_period": "2026-11-27",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -324,7 +324,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -341,7 +341,7 @@
       "series_id": "vn_pmi",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -355,7 +355,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-09-30",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -372,7 +372,7 @@
       "series_id": "vn_gdp_yoy",
       "observation_period": "2026-09-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -386,7 +386,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -403,7 +403,7 @@
       "series_id": "vn_cpi_yoy",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -417,7 +417,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -434,7 +434,7 @@
       "series_id": "vn_policy_refinancing",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -448,7 +448,7 @@
       "change_unit": "đpt",
       "unit": "% KH",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -465,7 +465,7 @@
       "series_id": "vn_public_inv_pct",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -479,7 +479,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -496,7 +496,7 @@
       "series_id": "vn_property_policy_index",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -510,7 +510,7 @@
       "change_unit": "%",
       "unit": "USD/thùng",
       "observation_date": "2026-12-04",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/BZ=F/",
       "freshness_status": "FRESH",
@@ -525,8 +525,8 @@
       "series_id": "brent",
       "observation_period": "2026-12-04",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -543,7 +543,7 @@
       "unit": "USD/thùng",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
@@ -575,7 +575,7 @@
       "previous_value": 99.13,
       "change": -0.8575,
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -583,8 +583,8 @@
       "series_id": "eia_brent_spot",
       "observation_period": "2026-12-01",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -598,7 +598,7 @@
       "change_unit": "%",
       "unit": "USD/oz",
       "observation_date": "2026-12-04",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/GC=F/",
       "freshness_status": "FRESH",
@@ -610,8 +610,8 @@
       "series_id": "gold",
       "observation_period": "2026-12-04",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -627,7 +627,7 @@
       "change_unit": "%",
       "unit": "USD/lb",
       "observation_date": "2026-12-04",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/HG=F/",
       "freshness_status": "FRESH",
@@ -640,8 +640,8 @@
       "series_id": "copper",
       "observation_period": "2026-12-04",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -657,7 +657,7 @@
       "change_unit": "%",
       "unit": "USc/bushel",
       "observation_date": "2026-12-04",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/ZC=F/",
       "freshness_status": "FRESH",
@@ -669,8 +669,8 @@
       "series_id": "corn",
       "observation_period": "2026-12-04",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -686,7 +686,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -701,7 +701,7 @@
       "series_id": "china_hrc",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -715,7 +715,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -729,7 +729,7 @@
       "series_id": "iron_ore_62",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -743,7 +743,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -757,7 +757,7 @@
       "series_id": "coking_coal",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -771,7 +771,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -785,7 +785,7 @@
       "series_id": "urea_fertilizer",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -799,7 +799,7 @@
       "change_unit": "%",
       "unit": "USD/FEU",
       "observation_date": "2026-11-28",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -814,7 +814,7 @@
       "series_id": "shipping_wci",
       "observation_period": "2026-11-28",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -828,7 +828,7 @@
       "change_unit": "%",
       "unit": "%",
       "observation_date": "2026-12-04",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/%5ETNX/",
       "freshness_status": "FRESH",
@@ -842,8 +842,8 @@
       "series_id": "us10y",
       "observation_period": "2026-12-04",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -860,7 +860,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
@@ -890,7 +890,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DGS2",
@@ -921,7 +921,7 @@
       "previous_value": 5.07,
       "change": 0.01,
       "observation_date": "2026-12-03",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -929,8 +929,8 @@
       "series_id": "treasury_10y",
       "observation_period": "2026-12-03",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -947,7 +947,7 @@
       "previous_value": 4.86,
       "change": 0.0,
       "observation_date": "2026-12-03",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -955,8 +955,8 @@
       "series_id": "treasury_2y",
       "observation_period": "2026-12-03",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -973,7 +973,7 @@
       "previous_value": 0.21,
       "change": 0.01,
       "observation_date": "2026-12-03",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -981,8 +981,8 @@
       "series_id": "treasury_spread_10y_2y",
       "observation_period": "2026-12-03",
       "published_at": null,
-      "retrieved_at": "2026-12-05T13:16:34+07:00",
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "retrieved_at": "2026-12-05T21:19:44+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -997,7 +997,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED Derived (DGS10 - DGS2)",
       "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
@@ -1022,7 +1022,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-28",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -1039,7 +1039,7 @@
       "series_id": "china_stimulus_index",
       "observation_period": "2026-11-28",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -1053,7 +1053,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-05T13:16:34+07:00",
+      "fetched_at": "2026-12-05T21:19:44+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -1070,7 +1070,7 @@
       "series_id": "us_tariff_risk_index",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-05T13:16:34+07:00",
+      "last_attempt_at": "2026-12-05T21:19:44+07:00",
       "observation_status": "FRESH"
     }
   ],
@@ -4760,7 +4760,7 @@
   ],
   "market_valuation": {
     "schema_version": "market_valuation_v1.0",
-    "as_of": "2026-12-05T13:16:34+07:00",
+    "as_of": "2026-12-05T21:19:44+07:00",
     "vnindex": 1659.55,
     "pe_ttm": 10.32,
     "pb": 1.77,
@@ -4918,7 +4918,7 @@
         "source": "DNSE Entrade Chart API",
         "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
         "observed_date": "2026-12-04",
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "points",
         "quality_status": "FRESH"
       },
@@ -4926,7 +4926,7 @@
         "source": "24HMoney (VN-Index P/E TTM)",
         "source_url": "https://24hmoney.vn/indices/vn-index",
         "observed_date": "2026-12-04",
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       },
@@ -4934,7 +4934,7 @@
         "source": "24HMoney (VN-Index P/B)",
         "source_url": "https://24hmoney.vn/indices/vn-index",
         "observed_date": "2026-12-04",
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       },
@@ -4942,7 +4942,7 @@
         "source": "UNAVAILABLE (No free reliable consensus source)",
         "source_url": "",
         "observed_date": null,
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "x",
         "quality_status": "MISSING"
       },
@@ -4950,7 +4950,7 @@
         "source": "UNAVAILABLE (No free reliable consensus source)",
         "source_url": "",
         "observed_date": null,
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "%",
         "quality_status": "MISSING"
       },
@@ -4958,7 +4958,7 @@
         "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
         "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
         "observed_date": "2026-12-05",
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH",
         "aggregation": "median",
@@ -4982,7 +4982,7 @@
         "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
         "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
         "observed_date": "2026-12-05",
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH",
         "aggregation": "median",
@@ -4993,7 +4993,7 @@
         "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
         "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
         "observed_date": "2026-12-05",
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH"
       },
@@ -5002,7 +5002,7 @@
         "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
         "source_url": "https://worldperatio.com/area/vietnam/",
         "observed_date": "2026-12-04",
-        "updated_at": "2026-12-05T13:16:41+07:00",
+        "updated_at": "2026-12-05T21:19:52+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       }
@@ -5227,7 +5227,7 @@
         "yield_spread_10y_2y"
       ],
       "error": "ReadTimeout",
-      "elapsed_ms": 7178
+      "elapsed_ms": 7063
     },
     "treasury": {
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml",
@@ -5236,7 +5236,7 @@
       "total": 3,
       "failed_series": [],
       "error": null,
-      "elapsed_ms": 150
+      "elapsed_ms": 196
     },
     "eia": {
       "url": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls",
@@ -5245,7 +5245,7 @@
       "total": 1,
       "failed_series": [],
       "error": null,
-      "elapsed_ms": 211
+      "elapsed_ms": 260
     },
     "fed_h10": {
       "url": "https://www.federalreserve.gov/datadownload/Output.aspx",
@@ -5254,14 +5254,14 @@
       "total": 1,
       "failed_series": [],
       "error": null,
-      "elapsed_ms": 95
+      "elapsed_ms": 100
     },
     "data_status": "DEGRADED",
     "degraded_reasons": [
       "fred",
       "rss"
     ],
-    "run_slot": "12:17 ICT",
+    "run_slot": "20:17 ICT",
     "valuation_error": null,
     "rss": {
       "total_items": 90,
@@ -5275,7 +5275,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 1499
+          "elapsed_ms": 1457
         },
         {
           "source": "VnEconomy",
@@ -5284,7 +5284,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 1468
+          "elapsed_ms": 1437
         },
         {
           "source": "CafeF",
@@ -5293,7 +5293,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 2328
+          "elapsed_ms": 2368
         },
         {
           "source": "CafeF",
@@ -5302,7 +5302,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 2348
+          "elapsed_ms": 2384
         },
         {
           "source": "Vietstock",
@@ -5311,7 +5311,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 967
+          "elapsed_ms": 1002
         },
         {
           "source": "CNBC Economy",
@@ -5320,7 +5320,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 213
+          "elapsed_ms": 162
         },
         {
           "source": "Google News VN",
@@ -5329,7 +5329,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 400
+          "elapsed_ms": 469
         },
         {
           "source": "Google News VN",
@@ -5338,7 +5338,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 468
+          "elapsed_ms": 478
         },
         {
           "source": "Google News VN",
@@ -5347,7 +5347,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 466
+          "elapsed_ms": 568
         },
         {
           "source": "Google News VN",
@@ -5356,7 +5356,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 353
+          "elapsed_ms": 339
         },
         {
           "source": "Google News VN",
@@ -5365,7 +5365,7 @@
           "items": 0,
           "status": "EMPTY",
           "error": "NO_VALID_ITEMS",
-          "elapsed_ms": 280
+          "elapsed_ms": 252
         },
         {
           "source": "Google News Global",
@@ -5374,7 +5374,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 599
+          "elapsed_ms": 717
         },
         {
           "source": "Báo Chính phủ",
@@ -5387,7 +5387,7 @@
     },
     "ai_status": "RULE_BASED_FALLBACK",
     "ai_model": "rule_engine",
-    "ai_input_hash": "2ede0181d67cae0cae493b0bf157b9f2965f99515c5feb10bb6ba9f5fb2e1ad3",
+    "ai_input_hash": "f68db4ba2b4bb275cc788b43b3601075fec423ecd0fce4f3d934ecf23b9b667f",
     "factor_coverage": {
       "valid": 18,
       "total": 18,
