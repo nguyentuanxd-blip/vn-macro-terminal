@@ -1,6 +1,6 @@
 {
   "schema_version": "market_valuation_v1.0",
-  "as_of": "2026-12-07T17:20:25+07:00",
+  "as_of": "2026-12-07T21:34:19+07:00",
   "vnindex": 1657.8,
   "pe_ttm": 10.32,
   "pb": 1.77,
@@ -158,7 +158,7 @@
       "source": "DNSE Entrade Chart API",
       "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
       "observed_date": "2026-12-07",
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "points",
       "quality_status": "FRESH"
     },
@@ -166,7 +166,7 @@
       "source": "24HMoney (VN-Index P/E TTM)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
       "observed_date": "2026-12-07",
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
@@ -174,7 +174,7 @@
       "source": "24HMoney (VN-Index P/B)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
       "observed_date": "2026-12-07",
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
@@ -182,7 +182,7 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "x",
       "quality_status": "MISSING"
     },
@@ -190,7 +190,7 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "%",
       "quality_status": "MISSING"
     },
@@ -198,7 +198,7 @@
       "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
       "observed_date": "2026-12-07",
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -222,7 +222,7 @@
       "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
       "observed_date": "2026-12-07",
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -233,7 +233,7 @@
       "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
       "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
       "observed_date": "2026-12-07",
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH"
     },
@@ -242,7 +242,7 @@
       "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
       "source_url": "https://worldperatio.com/area/vietnam/",
       "observed_date": "2026-12-04",
-      "updated_at": "2026-12-07T17:20:40+07:00",
+      "updated_at": "2026-12-07T21:34:34+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     }
