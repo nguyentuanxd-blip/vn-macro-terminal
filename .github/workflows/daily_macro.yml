@@ -2,9 +2,10 @@ name: Daily VN Macro Update & Deploy (V2.5)
 
 on:
   schedule:
-    - cron: '37 0 * * *'   # 07:37 ICT
-    - cron: '17 5 * * *'   # 12:17 ICT
-    - cron: '17 13 * * *'  # 20:17 ICT
+    - cron: '37 0 * * *'     # 07:37 ICT
+    - cron: '17 5 * * *'     # 12:17 ICT
+    - cron: '15 9 * * 1-5'   # 16:15 ICT (Mon-Fri post-close EOD)
+    - cron: '17 13 * * *'    # 20:17 ICT
   workflow_dispatch:
 
 concurrency:

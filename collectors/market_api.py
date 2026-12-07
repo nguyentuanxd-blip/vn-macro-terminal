@@ -463,7 +463,7 @@ def collect_fred(prev_indicators, fetched_at):
     error = None
     started = time.monotonic()
     try:
-        response = requests.get(url, headers=HEADERS, timeout=(3, 7))
+        response = requests.get(url, headers=HEADERS, timeout=(5, 15))
         status = response.status_code
         response.raise_for_status()
         series = parse_fred_csv(response.text, as_of)
