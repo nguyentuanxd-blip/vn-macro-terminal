@@ -1,39 +1,39 @@
 {
   "schema_version": "market_valuation_v1.0",
-  "as_of": "2026-12-09T22:04:53+07:00",
+  "as_of": "2026-12-10T09:26:35+07:00",
   "vnindex": 1671.98,
-  "pe_ttm": 10.21,
-  "pb": 1.75,
+  "pe_ttm": 10.39,
+  "pb": 1.78,
   "pe_forward": null,
-  "earnings_yield_pct": 9.794319,
+  "earnings_yield_pct": 9.624639,
   "deposit_rate_12m_pct": 5.4,
   "big4_deposit_rate_12m_pct": 5.4,
   "government_bond_10y_pct": 4.507,
-  "deposit_spread_pp": 4.394319,
-  "bond_spread_pp": 5.287319,
-  "pe_median_hist": 13.885,
-  "pe_percentile": 0.41,
-  "pe_zscore": -2.429,
+  "deposit_spread_pp": 4.224639,
+  "bond_spread_pp": 5.117639,
+  "pe_median_hist": 13.88,
+  "pe_percentile": 1.84,
+  "pe_zscore": -2.289,
   "pe_history_status": "READY",
   "historical_stats": {
     "pe_3y_daily": {
       "window": "3Y",
       "frequency": "daily",
       "source_note": "AriStock + 24HMoney (daily)",
-      "n_obs": 473,
+      "n_obs": 474,
       "required_obs": 250,
-      "median": 13.92,
-      "mean": 13.7161,
-      "std": 1.369,
-      "percentile": 0.21,
-      "zscore": -2.561,
+      "median": 13.915,
+      "mean": 13.7091,
+      "std": 1.376,
+      "percentile": 1.69,
+      "zscore": -2.412,
       "status": "READY"
     },
     "pe_5y_daily": {
       "window": "5Y",
       "frequency": "daily",
       "source_note": "AriStock + 24HMoney (daily)",
-      "n_obs": 487,
+      "n_obs": 488,
       "required_obs": 750,
       "median": null,
       "mean": null,
@@ -52,33 +52,33 @@
       "mean": 13.727,
       "std": 1.5606,
       "percentile": 1.67,
-      "zscore": -2.254,
+      "zscore": -2.138,
       "status": "READY"
     },
     "bond_spread_3y_daily": {
       "window": "3Y",
       "frequency": "daily",
       "source_note": "E/P (daily) - WGB VN10Y (daily)",
-      "n_obs": 473,
+      "n_obs": 474,
       "required_obs": 250,
-      "median": 3.8452,
-      "mean": 3.6871,
-      "std": 0.9549,
-      "percentile": 99.58,
-      "zscore": 1.676,
+      "median": 3.8504,
+      "mean": 3.6901,
+      "std": 0.9562,
+      "percentile": 97.05,
+      "zscore": 1.493,
       "status": "READY"
     },
     "big4_deposit_spread_3y_daily": {
       "window": "3Y",
       "frequency": "daily_big4_proxy",
       "source_note": "E/P (daily) - AriStock Big4 12M",
-      "n_obs": 91,
+      "n_obs": 92,
       "required_obs": 60,
-      "median": 2.3376,
-      "mean": 2.5763,
-      "std": 0.9702,
-      "percentile": 100.0,
-      "zscore": 1.874,
+      "median": 2.3442,
+      "mean": 2.5942,
+      "std": 0.9801,
+      "percentile": 95.65,
+      "zscore": 1.664,
       "status": "READY"
     }
   },
@@ -92,8 +92,8 @@
   "spread_trend": {
     "deposit_spread_chg_20d_pp": null,
     "deposit_spread_chg_60d_pp": null,
-    "bond_spread_chg_20d_pp": 0.6447,
-    "bond_spread_chg_60d_pp": 1.8667,
+    "bond_spread_chg_20d_pp": 0.6419,
+    "bond_spread_chg_60d_pp": 1.5975,
     "interest_rate_trend": "STABLE",
     "rate_delta_20d_pp": -0.061
   },
@@ -104,8 +104,8 @@
       "required_spread_pp": 3.5,
       "eps_growth_assumption_pct": 5.0,
       "target_pe": 11.235955,
-      "target_vnindex": 1931.99,
-      "upside_pct": 15.55
+      "target_vnindex": 1898.52,
+      "upside_pct": 13.55
     },
     {
       "name": "Base (Spread 2.5pp, EPS +10%)",
@@ -113,8 +113,8 @@
       "required_spread_pp": 2.5,
       "eps_growth_assumption_pct": 10.0,
       "target_pe": 12.658228,
-      "target_vnindex": 2280.19,
-      "upside_pct": 36.38
+      "target_vnindex": 2240.69,
+      "upside_pct": 34.01
     },
     {
       "name": "Constructive (Spread 1.5pp, EPS +15%)",
@@ -122,8 +122,8 @@
       "required_spread_pp": 1.5,
       "eps_growth_assumption_pct": 15.0,
       "target_pe": 14.492754,
-      "target_vnindex": 2729.32,
-      "upside_pct": 63.24
+      "target_vnindex": 2682.03,
+      "upside_pct": 60.41
     }
   ],
   "data_quality": {
@@ -150,31 +150,31 @@
       "pe_forward",
       "eps_growth_pct"
     ],
-    "history_rows_count": 3265,
-    "valid_pe_sessions": 488
+    "history_rows_count": 3266,
+    "valid_pe_sessions": 489
   },
   "sources": {
     "vnindex": {
       "source": "DNSE Entrade Chart API",
       "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
       "observed_date": "2026-12-09",
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "points",
       "quality_status": "FRESH"
     },
     "pe_ttm": {
       "source": "24HMoney (VN-Index P/E TTM)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
-      "observed_date": "2026-12-09",
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "observed_date": "2026-12-10",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
     "pb": {
       "source": "24HMoney (VN-Index P/B)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
-      "observed_date": "2026-12-09",
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "observed_date": "2026-12-10",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
@@ -182,7 +182,7 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "x",
       "quality_status": "MISSING"
     },
@@ -190,15 +190,15 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "%",
       "quality_status": "MISSING"
     },
     "deposit_rate_12m_pct": {
       "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
-      "observed_date": "2026-12-09",
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "observed_date": "2026-12-10",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -221,8 +221,8 @@
     "big4_deposit_rate_12m_pct": {
       "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
-      "observed_date": "2026-12-09",
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "observed_date": "2026-12-10",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -232,17 +232,17 @@
     "government_bond_10y_pct": {
       "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
       "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
-      "observed_date": "2026-12-09",
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "observed_date": "2026-12-10",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH"
     },
     "pe_reference_worldperatio": {
-      "value": 11.78,
+      "value": 11.75,
       "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
       "source_url": "https://worldperatio.com/area/vietnam/",
       "observed_date": "2026-12-09",
-      "updated_at": "2026-12-09T22:05:09+07:00",
+      "updated_at": "2026-12-10T09:26:50+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     }
