@@ -8,7 +8,7 @@ brent,2026-12-07,89.43,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-08,90.8,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-09,87.69,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-10,88.78,USD/thùng,Yahoo Finance,FRESH
-brent,2026-12-11,83.69,USD/thùng,Yahoo Finance,FRESH
+brent,2026-12-11,82.37,USD/thùng,Yahoo Finance,FRESH
 china_hrc,2026-11-29,515.0,USD/tấn,Mysteel / TradingEconomics,MANUAL
 china_stimulus_index,2026-11-28,0.5,điểm,PBOC / Bộ Tài chính TQ,MANUAL
 coking_coal,2026-11-29,205.0,USD/tấn,TradingEconomics,MANUAL
@@ -21,7 +21,7 @@ copper,2026-12-07,5.622,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-08,5.577,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-09,5.57,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-10,5.488,USD/lb,Yahoo Finance,FRESH
-copper,2026-12-11,5.529,USD/lb,Yahoo Finance,FRESH
+copper,2026-12-11,5.455,USD/lb,Yahoo Finance,FRESH
 corn,2026-12-01,457.0,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-02,465.25,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-03,464.0,USc/bushel,Yahoo Finance,FRESH
@@ -41,7 +41,7 @@ dxy,2026-12-07,104.64,điểm,Yahoo Finance,FRESH
 dxy,2026-12-08,104.75,điểm,Yahoo Finance,FRESH
 dxy,2026-12-09,104.7,điểm,Yahoo Finance,FRESH
 dxy,2026-12-10,105.6,điểm,Yahoo Finance,FRESH
-dxy,2026-12-11,105.07,điểm,Yahoo Finance,FRESH
+dxy,2026-12-11,105.4,điểm,Yahoo Finance,FRESH
 eia_brent_spot,2026-12-01,98.28,USD/thùng,U.S. EIA,FRESH
 eia_brent_spot,2026-12-08,101.36,USD/thùng,U.S. EIA,FRESH
 fed_h10_broad_usd,2026-11-27,123.9881,điểm,Federal Reserve Board H.10,FRESH
@@ -55,7 +55,7 @@ gold,2026-12-07,3800.2,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-08,3776.8,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-09,3782.3,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-10,3669.3,USD/oz,Yahoo Finance,FRESH
-gold,2026-12-11,3750.7,USD/oz,Yahoo Finance,FRESH
+gold,2026-12-11,3734.9,USD/oz,Yahoo Finance,FRESH
 iron_ore_62,2026-11-29,104.0,USD/tấn,TradingEconomics,MANUAL
 shipping_wci,2026-11-28,3280.0,USD/FEU,Drewry WCI,MANUAL
 treasury_10y,2026-12-03,5.08,%,U.S. Treasury,FRESH
@@ -83,6 +83,7 @@ us10y,2026-12-07,5.0,%,Yahoo Finance,FRESH
 us10y,2026-12-08,5.0,%,Yahoo Finance,FRESH
 us10y,2026-12-09,4.94,%,Yahoo Finance,FRESH
 us10y,2026-12-10,4.93,%,Yahoo Finance,FRESH
+us10y,2026-12-11,4.88,%,Yahoo Finance,FRESH
 us_tariff_risk_index,2026-11-30,1.0,điểm,USTR / Tổng hợp Thương mại,MANUAL
 usd_vnd_buy_cash,2026-12-01,25760.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_cash,2026-12-02,25960.0,VND,Vietcombank XML,FRESH
