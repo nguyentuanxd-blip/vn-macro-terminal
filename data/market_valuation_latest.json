@@ -1,7 +1,7 @@
 {
   "schema_version": "market_valuation_v1.0",
-  "as_of": "2026-12-11T13:55:39+07:00",
-  "vnindex": 1672.03,
+  "as_of": "2026-12-11T17:48:55+07:00",
+  "vnindex": 1660.1,
   "pe_ttm": 10.39,
   "pb": 1.78,
   "pe_forward": null,
@@ -104,7 +104,7 @@
       "required_spread_pp": 3.5,
       "eps_growth_assumption_pct": 5.0,
       "target_pe": 11.235955,
-      "target_vnindex": 1898.58,
+      "target_vnindex": 1885.03,
       "upside_pct": 13.55
     },
     {
@@ -113,7 +113,7 @@
       "required_spread_pp": 2.5,
       "eps_growth_assumption_pct": 10.0,
       "target_pe": 12.658228,
-      "target_vnindex": 2240.75,
+      "target_vnindex": 2224.77,
       "upside_pct": 34.01
     },
     {
@@ -122,7 +122,7 @@
       "required_spread_pp": 1.5,
       "eps_growth_assumption_pct": 15.0,
       "target_pe": 14.492754,
-      "target_vnindex": 2682.11,
+      "target_vnindex": 2662.98,
       "upside_pct": 60.41
     }
   ],
@@ -157,8 +157,8 @@
     "vnindex": {
       "source": "DNSE Entrade Chart API",
       "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
-      "observed_date": "2026-12-10",
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "observed_date": "2026-12-11",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "points",
       "quality_status": "FRESH"
     },
@@ -166,7 +166,7 @@
       "source": "24HMoney (VN-Index P/E TTM)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
       "observed_date": "2026-12-11",
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
@@ -174,7 +174,7 @@
       "source": "24HMoney (VN-Index P/B)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
       "observed_date": "2026-12-11",
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
@@ -182,7 +182,7 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "x",
       "quality_status": "MISSING"
     },
@@ -190,7 +190,7 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "%",
       "quality_status": "MISSING"
     },
@@ -198,7 +198,7 @@
       "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
       "observed_date": "2026-12-11",
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -222,7 +222,7 @@
       "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
       "observed_date": "2026-12-11",
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -233,7 +233,7 @@
       "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
       "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
       "observed_date": "2026-12-11",
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH"
     },
@@ -242,7 +242,7 @@
       "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
       "source_url": "https://worldperatio.com/area/vietnam/",
       "observed_date": "2026-12-10",
-      "updated_at": "2026-12-11T13:55:55+07:00",
+      "updated_at": "2026-12-11T17:49:10+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     }
