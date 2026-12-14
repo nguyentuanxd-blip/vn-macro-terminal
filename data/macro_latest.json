@@ -1,12 +1,12 @@
 {
   "schema_version": "2.5",
-  "snapshot_id": "20261214-141922-34ac84",
-  "updated_at": "2026-12-14 14:19:22 ICT (UTC+7)",
-  "generated_at_iso": "2026-12-14T14:19:22+07:00",
+  "snapshot_id": "20261214-175810-22a81b",
+  "updated_at": "2026-12-14 17:58:10 ICT (UTC+7)",
+  "generated_at_iso": "2026-12-14T17:58:10+07:00",
   "daily_brief": [
-    "Tỷ giá & Ngoại hối: USD/VND bán ra VCB 26220.0 VND · DXY 105.5 điểm",
-    "Brent futures: 83.77 USD/thùng (-1.18% so với phiên trước).",
-    "Ma trận truyền dẫn (Rule Engine): Nhóm tích cực nhất là Bảo hiểm (+4.16), Xây dựng/Đầu tư công (+2.97), Bất động sản (+2.12); nhóm chịu áp lực là Điện/Nước (-0.53), Hàng không (-2.01).",
+    "Tỷ giá & Ngoại hối: USD/VND bán ra VCB 26180.0 VND · DXY 105.72 điểm",
+    "Brent futures: 86.1 USD/thùng (+1.57% so với phiên trước).",
+    "Ma trận truyền dẫn (Rule Engine): Nhóm tích cực nhất là Bảo hiểm (+4.16), Xây dựng/Đầu tư công (+2.97), Dầu khí (+2.82); nhóm chịu áp lực là Điện/Nước (-1.11), Hàng không (-2.99).",
     "Chu kỳ kinh tế (expansion): Tăng trưởng thực (PMI/GDP) mở rộng cùng tín dụng và đầu tư công tích cực; lạm phát vẫn trong vùng kiểm soát."
   ],
   "ai_commentary": "Hệ thống đang chạy ở chế độ Rule-Based Fallback; toàn bộ điểm Factor, Macro Score và Chu kỳ vẫn được tính đầy đủ từ dữ liệu thực.",
@@ -22,7 +22,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -39,7 +39,7 @@
       "series_id": "vn_interbank_on",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "STALE"
     },
     {
@@ -53,7 +53,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -69,7 +69,7 @@
       "series_id": "vn_interbank_1w",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "STALE"
     },
     {
@@ -83,7 +83,7 @@
       "change_unit": "tỷ VND",
       "unit": "tỷ VND",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -99,7 +99,7 @@
       "series_id": "vn_omo_net",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -113,7 +113,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-25",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -130,7 +130,7 @@
       "series_id": "vn_credit_growth_ytd",
       "observation_period": "2026-11-25",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -138,13 +138,13 @@
       "name": "USD/VND Bán ra (VCB)",
       "pillar": "fx",
       "frequency": "daily",
-      "value": 26220.0,
+      "value": 26180.0,
       "previous_value": 26250.0,
-      "change": -30.0,
+      "change": -70.0,
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-14",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -159,8 +159,8 @@
       "series_id": "usd_vnd_sell",
       "observation_period": "2026-12-14",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -170,13 +170,13 @@
       "name": "USD/VND Mua chuyển khoản (VCB)",
       "pillar": "fx",
       "frequency": "daily",
-      "value": 25840.0,
+      "value": 25800.0,
       "previous_value": 25870.0,
-      "change": -30.0,
+      "change": -70.0,
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-14",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -189,8 +189,8 @@
       "series_id": "usd_vnd_buy_transfer",
       "observation_period": "2026-12-14",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -200,13 +200,13 @@
       "name": "USD/VND Mua tiền mặt (VCB)",
       "pillar": "fx",
       "frequency": "daily",
-      "value": 25810.0,
+      "value": 25770.0,
       "previous_value": 25840.0,
-      "change": -30.0,
+      "change": -70.0,
       "change_unit": "VND",
       "unit": "VND",
       "observation_date": "2026-12-14",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -219,8 +219,8 @@
       "series_id": "usd_vnd_buy_cash",
       "observation_period": "2026-12-14",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -230,13 +230,13 @@
       "name": "Chỉ số DXY (USD Index)",
       "pillar": "fx",
       "frequency": "daily",
-      "value": 105.5,
+      "value": 105.72,
       "previous_value": 105.51,
-      "change": -0.01,
+      "change": 0.2,
       "change_unit": "%",
       "unit": "điểm",
       "observation_date": "2026-12-14",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
       "freshness_status": "FRESH",
@@ -251,8 +251,8 @@
       "series_id": "dxy",
       "observation_period": "2026-12-14",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -269,7 +269,7 @@
       "unit": "điểm",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
@@ -301,7 +301,7 @@
       "previous_value": 124.6154,
       "change": -0.021,
       "observation_date": "2026-12-04",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -309,8 +309,8 @@
       "series_id": "fed_h10_broad_usd",
       "observation_period": "2026-12-04",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -324,7 +324,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -341,7 +341,7 @@
       "series_id": "vn_pmi",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -355,7 +355,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-09-30",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -372,7 +372,7 @@
       "series_id": "vn_gdp_yoy",
       "observation_period": "2026-09-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -386,7 +386,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -403,7 +403,7 @@
       "series_id": "vn_cpi_yoy",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -417,7 +417,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -434,7 +434,7 @@
       "series_id": "vn_policy_refinancing",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -448,7 +448,7 @@
       "change_unit": "đpt",
       "unit": "% KH",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -465,7 +465,7 @@
       "series_id": "vn_public_inv_pct",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -479,7 +479,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -496,7 +496,7 @@
       "series_id": "vn_property_policy_index",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -504,13 +504,13 @@
       "name": "Dầu thô Brent",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 83.77,
+      "value": 86.1,
       "previous_value": 84.77,
-      "change": -1.18,
+      "change": 1.57,
       "change_unit": "%",
       "unit": "USD/thùng",
       "observation_date": "2026-12-14",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/BZ=F/",
       "freshness_status": "FRESH",
@@ -525,8 +525,8 @@
       "series_id": "brent",
       "observation_period": "2026-12-14",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -543,7 +543,7 @@
       "unit": "USD/thùng",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
@@ -575,7 +575,7 @@
       "previous_value": 95.19,
       "change": 6.4818,
       "observation_date": "2026-12-08",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -583,8 +583,8 @@
       "series_id": "eia_brent_spot",
       "observation_period": "2026-12-08",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -592,13 +592,13 @@
       "name": "Vàng quốc tế (COMEX)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 3734.2,
+      "value": 3706.3,
       "previous_value": 3743.7,
-      "change": -0.25,
+      "change": -1.0,
       "change_unit": "%",
       "unit": "USD/oz",
       "observation_date": "2026-12-14",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/GC=F/",
       "freshness_status": "FRESH",
@@ -610,8 +610,8 @@
       "series_id": "gold",
       "observation_period": "2026-12-14",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -621,13 +621,13 @@
       "name": "Giá Đồng (COMEX)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 5.416,
+      "value": 5.374,
       "previous_value": 5.389,
-      "change": 0.5,
+      "change": -0.28,
       "change_unit": "%",
       "unit": "USD/lb",
       "observation_date": "2026-12-14",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/HG=F/",
       "freshness_status": "FRESH",
@@ -640,8 +640,8 @@
       "series_id": "copper",
       "observation_period": "2026-12-14",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -651,13 +651,13 @@
       "name": "Giá Ngô (CBOT)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 443.75,
+      "value": 443.0,
       "previous_value": 427.25,
-      "change": 3.86,
+      "change": 3.69,
       "change_unit": "%",
       "unit": "USc/bushel",
       "observation_date": "2026-12-14",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/ZC=F/",
       "freshness_status": "FRESH",
@@ -669,8 +669,8 @@
       "series_id": "corn",
       "observation_period": "2026-12-14",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -686,7 +686,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -701,7 +701,7 @@
       "series_id": "china_hrc",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "STALE"
     },
     {
@@ -715,7 +715,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -729,7 +729,7 @@
       "series_id": "iron_ore_62",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "STALE"
     },
     {
@@ -743,7 +743,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -757,7 +757,7 @@
       "series_id": "coking_coal",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "STALE"
     },
     {
@@ -771,7 +771,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -785,7 +785,7 @@
       "series_id": "urea_fertilizer",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "STALE"
     },
     {
@@ -799,7 +799,7 @@
       "change_unit": "%",
       "unit": "USD/FEU",
       "observation_date": "2026-11-28",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -814,7 +814,7 @@
       "series_id": "shipping_wci",
       "observation_period": "2026-11-28",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "STALE"
     },
     {
@@ -828,7 +828,7 @@
       "change_unit": "%",
       "unit": "%",
       "observation_date": "2026-12-11",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/%5ETNX/",
       "freshness_status": "FRESH",
@@ -842,8 +842,8 @@
       "series_id": "us10y",
       "observation_period": "2026-12-11",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -860,7 +860,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
@@ -890,7 +890,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DGS2",
@@ -921,7 +921,7 @@
       "previous_value": 4.93,
       "change": -0.05,
       "observation_date": "2026-12-11",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -929,8 +929,8 @@
       "series_id": "treasury_10y",
       "observation_period": "2026-12-11",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -947,7 +947,7 @@
       "previous_value": 4.78,
       "change": -0.04,
       "observation_date": "2026-12-11",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -955,8 +955,8 @@
       "series_id": "treasury_2y",
       "observation_period": "2026-12-11",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -973,7 +973,7 @@
       "previous_value": 0.15,
       "change": -0.01,
       "observation_date": "2026-12-11",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -981,8 +981,8 @@
       "series_id": "treasury_spread_10y_2y",
       "observation_period": "2026-12-11",
       "published_at": null,
-      "retrieved_at": "2026-12-14T14:19:22+07:00",
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "retrieved_at": "2026-12-14T17:58:10+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -997,7 +997,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED Derived (DGS10 - DGS2)",
       "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
@@ -1022,7 +1022,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-28",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -1039,7 +1039,7 @@
       "series_id": "china_stimulus_index",
       "observation_period": "2026-11-28",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -1053,7 +1053,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-14T14:19:22+07:00",
+      "fetched_at": "2026-12-14T17:58:10+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -1070,7 +1070,7 @@
       "series_id": "us_tariff_risk_index",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-14T14:19:22+07:00",
+      "last_attempt_at": "2026-12-14T17:58:10+07:00",
       "observation_status": "FRESH"
     }
   ],
@@ -1122,7 +1122,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 83.77
+        "value": 86.1
       }
     ],
     "china_hrc": [
@@ -1190,7 +1190,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 5.416
+        "value": 5.374
       }
     ],
     "corn": [
@@ -1240,7 +1240,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 443.75
+        "value": 443.0
       }
     ],
     "dxy": [
@@ -1290,7 +1290,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 105.5
+        "value": 105.72
       }
     ],
     "eia_brent_spot": [
@@ -1360,7 +1360,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 3734.2
+        "value": 3706.3
       }
     ],
     "iron_ore_62": [
@@ -1562,7 +1562,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 25810.0
+        "value": 25770.0
       }
     ],
     "usd_vnd_buy_transfer": [
@@ -1620,7 +1620,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 25840.0
+        "value": 25800.0
       }
     ],
     "usd_vnd_sell": [
@@ -1678,7 +1678,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 26220.0
+        "value": 26180.0
       }
     ],
     "vn_cpi_yoy": [
@@ -1751,7 +1751,7 @@
     "quick_slider_defaults": {
       "slider_vn_monetary": -2.0,
       "slider_fx_usd": 1.9,
-      "slider_oil_brent": 0.5,
+      "slider_oil_brent": 1.4,
       "slider_china_hrc": 0.6,
       "slider_public_inv": 1.4,
       "slider_us_tariff": 1.0
@@ -1812,7 +1812,7 @@
         "polarity_note": "+2: USD rất mạnh; -2: USD suy yếu hỗ trợ dòng vốn EM",
         "observed_score": 1.0,
         "source_indicator_id": "dxy",
-        "source_value": 105.5,
+        "source_value": 105.72,
         "source_unit": "điểm",
         "observation_date": "2026-12-14",
         "freshness_status": "FRESH"
@@ -1824,7 +1824,7 @@
         "polarity_note": "+2: Tỷ giá sát trần gây áp lực lớn; -2: VND ổn định/mạnh lên",
         "observed_score": 2.0,
         "source_indicator_id": "usd_vnd_sell",
-        "source_value": 26220.0,
+        "source_value": 26180.0,
         "source_unit": "VND",
         "observation_date": "2026-12-14",
         "freshness_status": "FRESH"
@@ -1894,9 +1894,9 @@
         "name": "Giá Dầu thô Brent",
         "group": "Hàng hóa & Biên lợi nhuận",
         "polarity_note": "+2: Dầu Brent cao (>90 USD); -2: Dầu Brent thấp (<65 USD)",
-        "observed_score": 0.5,
+        "observed_score": 1.4,
         "source_indicator_id": "brent",
-        "source_value": 83.77,
+        "source_value": 86.1,
         "source_unit": "USD/thùng",
         "observation_date": "2026-12-14",
         "freshness_status": "FRESH"
@@ -2146,6 +2146,99 @@
           ]
         },
         {
+          "id": "oil_gas",
+          "name": "Dầu khí",
+          "tickers": [
+            "PVD",
+            "PVS",
+            "BSR",
+            "PLX",
+            "GAS",
+            "PVT"
+          ],
+          "macro_score": 2.82,
+          "weighted_coverage": 0.8095,
+          "coverage_pct": 81.0,
+          "low_coverage": false,
+          "flags": [],
+          "channel_scores": {
+            "revenue_demand": 2.33,
+            "margin_spread": 0.0,
+            "wacc_fx": 0.49,
+            "valuation_flow": 0.0
+          },
+          "top_drivers": [
+            {
+              "factor_id": "oil_brent",
+              "factor_name": "Giá Dầu thô Brent",
+              "factor_score": 1.4,
+              "source_value": 86.1,
+              "source_unit": "USD/thùng",
+              "freshness_status": "FRESH",
+              "weight": 3.0,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "Giá Brent duy trì vùng cao (>75–80 USD) thúc đẩy CAPEX thăm dò khai thác, giữ giá thuê giàn khoan (PVD) và giá khí/lọc dầu.",
+              "lag_market": "Ngay lập tức",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Giá dầu tăng quá sốc kéo biên lọc dầu (crack spread của BSR) thu hẹp nếu cầu xăng dầu yếu.",
+              "invalidation": "Brent rơi thủng 65 USD/thùng kéo dài khiến các dự án thượng nguồn (Lô B) chậm tiến độ.",
+              "contribution": 2.06
+            },
+            {
+              "factor_id": "usd_index",
+              "factor_name": "Chỉ số sức mạnh USD (DXY)",
+              "factor_score": 1.0,
+              "source_value": 105.72,
+              "source_unit": "điểm",
+              "freshness_status": "FRESH",
+              "weight": 1.0,
+              "direction": 1,
+              "channel": "wacc_fx",
+              "mechanism": "Các doanh nghiệp thượng nguồn và vận tải dầu (PVD, PVS, PVT) có doanh thu định giá bằng USD và lượng tiền mặt USD lớn.",
+              "lag_market": "1–2 tuần",
+              "lag_earnings": "1 quý",
+              "counter_effect": "Doanh nghiệp có nợ vay USD lớn ghi nhận lỗ chênh lệch tỷ giá đánh giá lại cuối kỳ.",
+              "invalidation": "DXY tăng mạnh thường gây áp lực giảm ngược lên giá dầu thô toàn cầu.",
+              "contribution": 0.49
+            },
+            {
+              "factor_id": "china_stimulus",
+              "factor_name": "Kích thích Kinh tế Trung Quốc",
+              "factor_score": 0.5,
+              "source_value": 0.5,
+              "source_unit": "điểm",
+              "freshness_status": "MANUAL",
+              "weight": 1.1,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "Trung Quốc là nước nhập khẩu dầu lớn nhất thế giới; kích thích kinh tế TQ hỗ trợ trực tiếp cầu dầu và hóa dầu.",
+              "lag_market": "1–2 tuần",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Tốc độ chuyển dịch xe điện (EV) tại TQ làm giảm dần độ nhạy cầu xăng.",
+              "invalidation": "OPEC+ đồng loạt tăng mạnh sản lượng gây dư cung.",
+              "contribution": 0.27
+            },
+            {
+              "factor_id": "shipping_freight",
+              "factor_name": "Cước Vận tải biển (Drewry WCI)",
+              "factor_score": null,
+              "source_value": null,
+              "source_unit": "",
+              "freshness_status": "UNAVAILABLE",
+              "weight": 1.2,
+              "direction": 1,
+              "channel": "margin_spread",
+              "contribution": null,
+              "mechanism": "Giá cước vận tải dầu/khí toàn cầu neo cao hỗ trợ trực tiếp giá thuê tàu định hạn của PVT.",
+              "lag_market": "1 tháng",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Chi phí nhiên liệu tàu chạy tăng theo giá dầu.",
+              "invalidation": "Nguồn cung tàu đóng mới toàn cầu tăng mạnh làm hạ giá cước tanker."
+            }
+          ]
+        },
+        {
           "id": "real_estate",
           "name": "Bất động sản",
           "tickers": [
@@ -2318,7 +2411,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.4,
@@ -2381,191 +2474,6 @@
               "lag_earnings": "1–2 quý",
               "counter_effect": "Ngân hàng có tỷ lệ CASA cao (VCB, MBB, TCB) chịu áp lực COF thấp hơn hẳn.",
               "invalidation": "Lãi suất cho vay tăng nhanh hơn COF giúp NIM mở rộng trở lại."
-            }
-          ]
-        },
-        {
-          "id": "oil_gas",
-          "name": "Dầu khí",
-          "tickers": [
-            "PVD",
-            "PVS",
-            "BSR",
-            "PLX",
-            "GAS",
-            "PVT"
-          ],
-          "macro_score": 1.5,
-          "weighted_coverage": 0.8095,
-          "coverage_pct": 81.0,
-          "low_coverage": false,
-          "flags": [],
-          "channel_scores": {
-            "revenue_demand": 1.0,
-            "margin_spread": 0.0,
-            "wacc_fx": 0.49,
-            "valuation_flow": 0.0
-          },
-          "top_drivers": [
-            {
-              "factor_id": "oil_brent",
-              "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
-              "source_unit": "USD/thùng",
-              "freshness_status": "FRESH",
-              "weight": 3.0,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "Giá Brent duy trì vùng cao (>75–80 USD) thúc đẩy CAPEX thăm dò khai thác, giữ giá thuê giàn khoan (PVD) và giá khí/lọc dầu.",
-              "lag_market": "Ngay lập tức",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Giá dầu tăng quá sốc kéo biên lọc dầu (crack spread của BSR) thu hẹp nếu cầu xăng dầu yếu.",
-              "invalidation": "Brent rơi thủng 65 USD/thùng kéo dài khiến các dự án thượng nguồn (Lô B) chậm tiến độ.",
-              "contribution": 0.74
-            },
-            {
-              "factor_id": "usd_index",
-              "factor_name": "Chỉ số sức mạnh USD (DXY)",
-              "factor_score": 1.0,
-              "source_value": 105.5,
-              "source_unit": "điểm",
-              "freshness_status": "FRESH",
-              "weight": 1.0,
-              "direction": 1,
-              "channel": "wacc_fx",
-              "mechanism": "Các doanh nghiệp thượng nguồn và vận tải dầu (PVD, PVS, PVT) có doanh thu định giá bằng USD và lượng tiền mặt USD lớn.",
-              "lag_market": "1–2 tuần",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Doanh nghiệp có nợ vay USD lớn ghi nhận lỗ chênh lệch tỷ giá đánh giá lại cuối kỳ.",
-              "invalidation": "DXY tăng mạnh thường gây áp lực giảm ngược lên giá dầu thô toàn cầu.",
-              "contribution": 0.49
-            },
-            {
-              "factor_id": "china_stimulus",
-              "factor_name": "Kích thích Kinh tế Trung Quốc",
-              "factor_score": 0.5,
-              "source_value": 0.5,
-              "source_unit": "điểm",
-              "freshness_status": "MANUAL",
-              "weight": 1.1,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "Trung Quốc là nước nhập khẩu dầu lớn nhất thế giới; kích thích kinh tế TQ hỗ trợ trực tiếp cầu dầu và hóa dầu.",
-              "lag_market": "1–2 tuần",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Tốc độ chuyển dịch xe điện (EV) tại TQ làm giảm dần độ nhạy cầu xăng.",
-              "invalidation": "OPEC+ đồng loạt tăng mạnh sản lượng gây dư cung.",
-              "contribution": 0.27
-            },
-            {
-              "factor_id": "shipping_freight",
-              "factor_name": "Cước Vận tải biển (Drewry WCI)",
-              "factor_score": null,
-              "source_value": null,
-              "source_unit": "",
-              "freshness_status": "UNAVAILABLE",
-              "weight": 1.2,
-              "direction": 1,
-              "channel": "margin_spread",
-              "contribution": null,
-              "mechanism": "Giá cước vận tải dầu/khí toàn cầu neo cao hỗ trợ trực tiếp giá thuê tàu định hạn của PVT.",
-              "lag_market": "1 tháng",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Chi phí nhiên liệu tàu chạy tăng theo giá dầu.",
-              "invalidation": "Nguồn cung tàu đóng mới toàn cầu tăng mạnh làm hạ giá cước tanker."
-            }
-          ]
-        },
-        {
-          "id": "fertilizer_chem",
-          "name": "Phân bón/Hóa chất",
-          "tickers": [
-            "DPM",
-            "DCM",
-            "DGC",
-            "CSV",
-            "LAS"
-          ],
-          "macro_score": 1.22,
-          "weighted_coverage": 0.5652,
-          "coverage_pct": 56.5,
-          "low_coverage": false,
-          "flags": [],
-          "channel_scores": {
-            "revenue_demand": 0.51,
-            "margin_spread": -0.45,
-            "wacc_fx": 1.15,
-            "valuation_flow": 0.0
-          },
-          "top_drivers": [
-            {
-              "factor_id": "usdvnd_pressure",
-              "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
-              "factor_score": 2.0,
-              "source_value": 26220.0,
-              "source_unit": "VND",
-              "freshness_status": "FRESH",
-              "weight": 0.9,
-              "direction": 1,
-              "channel": "wacc_fx",
-              "mechanism": "DGC và một phần xuất khẩu DCM thu ngoại tệ USD, hưởng lợi chênh lệch tỷ giá khi VND giảm giá nhẹ.",
-              "lag_market": "1–2 tuần",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Chi phí nhập khẩu nguyên liệu phụ trợ (lưu huỳnh, kali) tăng theo USD.",
-              "invalidation": "Tỷ giá đảo chiều giảm mạnh.",
-              "contribution": 1.15
-            },
-            {
-              "factor_id": "china_stimulus",
-              "factor_name": "Kích thích Kinh tế Trung Quốc",
-              "factor_score": 0.5,
-              "source_value": 0.5,
-              "source_unit": "điểm",
-              "freshness_status": "MANUAL",
-              "weight": 1.6,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "Cầu công nghiệp và bán dẫn/pin LFP phục hồi tại Trung Quốc kéo giá Phốt pho vàng (P4) và hóa chất cơ bản (DGC, CSV).",
-              "lag_market": "1 tháng",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Nguồn cung P4 nội địa Trung Quốc tăng mạnh vào mùa mưa thủy điện Vân Nam.",
-              "invalidation": "Giá P4 và axit photphoric thế giới tiếp tục đi ngang vùng đáy.",
-              "contribution": 0.51
-            },
-            {
-              "factor_id": "oil_brent",
-              "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
-              "source_unit": "USD/thùng",
-              "freshness_status": "FRESH",
-              "weight": 1.4,
-              "direction": -1,
-              "channel": "margin_spread",
-              "mechanism": "Giá dầu tăng kéo giá khí đầu vào (tính theo % giá dầu FO) làm tăng giá vốn sản xuất đạm của DPM, DCM.",
-              "lag_market": "1–2 tuần",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Giá năng lượng cao ở châu Âu lại đẩy chi phí biên thế giới và kéo giá bán Ure tăng theo.",
-              "invalidation": "Giá bán Ure tăng mạnh hơn mức tăng chi phí khí đầu vào.",
-              "contribution": -0.45
-            },
-            {
-              "factor_id": "urea_fertilizer",
-              "factor_name": "Giá Phân bón Ure thế giới",
-              "factor_score": null,
-              "source_value": null,
-              "source_unit": "",
-              "freshness_status": "UNAVAILABLE",
-              "weight": 3.0,
-              "direction": 1,
-              "channel": "margin_spread",
-              "contribution": null,
-              "mechanism": "Giá Ure thế giới tăng kéo trực tiếp giá bán nội địa và xuất khẩu của DPM, DCM mở rộng biên lợi nhuận gộp.",
-              "lag_market": "Ngay lập tức",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Trung Quốc nới hạn ngạch xuất khẩu Ure có thể gây áp lực nguồn cung khu vực.",
-              "invalidation": "Giá khí đầu vào (neo theo dầu FO) tăng nhanh hơn tốc độ tăng giá bán Ure."
             }
           ]
         },
@@ -2704,7 +2612,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.6,
@@ -2828,7 +2736,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -2878,111 +2786,94 @@
           ]
         },
         {
-          "id": "seaport_logistics",
-          "name": "Cảng biển/Logistics",
+          "id": "fertilizer_chem",
+          "name": "Phân bón/Hóa chất",
           "tickers": [
-            "GMD",
-            "HAH",
-            "VOS",
-            "VSC",
-            "PHP"
+            "DPM",
+            "DCM",
+            "DGC",
+            "CSV",
+            "LAS"
           ],
-          "macro_score": 0.09,
-          "weighted_coverage": 0.7021,
-          "coverage_pct": 70.2,
+          "macro_score": 0.41,
+          "weighted_coverage": 0.5652,
+          "coverage_pct": 56.5,
           "low_coverage": false,
           "flags": [],
           "channel_scores": {
-            "revenue_demand": 0.3,
-            "margin_spread": -0.21,
-            "wacc_fx": 0.0,
+            "revenue_demand": 0.51,
+            "margin_spread": -1.26,
+            "wacc_fx": 1.15,
             "valuation_flow": 0.0
           },
           "top_drivers": [
             {
-              "factor_id": "us_tariff_geopolitics",
-              "factor_name": "Thuế quan Mỹ & Rủi ro Địa chính trị",
-              "factor_score": 1.0,
-              "source_value": 1.0,
-              "source_unit": "điểm",
-              "freshness_status": "MANUAL",
-              "weight": 2.0,
-              "direction": -1,
-              "channel": "revenue_demand",
-              "mechanism": "Chiến tranh thương mại và thuế quan cao làm suy giảm tổng lưu lượng thương mại xuyên Thái Bình Dương trung hạn.",
-              "lag_market": "Ngay lập tức",
-              "lag_earnings": "2–3 quý",
-              "counter_effect": "Ngắn hạn trước khi áp thuế thường xảy ra hiện tượng gom hàng sớm (front-loading) đẩy cước và sản lượng cảng tăng vọt.",
-              "invalidation": "Hiệu ứng chuyển tải và dịch chuyển nhà máy sang VN giữ sản lượng cảng tăng trưởng dương.",
-              "contribution": -0.76
-            },
-            {
-              "factor_id": "vn_growth_pmi",
-              "factor_name": "Tăng trưởng thực & PMI Việt Nam",
-              "factor_score": 1.3,
-              "source_value": 52.1,
-              "source_unit": "điểm",
-              "freshness_status": "MANUAL",
-              "weight": 1.3,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "PMI mở rộng kéo nhập khẩu nguyên liệu và xuất khẩu thành phẩm qua hệ thống cảng nước sâu.",
-              "lag_market": "1 tháng",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Tắc nghẽn hạ tầng kết nối cảng có thể giới hạn công suất khai thác.",
-              "invalidation": "Đơn hàng xuất khẩu mới trong khảo sát PMI suy giảm liên tục.",
-              "contribution": 0.64
-            },
-            {
-              "factor_id": "us_eu_demand",
-              "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
-              "factor_score": 0.5,
-              "source_value": 0.14,
-              "source_unit": "%",
-              "freshness_status": "FRESH",
-              "weight": 2.2,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "Sức mua và chu kỳ tái tích trữ tồn kho tại Mỹ/EU quyết định sản lượng container thông qua cảng (TEU) của GMD, VSC.",
-              "lag_market": "1 tháng",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Cạnh tranh giảm phí xếp dỡ tại cụm cảng Hải Phòng có thể làm chậm tăng trưởng giá dịch vụ.",
-              "invalidation": "Kim ngạch xuất nhập khẩu Việt Nam sụt giảm so với cùng kỳ.",
-              "contribution": 0.42
-            },
-            {
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
+              "factor_score": 1.4,
+              "source_value": 86.1,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
-              "weight": 1.1,
+              "weight": 1.4,
               "direction": -1,
               "channel": "margin_spread",
-              "mechanism": "Nhiên liệu dầu bunker chiếm tỷ trọng đáng kể trong chi phí vận hành đội tàu biển và vận tải bộ.",
+              "mechanism": "Giá dầu tăng kéo giá khí đầu vào (tính theo % giá dầu FO) làm tăng giá vốn sản xuất đạm của DPM, DCM.",
               "lag_market": "1–2 tuần",
               "lag_earnings": "1 quý",
-              "counter_effect": "Phụ phí nhiên liệu (BAF) giúp chuyển một phần chi phí sang khách hàng.",
-              "invalidation": "Giá cước tăng mạnh vượt xa mức tăng chi phí nhiên liệu.",
-              "contribution": -0.21
+              "counter_effect": "Giá năng lượng cao ở châu Âu lại đẩy chi phí biên thế giới và kéo giá bán Ure tăng theo.",
+              "invalidation": "Giá bán Ure tăng mạnh hơn mức tăng chi phí khí đầu vào.",
+              "contribution": -1.26
             },
             {
-              "factor_id": "shipping_freight",
-              "factor_name": "Cước Vận tải biển (Drewry WCI)",
+              "factor_id": "usdvnd_pressure",
+              "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
+              "factor_score": 2.0,
+              "source_value": 26180.0,
+              "source_unit": "VND",
+              "freshness_status": "FRESH",
+              "weight": 0.9,
+              "direction": 1,
+              "channel": "wacc_fx",
+              "mechanism": "DGC và một phần xuất khẩu DCM thu ngoại tệ USD, hưởng lợi chênh lệch tỷ giá khi VND giảm giá nhẹ.",
+              "lag_market": "1–2 tuần",
+              "lag_earnings": "1 quý",
+              "counter_effect": "Chi phí nhập khẩu nguyên liệu phụ trợ (lưu huỳnh, kali) tăng theo USD.",
+              "invalidation": "Tỷ giá đảo chiều giảm mạnh.",
+              "contribution": 1.15
+            },
+            {
+              "factor_id": "china_stimulus",
+              "factor_name": "Kích thích Kinh tế Trung Quốc",
+              "factor_score": 0.5,
+              "source_value": 0.5,
+              "source_unit": "điểm",
+              "freshness_status": "MANUAL",
+              "weight": 1.6,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "Cầu công nghiệp và bán dẫn/pin LFP phục hồi tại Trung Quốc kéo giá Phốt pho vàng (P4) và hóa chất cơ bản (DGC, CSV).",
+              "lag_market": "1 tháng",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Nguồn cung P4 nội địa Trung Quốc tăng mạnh vào mùa mưa thủy điện Vân Nam.",
+              "invalidation": "Giá P4 và axit photphoric thế giới tiếp tục đi ngang vùng đáy.",
+              "contribution": 0.51
+            },
+            {
+              "factor_id": "urea_fertilizer",
+              "factor_name": "Giá Phân bón Ure thế giới",
               "factor_score": null,
               "source_value": null,
               "source_unit": "",
               "freshness_status": "UNAVAILABLE",
-              "weight": 2.8,
+              "weight": 3.0,
               "direction": 1,
               "channel": "margin_spread",
               "contribution": null,
-              "mechanism": "Giá cước container (WCI) và giá thuê tàu định hạn tăng trực tiếp nâng doanh thu và biên lợi nhuận các hãng tàu (HAH, VOS).",
+              "mechanism": "Giá Ure thế giới tăng kéo trực tiếp giá bán nội địa và xuất khẩu của DPM, DCM mở rộng biên lợi nhuận gộp.",
               "lag_market": "Ngay lập tức",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Cước biển quá cao làm tăng chi phí logistics cho chủ hàng xuất khẩu.",
-              "invalidation": "Tuyến Biển Đỏ mở lại bình thường và lượng tàu đóng mới bàn giao ồ ạt gây dư tải."
+              "lag_earnings": "1 quý",
+              "counter_effect": "Trung Quốc nới hạn ngạch xuất khẩu Ure có thể gây áp lực nguồn cung khu vực.",
+              "invalidation": "Giá khí đầu vào (neo theo dầu FO) tăng nhanh hơn tốc độ tăng giá bán Ure."
             }
           ]
         },
@@ -3047,7 +2938,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.5,
@@ -3139,7 +3030,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -3189,6 +3080,115 @@
           ]
         },
         {
+          "id": "seaport_logistics",
+          "name": "Cảng biển/Logistics",
+          "tickers": [
+            "GMD",
+            "HAH",
+            "VOS",
+            "VSC",
+            "PHP"
+          ],
+          "macro_score": -0.28,
+          "weighted_coverage": 0.7021,
+          "coverage_pct": 70.2,
+          "low_coverage": false,
+          "flags": [],
+          "channel_scores": {
+            "revenue_demand": 0.3,
+            "margin_spread": -0.58,
+            "wacc_fx": 0.0,
+            "valuation_flow": 0.0
+          },
+          "top_drivers": [
+            {
+              "factor_id": "us_tariff_geopolitics",
+              "factor_name": "Thuế quan Mỹ & Rủi ro Địa chính trị",
+              "factor_score": 1.0,
+              "source_value": 1.0,
+              "source_unit": "điểm",
+              "freshness_status": "MANUAL",
+              "weight": 2.0,
+              "direction": -1,
+              "channel": "revenue_demand",
+              "mechanism": "Chiến tranh thương mại và thuế quan cao làm suy giảm tổng lưu lượng thương mại xuyên Thái Bình Dương trung hạn.",
+              "lag_market": "Ngay lập tức",
+              "lag_earnings": "2–3 quý",
+              "counter_effect": "Ngắn hạn trước khi áp thuế thường xảy ra hiện tượng gom hàng sớm (front-loading) đẩy cước và sản lượng cảng tăng vọt.",
+              "invalidation": "Hiệu ứng chuyển tải và dịch chuyển nhà máy sang VN giữ sản lượng cảng tăng trưởng dương.",
+              "contribution": -0.76
+            },
+            {
+              "factor_id": "vn_growth_pmi",
+              "factor_name": "Tăng trưởng thực & PMI Việt Nam",
+              "factor_score": 1.3,
+              "source_value": 52.1,
+              "source_unit": "điểm",
+              "freshness_status": "MANUAL",
+              "weight": 1.3,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "PMI mở rộng kéo nhập khẩu nguyên liệu và xuất khẩu thành phẩm qua hệ thống cảng nước sâu.",
+              "lag_market": "1 tháng",
+              "lag_earnings": "1 quý",
+              "counter_effect": "Tắc nghẽn hạ tầng kết nối cảng có thể giới hạn công suất khai thác.",
+              "invalidation": "Đơn hàng xuất khẩu mới trong khảo sát PMI suy giảm liên tục.",
+              "contribution": 0.64
+            },
+            {
+              "factor_id": "oil_brent",
+              "factor_name": "Giá Dầu thô Brent",
+              "factor_score": 1.4,
+              "source_value": 86.1,
+              "source_unit": "USD/thùng",
+              "freshness_status": "FRESH",
+              "weight": 1.1,
+              "direction": -1,
+              "channel": "margin_spread",
+              "mechanism": "Nhiên liệu dầu bunker chiếm tỷ trọng đáng kể trong chi phí vận hành đội tàu biển và vận tải bộ.",
+              "lag_market": "1–2 tuần",
+              "lag_earnings": "1 quý",
+              "counter_effect": "Phụ phí nhiên liệu (BAF) giúp chuyển một phần chi phí sang khách hàng.",
+              "invalidation": "Giá cước tăng mạnh vượt xa mức tăng chi phí nhiên liệu.",
+              "contribution": -0.58
+            },
+            {
+              "factor_id": "us_eu_demand",
+              "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
+              "factor_score": 0.5,
+              "source_value": 0.14,
+              "source_unit": "%",
+              "freshness_status": "FRESH",
+              "weight": 2.2,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "Sức mua và chu kỳ tái tích trữ tồn kho tại Mỹ/EU quyết định sản lượng container thông qua cảng (TEU) của GMD, VSC.",
+              "lag_market": "1 tháng",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Cạnh tranh giảm phí xếp dỡ tại cụm cảng Hải Phòng có thể làm chậm tăng trưởng giá dịch vụ.",
+              "invalidation": "Kim ngạch xuất nhập khẩu Việt Nam sụt giảm so với cùng kỳ.",
+              "contribution": 0.42
+            },
+            {
+              "factor_id": "shipping_freight",
+              "factor_name": "Cước Vận tải biển (Drewry WCI)",
+              "factor_score": null,
+              "source_value": null,
+              "source_unit": "",
+              "freshness_status": "UNAVAILABLE",
+              "weight": 2.8,
+              "direction": 1,
+              "channel": "margin_spread",
+              "contribution": null,
+              "mechanism": "Giá cước container (WCI) và giá thuê tàu định hạn tăng trực tiếp nâng doanh thu và biên lợi nhuận các hãng tàu (HAH, VOS).",
+              "lag_market": "Ngay lập tức",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Cước biển quá cao làm tăng chi phí logistics cho chủ hàng xuất khẩu.",
+              "invalidation": "Tuyến Biển Đỏ mở lại bình thường và lượng tàu đóng mới bàn giao ồ ạt gây dư tải."
+            }
+          ]
+        },
+        {
           "id": "utilities",
           "name": "Điện/Nước",
           "tickers": [
@@ -3200,14 +3200,14 @@
             "BWE",
             "TDM"
           ],
-          "macro_score": -0.53,
+          "macro_score": -1.11,
           "weighted_coverage": 0.746,
           "coverage_pct": 74.6,
           "low_coverage": false,
           "flags": [],
           "channel_scores": {
             "revenue_demand": 1.38,
-            "margin_spread": -0.32,
+            "margin_spread": -0.89,
             "wacc_fx": -1.6,
             "valuation_flow": 0.0
           },
@@ -3216,7 +3216,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.5,
@@ -3249,8 +3249,8 @@
             {
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
+              "factor_score": 1.4,
+              "source_value": 86.1,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -3261,7 +3261,7 @@
               "lag_earnings": "1 quý",
               "counter_effect": "Thủy điện (REE) lại hưởng lợi gián tiếp khi giá thị trường điện cạnh tranh (CGM) tăng theo chi phí nhiệt điện.",
               "invalidation": "Cơ chế chuyển ngang giá nhiên liệu sang giá bán điện PPA được áp dụng đầy đủ.",
-              "contribution": -0.32
+              "contribution": -0.89
             },
             {
               "factor_id": "vn_policy_rate",
@@ -3292,14 +3292,14 @@
             "AST",
             "SCS"
           ],
-          "macro_score": -2.01,
+          "macro_score": -2.99,
           "weighted_coverage": 0.8519,
           "coverage_pct": 85.2,
           "low_coverage": false,
           "flags": [],
           "channel_scores": {
             "revenue_demand": 0.27,
-            "margin_spread": -0.54,
+            "margin_spread": -1.52,
             "wacc_fx": -1.74,
             "valuation_flow": 0.0
           },
@@ -3308,7 +3308,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 2.4,
@@ -3324,8 +3324,8 @@
             {
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
+              "factor_score": 1.4,
+              "source_value": 86.1,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -3336,7 +3336,7 @@
               "lag_earnings": "1 quý",
               "counter_effect": "Giá vé máy bay nội địa và phụ phí nhiên liệu tăng giúp bù đắp một phần chi phí.",
               "invalidation": "Brent giảm bền vững dưới 75 USD/thùng kết hợp hệ số lấp đầy chuyến bay >85%.",
-              "contribution": -0.54
+              "contribution": -1.52
             },
             {
               "factor_id": "china_stimulus",
@@ -3394,7 +3394,7 @@
         {
           "id": "gold",
           "name": "Vàng (Quốc tế & SJC)",
-          "score": 0.73,
+          "score": 0.98,
           "coverage_pct": 93.7,
           "stance": "Trung tính / Chọn lọc",
           "signal": "neutral",
@@ -3470,7 +3470,7 @@
         "vn_cpi_inflation": 0.5,
         "vn_public_investment": 1.3,
         "vn_property_policy": 1.0,
-        "oil_brent": 0.5,
+        "oil_brent": 1.4,
         "steel_hrc": null,
         "steel_input_cost": null,
         "urea_fertilizer": null,
@@ -3649,6 +3649,99 @@
           ]
         },
         {
+          "id": "oil_gas",
+          "name": "Dầu khí",
+          "tickers": [
+            "PVD",
+            "PVS",
+            "BSR",
+            "PLX",
+            "GAS",
+            "PVT"
+          ],
+          "macro_score": 2.82,
+          "weighted_coverage": 0.8095,
+          "coverage_pct": 81.0,
+          "low_coverage": false,
+          "flags": [],
+          "channel_scores": {
+            "revenue_demand": 2.33,
+            "margin_spread": 0.0,
+            "wacc_fx": 0.49,
+            "valuation_flow": 0.0
+          },
+          "top_drivers": [
+            {
+              "factor_id": "oil_brent",
+              "factor_name": "Giá Dầu thô Brent",
+              "factor_score": 1.4,
+              "source_value": 86.1,
+              "source_unit": "USD/thùng",
+              "freshness_status": "FRESH",
+              "weight": 3.0,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "Giá Brent duy trì vùng cao (>75–80 USD) thúc đẩy CAPEX thăm dò khai thác, giữ giá thuê giàn khoan (PVD) và giá khí/lọc dầu.",
+              "lag_market": "Ngay lập tức",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Giá dầu tăng quá sốc kéo biên lọc dầu (crack spread của BSR) thu hẹp nếu cầu xăng dầu yếu.",
+              "invalidation": "Brent rơi thủng 65 USD/thùng kéo dài khiến các dự án thượng nguồn (Lô B) chậm tiến độ.",
+              "contribution": 2.06
+            },
+            {
+              "factor_id": "usd_index",
+              "factor_name": "Chỉ số sức mạnh USD (DXY)",
+              "factor_score": 1.0,
+              "source_value": 105.72,
+              "source_unit": "điểm",
+              "freshness_status": "FRESH",
+              "weight": 1.0,
+              "direction": 1,
+              "channel": "wacc_fx",
+              "mechanism": "Các doanh nghiệp thượng nguồn và vận tải dầu (PVD, PVS, PVT) có doanh thu định giá bằng USD và lượng tiền mặt USD lớn.",
+              "lag_market": "1–2 tuần",
+              "lag_earnings": "1 quý",
+              "counter_effect": "Doanh nghiệp có nợ vay USD lớn ghi nhận lỗ chênh lệch tỷ giá đánh giá lại cuối kỳ.",
+              "invalidation": "DXY tăng mạnh thường gây áp lực giảm ngược lên giá dầu thô toàn cầu.",
+              "contribution": 0.49
+            },
+            {
+              "factor_id": "china_stimulus",
+              "factor_name": "Kích thích Kinh tế Trung Quốc",
+              "factor_score": 0.5,
+              "source_value": 0.5,
+              "source_unit": "điểm",
+              "freshness_status": "MANUAL",
+              "weight": 1.1,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "Trung Quốc là nước nhập khẩu dầu lớn nhất thế giới; kích thích kinh tế TQ hỗ trợ trực tiếp cầu dầu và hóa dầu.",
+              "lag_market": "1–2 tuần",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Tốc độ chuyển dịch xe điện (EV) tại TQ làm giảm dần độ nhạy cầu xăng.",
+              "invalidation": "OPEC+ đồng loạt tăng mạnh sản lượng gây dư cung.",
+              "contribution": 0.27
+            },
+            {
+              "factor_id": "shipping_freight",
+              "factor_name": "Cước Vận tải biển (Drewry WCI)",
+              "factor_score": null,
+              "source_value": null,
+              "source_unit": "",
+              "freshness_status": "UNAVAILABLE",
+              "weight": 1.2,
+              "direction": 1,
+              "channel": "margin_spread",
+              "contribution": null,
+              "mechanism": "Giá cước vận tải dầu/khí toàn cầu neo cao hỗ trợ trực tiếp giá thuê tàu định hạn của PVT.",
+              "lag_market": "1 tháng",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Chi phí nhiên liệu tàu chạy tăng theo giá dầu.",
+              "invalidation": "Nguồn cung tàu đóng mới toàn cầu tăng mạnh làm hạ giá cước tanker."
+            }
+          ]
+        },
+        {
           "id": "real_estate",
           "name": "Bất động sản",
           "tickers": [
@@ -3821,7 +3914,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.4,
@@ -3884,191 +3977,6 @@
               "lag_earnings": "1–2 quý",
               "counter_effect": "Ngân hàng có tỷ lệ CASA cao (VCB, MBB, TCB) chịu áp lực COF thấp hơn hẳn.",
               "invalidation": "Lãi suất cho vay tăng nhanh hơn COF giúp NIM mở rộng trở lại."
-            }
-          ]
-        },
-        {
-          "id": "oil_gas",
-          "name": "Dầu khí",
-          "tickers": [
-            "PVD",
-            "PVS",
-            "BSR",
-            "PLX",
-            "GAS",
-            "PVT"
-          ],
-          "macro_score": 1.5,
-          "weighted_coverage": 0.8095,
-          "coverage_pct": 81.0,
-          "low_coverage": false,
-          "flags": [],
-          "channel_scores": {
-            "revenue_demand": 1.0,
-            "margin_spread": 0.0,
-            "wacc_fx": 0.49,
-            "valuation_flow": 0.0
-          },
-          "top_drivers": [
-            {
-              "factor_id": "oil_brent",
-              "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
-              "source_unit": "USD/thùng",
-              "freshness_status": "FRESH",
-              "weight": 3.0,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "Giá Brent duy trì vùng cao (>75–80 USD) thúc đẩy CAPEX thăm dò khai thác, giữ giá thuê giàn khoan (PVD) và giá khí/lọc dầu.",
-              "lag_market": "Ngay lập tức",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Giá dầu tăng quá sốc kéo biên lọc dầu (crack spread của BSR) thu hẹp nếu cầu xăng dầu yếu.",
-              "invalidation": "Brent rơi thủng 65 USD/thùng kéo dài khiến các dự án thượng nguồn (Lô B) chậm tiến độ.",
-              "contribution": 0.74
-            },
-            {
-              "factor_id": "usd_index",
-              "factor_name": "Chỉ số sức mạnh USD (DXY)",
-              "factor_score": 1.0,
-              "source_value": 105.5,
-              "source_unit": "điểm",
-              "freshness_status": "FRESH",
-              "weight": 1.0,
-              "direction": 1,
-              "channel": "wacc_fx",
-              "mechanism": "Các doanh nghiệp thượng nguồn và vận tải dầu (PVD, PVS, PVT) có doanh thu định giá bằng USD và lượng tiền mặt USD lớn.",
-              "lag_market": "1–2 tuần",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Doanh nghiệp có nợ vay USD lớn ghi nhận lỗ chênh lệch tỷ giá đánh giá lại cuối kỳ.",
-              "invalidation": "DXY tăng mạnh thường gây áp lực giảm ngược lên giá dầu thô toàn cầu.",
-              "contribution": 0.49
-            },
-            {
-              "factor_id": "china_stimulus",
-              "factor_name": "Kích thích Kinh tế Trung Quốc",
-              "factor_score": 0.5,
-              "source_value": 0.5,
-              "source_unit": "điểm",
-              "freshness_status": "MANUAL",
-              "weight": 1.1,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "Trung Quốc là nước nhập khẩu dầu lớn nhất thế giới; kích thích kinh tế TQ hỗ trợ trực tiếp cầu dầu và hóa dầu.",
-              "lag_market": "1–2 tuần",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Tốc độ chuyển dịch xe điện (EV) tại TQ làm giảm dần độ nhạy cầu xăng.",
-              "invalidation": "OPEC+ đồng loạt tăng mạnh sản lượng gây dư cung.",
-              "contribution": 0.27
-            },
-            {
-              "factor_id": "shipping_freight",
-              "factor_name": "Cước Vận tải biển (Drewry WCI)",
-              "factor_score": null,
-              "source_value": null,
-              "source_unit": "",
-              "freshness_status": "UNAVAILABLE",
-              "weight": 1.2,
-              "direction": 1,
-              "channel": "margin_spread",
-              "contribution": null,
-              "mechanism": "Giá cước vận tải dầu/khí toàn cầu neo cao hỗ trợ trực tiếp giá thuê tàu định hạn của PVT.",
-              "lag_market": "1 tháng",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Chi phí nhiên liệu tàu chạy tăng theo giá dầu.",
-              "invalidation": "Nguồn cung tàu đóng mới toàn cầu tăng mạnh làm hạ giá cước tanker."
-            }
-          ]
-        },
-        {
-          "id": "fertilizer_chem",
-          "name": "Phân bón/Hóa chất",
-          "tickers": [
-            "DPM",
-            "DCM",
-            "DGC",
-            "CSV",
-            "LAS"
-          ],
-          "macro_score": 1.22,
-          "weighted_coverage": 0.5652,
-          "coverage_pct": 56.5,
-          "low_coverage": false,
-          "flags": [],
-          "channel_scores": {
-            "revenue_demand": 0.51,
-            "margin_spread": -0.45,
-            "wacc_fx": 1.15,
-            "valuation_flow": 0.0
-          },
-          "top_drivers": [
-            {
-              "factor_id": "usdvnd_pressure",
-              "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
-              "factor_score": 2.0,
-              "source_value": 26220.0,
-              "source_unit": "VND",
-              "freshness_status": "FRESH",
-              "weight": 0.9,
-              "direction": 1,
-              "channel": "wacc_fx",
-              "mechanism": "DGC và một phần xuất khẩu DCM thu ngoại tệ USD, hưởng lợi chênh lệch tỷ giá khi VND giảm giá nhẹ.",
-              "lag_market": "1–2 tuần",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Chi phí nhập khẩu nguyên liệu phụ trợ (lưu huỳnh, kali) tăng theo USD.",
-              "invalidation": "Tỷ giá đảo chiều giảm mạnh.",
-              "contribution": 1.15
-            },
-            {
-              "factor_id": "china_stimulus",
-              "factor_name": "Kích thích Kinh tế Trung Quốc",
-              "factor_score": 0.5,
-              "source_value": 0.5,
-              "source_unit": "điểm",
-              "freshness_status": "MANUAL",
-              "weight": 1.6,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "Cầu công nghiệp và bán dẫn/pin LFP phục hồi tại Trung Quốc kéo giá Phốt pho vàng (P4) và hóa chất cơ bản (DGC, CSV).",
-              "lag_market": "1 tháng",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Nguồn cung P4 nội địa Trung Quốc tăng mạnh vào mùa mưa thủy điện Vân Nam.",
-              "invalidation": "Giá P4 và axit photphoric thế giới tiếp tục đi ngang vùng đáy.",
-              "contribution": 0.51
-            },
-            {
-              "factor_id": "oil_brent",
-              "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
-              "source_unit": "USD/thùng",
-              "freshness_status": "FRESH",
-              "weight": 1.4,
-              "direction": -1,
-              "channel": "margin_spread",
-              "mechanism": "Giá dầu tăng kéo giá khí đầu vào (tính theo % giá dầu FO) làm tăng giá vốn sản xuất đạm của DPM, DCM.",
-              "lag_market": "1–2 tuần",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Giá năng lượng cao ở châu Âu lại đẩy chi phí biên thế giới và kéo giá bán Ure tăng theo.",
-              "invalidation": "Giá bán Ure tăng mạnh hơn mức tăng chi phí khí đầu vào.",
-              "contribution": -0.45
-            },
-            {
-              "factor_id": "urea_fertilizer",
-              "factor_name": "Giá Phân bón Ure thế giới",
-              "factor_score": null,
-              "source_value": null,
-              "source_unit": "",
-              "freshness_status": "UNAVAILABLE",
-              "weight": 3.0,
-              "direction": 1,
-              "channel": "margin_spread",
-              "contribution": null,
-              "mechanism": "Giá Ure thế giới tăng kéo trực tiếp giá bán nội địa và xuất khẩu của DPM, DCM mở rộng biên lợi nhuận gộp.",
-              "lag_market": "Ngay lập tức",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Trung Quốc nới hạn ngạch xuất khẩu Ure có thể gây áp lực nguồn cung khu vực.",
-              "invalidation": "Giá khí đầu vào (neo theo dầu FO) tăng nhanh hơn tốc độ tăng giá bán Ure."
             }
           ]
         },
@@ -4207,7 +4115,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.6,
@@ -4331,7 +4239,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -4381,111 +4289,94 @@
           ]
         },
         {
-          "id": "seaport_logistics",
-          "name": "Cảng biển/Logistics",
+          "id": "fertilizer_chem",
+          "name": "Phân bón/Hóa chất",
           "tickers": [
-            "GMD",
-            "HAH",
-            "VOS",
-            "VSC",
-            "PHP"
+            "DPM",
+            "DCM",
+            "DGC",
+            "CSV",
+            "LAS"
           ],
-          "macro_score": 0.09,
-          "weighted_coverage": 0.7021,
-          "coverage_pct": 70.2,
+          "macro_score": 0.41,
+          "weighted_coverage": 0.5652,
+          "coverage_pct": 56.5,
           "low_coverage": false,
           "flags": [],
           "channel_scores": {
-            "revenue_demand": 0.3,
-            "margin_spread": -0.21,
-            "wacc_fx": 0.0,
+            "revenue_demand": 0.51,
+            "margin_spread": -1.26,
+            "wacc_fx": 1.15,
             "valuation_flow": 0.0
           },
           "top_drivers": [
             {
-              "factor_id": "us_tariff_geopolitics",
-              "factor_name": "Thuế quan Mỹ & Rủi ro Địa chính trị",
-              "factor_score": 1.0,
-              "source_value": 1.0,
-              "source_unit": "điểm",
-              "freshness_status": "MANUAL",
-              "weight": 2.0,
-              "direction": -1,
-              "channel": "revenue_demand",
-              "mechanism": "Chiến tranh thương mại và thuế quan cao làm suy giảm tổng lưu lượng thương mại xuyên Thái Bình Dương trung hạn.",
-              "lag_market": "Ngay lập tức",
-              "lag_earnings": "2–3 quý",
-              "counter_effect": "Ngắn hạn trước khi áp thuế thường xảy ra hiện tượng gom hàng sớm (front-loading) đẩy cước và sản lượng cảng tăng vọt.",
-              "invalidation": "Hiệu ứng chuyển tải và dịch chuyển nhà máy sang VN giữ sản lượng cảng tăng trưởng dương.",
-              "contribution": -0.76
-            },
-            {
-              "factor_id": "vn_growth_pmi",
-              "factor_name": "Tăng trưởng thực & PMI Việt Nam",
-              "factor_score": 1.3,
-              "source_value": 52.1,
-              "source_unit": "điểm",
-              "freshness_status": "MANUAL",
-              "weight": 1.3,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "PMI mở rộng kéo nhập khẩu nguyên liệu và xuất khẩu thành phẩm qua hệ thống cảng nước sâu.",
-              "lag_market": "1 tháng",
-              "lag_earnings": "1 quý",
-              "counter_effect": "Tắc nghẽn hạ tầng kết nối cảng có thể giới hạn công suất khai thác.",
-              "invalidation": "Đơn hàng xuất khẩu mới trong khảo sát PMI suy giảm liên tục.",
-              "contribution": 0.64
-            },
-            {
-              "factor_id": "us_eu_demand",
-              "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
-              "factor_score": 0.5,
-              "source_value": 0.14,
-              "source_unit": "%",
-              "freshness_status": "FRESH",
-              "weight": 2.2,
-              "direction": 1,
-              "channel": "revenue_demand",
-              "mechanism": "Sức mua và chu kỳ tái tích trữ tồn kho tại Mỹ/EU quyết định sản lượng container thông qua cảng (TEU) của GMD, VSC.",
-              "lag_market": "1 tháng",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Cạnh tranh giảm phí xếp dỡ tại cụm cảng Hải Phòng có thể làm chậm tăng trưởng giá dịch vụ.",
-              "invalidation": "Kim ngạch xuất nhập khẩu Việt Nam sụt giảm so với cùng kỳ.",
-              "contribution": 0.42
-            },
-            {
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
+              "factor_score": 1.4,
+              "source_value": 86.1,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
-              "weight": 1.1,
+              "weight": 1.4,
               "direction": -1,
               "channel": "margin_spread",
-              "mechanism": "Nhiên liệu dầu bunker chiếm tỷ trọng đáng kể trong chi phí vận hành đội tàu biển và vận tải bộ.",
+              "mechanism": "Giá dầu tăng kéo giá khí đầu vào (tính theo % giá dầu FO) làm tăng giá vốn sản xuất đạm của DPM, DCM.",
               "lag_market": "1–2 tuần",
               "lag_earnings": "1 quý",
-              "counter_effect": "Phụ phí nhiên liệu (BAF) giúp chuyển một phần chi phí sang khách hàng.",
-              "invalidation": "Giá cước tăng mạnh vượt xa mức tăng chi phí nhiên liệu.",
-              "contribution": -0.21
+              "counter_effect": "Giá năng lượng cao ở châu Âu lại đẩy chi phí biên thế giới và kéo giá bán Ure tăng theo.",
+              "invalidation": "Giá bán Ure tăng mạnh hơn mức tăng chi phí khí đầu vào.",
+              "contribution": -1.26
             },
             {
-              "factor_id": "shipping_freight",
-              "factor_name": "Cước Vận tải biển (Drewry WCI)",
+              "factor_id": "usdvnd_pressure",
+              "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
+              "factor_score": 2.0,
+              "source_value": 26180.0,
+              "source_unit": "VND",
+              "freshness_status": "FRESH",
+              "weight": 0.9,
+              "direction": 1,
+              "channel": "wacc_fx",
+              "mechanism": "DGC và một phần xuất khẩu DCM thu ngoại tệ USD, hưởng lợi chênh lệch tỷ giá khi VND giảm giá nhẹ.",
+              "lag_market": "1–2 tuần",
+              "lag_earnings": "1 quý",
+              "counter_effect": "Chi phí nhập khẩu nguyên liệu phụ trợ (lưu huỳnh, kali) tăng theo USD.",
+              "invalidation": "Tỷ giá đảo chiều giảm mạnh.",
+              "contribution": 1.15
+            },
+            {
+              "factor_id": "china_stimulus",
+              "factor_name": "Kích thích Kinh tế Trung Quốc",
+              "factor_score": 0.5,
+              "source_value": 0.5,
+              "source_unit": "điểm",
+              "freshness_status": "MANUAL",
+              "weight": 1.6,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "Cầu công nghiệp và bán dẫn/pin LFP phục hồi tại Trung Quốc kéo giá Phốt pho vàng (P4) và hóa chất cơ bản (DGC, CSV).",
+              "lag_market": "1 tháng",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Nguồn cung P4 nội địa Trung Quốc tăng mạnh vào mùa mưa thủy điện Vân Nam.",
+              "invalidation": "Giá P4 và axit photphoric thế giới tiếp tục đi ngang vùng đáy.",
+              "contribution": 0.51
+            },
+            {
+              "factor_id": "urea_fertilizer",
+              "factor_name": "Giá Phân bón Ure thế giới",
               "factor_score": null,
               "source_value": null,
               "source_unit": "",
               "freshness_status": "UNAVAILABLE",
-              "weight": 2.8,
+              "weight": 3.0,
               "direction": 1,
               "channel": "margin_spread",
               "contribution": null,
-              "mechanism": "Giá cước container (WCI) và giá thuê tàu định hạn tăng trực tiếp nâng doanh thu và biên lợi nhuận các hãng tàu (HAH, VOS).",
+              "mechanism": "Giá Ure thế giới tăng kéo trực tiếp giá bán nội địa và xuất khẩu của DPM, DCM mở rộng biên lợi nhuận gộp.",
               "lag_market": "Ngay lập tức",
-              "lag_earnings": "1–2 quý",
-              "counter_effect": "Cước biển quá cao làm tăng chi phí logistics cho chủ hàng xuất khẩu.",
-              "invalidation": "Tuyến Biển Đỏ mở lại bình thường và lượng tàu đóng mới bàn giao ồ ạt gây dư tải."
+              "lag_earnings": "1 quý",
+              "counter_effect": "Trung Quốc nới hạn ngạch xuất khẩu Ure có thể gây áp lực nguồn cung khu vực.",
+              "invalidation": "Giá khí đầu vào (neo theo dầu FO) tăng nhanh hơn tốc độ tăng giá bán Ure."
             }
           ]
         },
@@ -4550,7 +4441,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.5,
@@ -4642,7 +4533,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -4692,6 +4583,115 @@
           ]
         },
         {
+          "id": "seaport_logistics",
+          "name": "Cảng biển/Logistics",
+          "tickers": [
+            "GMD",
+            "HAH",
+            "VOS",
+            "VSC",
+            "PHP"
+          ],
+          "macro_score": -0.28,
+          "weighted_coverage": 0.7021,
+          "coverage_pct": 70.2,
+          "low_coverage": false,
+          "flags": [],
+          "channel_scores": {
+            "revenue_demand": 0.3,
+            "margin_spread": -0.58,
+            "wacc_fx": 0.0,
+            "valuation_flow": 0.0
+          },
+          "top_drivers": [
+            {
+              "factor_id": "us_tariff_geopolitics",
+              "factor_name": "Thuế quan Mỹ & Rủi ro Địa chính trị",
+              "factor_score": 1.0,
+              "source_value": 1.0,
+              "source_unit": "điểm",
+              "freshness_status": "MANUAL",
+              "weight": 2.0,
+              "direction": -1,
+              "channel": "revenue_demand",
+              "mechanism": "Chiến tranh thương mại và thuế quan cao làm suy giảm tổng lưu lượng thương mại xuyên Thái Bình Dương trung hạn.",
+              "lag_market": "Ngay lập tức",
+              "lag_earnings": "2–3 quý",
+              "counter_effect": "Ngắn hạn trước khi áp thuế thường xảy ra hiện tượng gom hàng sớm (front-loading) đẩy cước và sản lượng cảng tăng vọt.",
+              "invalidation": "Hiệu ứng chuyển tải và dịch chuyển nhà máy sang VN giữ sản lượng cảng tăng trưởng dương.",
+              "contribution": -0.76
+            },
+            {
+              "factor_id": "vn_growth_pmi",
+              "factor_name": "Tăng trưởng thực & PMI Việt Nam",
+              "factor_score": 1.3,
+              "source_value": 52.1,
+              "source_unit": "điểm",
+              "freshness_status": "MANUAL",
+              "weight": 1.3,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "PMI mở rộng kéo nhập khẩu nguyên liệu và xuất khẩu thành phẩm qua hệ thống cảng nước sâu.",
+              "lag_market": "1 tháng",
+              "lag_earnings": "1 quý",
+              "counter_effect": "Tắc nghẽn hạ tầng kết nối cảng có thể giới hạn công suất khai thác.",
+              "invalidation": "Đơn hàng xuất khẩu mới trong khảo sát PMI suy giảm liên tục.",
+              "contribution": 0.64
+            },
+            {
+              "factor_id": "oil_brent",
+              "factor_name": "Giá Dầu thô Brent",
+              "factor_score": 1.4,
+              "source_value": 86.1,
+              "source_unit": "USD/thùng",
+              "freshness_status": "FRESH",
+              "weight": 1.1,
+              "direction": -1,
+              "channel": "margin_spread",
+              "mechanism": "Nhiên liệu dầu bunker chiếm tỷ trọng đáng kể trong chi phí vận hành đội tàu biển và vận tải bộ.",
+              "lag_market": "1–2 tuần",
+              "lag_earnings": "1 quý",
+              "counter_effect": "Phụ phí nhiên liệu (BAF) giúp chuyển một phần chi phí sang khách hàng.",
+              "invalidation": "Giá cước tăng mạnh vượt xa mức tăng chi phí nhiên liệu.",
+              "contribution": -0.58
+            },
+            {
+              "factor_id": "us_eu_demand",
+              "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
+              "factor_score": 0.5,
+              "source_value": 0.14,
+              "source_unit": "%",
+              "freshness_status": "FRESH",
+              "weight": 2.2,
+              "direction": 1,
+              "channel": "revenue_demand",
+              "mechanism": "Sức mua và chu kỳ tái tích trữ tồn kho tại Mỹ/EU quyết định sản lượng container thông qua cảng (TEU) của GMD, VSC.",
+              "lag_market": "1 tháng",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Cạnh tranh giảm phí xếp dỡ tại cụm cảng Hải Phòng có thể làm chậm tăng trưởng giá dịch vụ.",
+              "invalidation": "Kim ngạch xuất nhập khẩu Việt Nam sụt giảm so với cùng kỳ.",
+              "contribution": 0.42
+            },
+            {
+              "factor_id": "shipping_freight",
+              "factor_name": "Cước Vận tải biển (Drewry WCI)",
+              "factor_score": null,
+              "source_value": null,
+              "source_unit": "",
+              "freshness_status": "UNAVAILABLE",
+              "weight": 2.8,
+              "direction": 1,
+              "channel": "margin_spread",
+              "contribution": null,
+              "mechanism": "Giá cước container (WCI) và giá thuê tàu định hạn tăng trực tiếp nâng doanh thu và biên lợi nhuận các hãng tàu (HAH, VOS).",
+              "lag_market": "Ngay lập tức",
+              "lag_earnings": "1–2 quý",
+              "counter_effect": "Cước biển quá cao làm tăng chi phí logistics cho chủ hàng xuất khẩu.",
+              "invalidation": "Tuyến Biển Đỏ mở lại bình thường và lượng tàu đóng mới bàn giao ồ ạt gây dư tải."
+            }
+          ]
+        },
+        {
           "id": "utilities",
           "name": "Điện/Nước",
           "tickers": [
@@ -4703,14 +4703,14 @@
             "BWE",
             "TDM"
           ],
-          "macro_score": -0.53,
+          "macro_score": -1.11,
           "weighted_coverage": 0.746,
           "coverage_pct": 74.6,
           "low_coverage": false,
           "flags": [],
           "channel_scores": {
             "revenue_demand": 1.38,
-            "margin_spread": -0.32,
+            "margin_spread": -0.89,
             "wacc_fx": -1.6,
             "valuation_flow": 0.0
           },
@@ -4719,7 +4719,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 1.5,
@@ -4752,8 +4752,8 @@
             {
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
+              "factor_score": 1.4,
+              "source_value": 86.1,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -4764,7 +4764,7 @@
               "lag_earnings": "1 quý",
               "counter_effect": "Thủy điện (REE) lại hưởng lợi gián tiếp khi giá thị trường điện cạnh tranh (CGM) tăng theo chi phí nhiệt điện.",
               "invalidation": "Cơ chế chuyển ngang giá nhiên liệu sang giá bán điện PPA được áp dụng đầy đủ.",
-              "contribution": -0.32
+              "contribution": -0.89
             },
             {
               "factor_id": "vn_policy_rate",
@@ -4795,14 +4795,14 @@
             "AST",
             "SCS"
           ],
-          "macro_score": -2.01,
+          "macro_score": -2.99,
           "weighted_coverage": 0.8519,
           "coverage_pct": 85.2,
           "low_coverage": false,
           "flags": [],
           "channel_scores": {
             "revenue_demand": 0.27,
-            "margin_spread": -0.54,
+            "margin_spread": -1.52,
             "wacc_fx": -1.74,
             "valuation_flow": 0.0
           },
@@ -4811,7 +4811,7 @@
               "factor_id": "usdvnd_pressure",
               "factor_name": "Áp lực Tỷ giá USD/VND (VCB)",
               "factor_score": 2.0,
-              "source_value": 26220.0,
+              "source_value": 26180.0,
               "source_unit": "VND",
               "freshness_status": "FRESH",
               "weight": 2.4,
@@ -4827,8 +4827,8 @@
             {
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
-              "factor_score": 0.5,
-              "source_value": 83.77,
+              "factor_score": 1.4,
+              "source_value": 86.1,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -4839,7 +4839,7 @@
               "lag_earnings": "1 quý",
               "counter_effect": "Giá vé máy bay nội địa và phụ phí nhiên liệu tăng giúp bù đắp một phần chi phí.",
               "invalidation": "Brent giảm bền vững dưới 75 USD/thùng kết hợp hệ số lấp đầy chuyến bay >85%.",
-              "contribution": -0.54
+              "contribution": -1.52
             },
             {
               "factor_id": "china_stimulus",
@@ -4897,7 +4897,7 @@
         {
           "id": "gold",
           "name": "Vàng (Quốc tế & SJC)",
-          "score": 0.73,
+          "score": 0.98,
           "coverage_pct": 93.7,
           "stance": "Trung tính / Chọn lọc",
           "signal": "neutral",
@@ -4985,7 +4985,7 @@
         "status": "Tích cực",
         "evidence": [
           "Spread 10Y-2Y: 0.14 %",
-          "Đồng: 5.416 USD/lb"
+          "Đồng: 5.374 USD/lb"
         ]
       },
       {
@@ -4996,7 +4996,7 @@
         "status": "Theo dõi",
         "evidence": [
           "CPI YoY: 3.88 %",
-          "Brent: 83.77 USD/thùng"
+          "Brent: 86.1 USD/thùng"
         ]
       },
       {
@@ -5016,8 +5016,8 @@
         "coverage": 1.0,
         "status": "Áp lực cao",
         "evidence": [
-          "USD/VND: 26220.0 VND",
-          "DXY: 105.5 điểm",
+          "USD/VND: 26180.0 VND",
+          "DXY: 105.72 điểm",
           "US10Y: 4.88 %"
         ]
       },
@@ -5035,13 +5035,13 @@
     ],
     "confirming_evidence": [
       "Tăng trưởng Việt Nam (Mở rộng: PMI: 52.1 điểm, GDP YoY: 7.4 %)",
-      "Tăng trưởng Toàn cầu (Tích cực: Spread 10Y-2Y: 0.14 %, Đồng: 5.416 USD/lb)",
-      "Áp lực Lạm phát (Theo dõi: CPI YoY: 3.88 %, Brent: 83.77 USD/thùng)",
+      "Tăng trưởng Toàn cầu (Tích cực: Spread 10Y-2Y: 0.14 %, Đồng: 5.374 USD/lb)",
+      "Áp lực Lạm phát (Theo dõi: CPI YoY: 3.88 %, Brent: 86.1 USD/thùng)",
       "Thanh khoản VND (Dồi dào / Hỗ trợ: OMO ròng: 45000.0 tỷ VND)",
       "Sức khỏe Tín dụng & Tài khóa (Tích cực: Tín dụng YTD: 12.8 %, Đầu tư công: 68.5 % KH)"
     ],
     "conflicting_evidence": [
-      "Tỷ giá & Bên ngoài (Áp lực cao: USD/VND: 26220.0 VND, DXY: 105.5 điểm, US10Y: 4.88 %)"
+      "Tỷ giá & Bên ngoài (Áp lực cao: USD/VND: 26180.0 VND, DXY: 105.72 điểm, US10Y: 4.88 %)"
     ],
     "next_watch": [
       "Theo dõi sát tỷ giá USD/VND tại VCB và hành động phát hành tín phiếu/OMO của NHNN."
@@ -5050,9 +5050,9 @@
   "commodities_cycle": [
     {
       "group": "Dầu khí (Brent)",
-      "momentum": "Đi ngang / Tích lũy",
-      "trend": "sideways",
-      "spread_structure": "Brent: 83.77 USD/thùng",
+      "momentum": "Tăng mạnh (+1.57%)",
+      "trend": "up",
+      "spread_structure": "Brent: 86.1 USD/thùng",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PVD, PVS, BSR, PLX, GAS, PVT",
       "reversal_condition": "OPEC+ nới sản lượng mạnh hoặc Brent phá vỡ vùng 70 / 95 USD/thùng."
@@ -5086,9 +5086,9 @@
     },
     {
       "group": "Nông sản / Ngô",
-      "momentum": "Tăng mạnh (+3.86%)",
+      "momentum": "Tăng mạnh (+3.69%)",
       "trend": "up",
-      "spread_structure": "Ngô CBOT: 443.75 USc/bushel",
+      "spread_structure": "Ngô CBOT: 443.0 USc/bushel",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "DBC, BAF, HAG, MML",
       "reversal_condition": "Thời tiết cực đoan tại Mỹ/Brazil làm giảm dự báo sản lượng vụ mùa."
@@ -5097,7 +5097,7 @@
       "group": "Đồng / Kim loại CN",
       "momentum": "Neo vùng cao",
       "trend": "up",
-      "spread_structure": "Đồng COMEX: 5.416 USD/lb",
+      "spread_structure": "Đồng COMEX: 5.374 USD/lb",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PC1, MSR, KSV, TV2",
       "reversal_condition": "PMI sản xuất toàn cầu/Trung Quốc rơi dưới 49 kéo dài."
@@ -5106,7 +5106,7 @@
       "group": "Vàng (COMEX)",
       "momentum": "Neo vùng cao",
       "trend": "up",
-      "spread_structure": "Vàng COMEX: 3734.2 USD/oz",
+      "spread_structure": "Vàng COMEX: 3706.3 USD/oz",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PNJ (trang sức), Kênh phòng thủ tài sản",
       "reversal_condition": "Lợi suất thực Mỹ tăng vọt hoặc căng thẳng địa chính trị hạ nhiệt rõ rệt."
@@ -5114,8 +5114,8 @@
   ],
   "market_valuation": {
     "schema_version": "market_valuation_v1.0",
-    "as_of": "2026-12-14T14:19:22+07:00",
-    "vnindex": 1660.1,
+    "as_of": "2026-12-14T17:58:10+07:00",
+    "vnindex": 1662.02,
     "pe_ttm": 10.31,
     "pb": 1.77,
     "pe_forward": null,
@@ -5218,7 +5218,7 @@
         "required_spread_pp": 3.5,
         "eps_growth_assumption_pct": 5.0,
         "target_pe": 11.235955,
-        "target_vnindex": 1899.66,
+        "target_vnindex": 1901.85,
         "upside_pct": 14.43
       },
       {
@@ -5227,7 +5227,7 @@
         "required_spread_pp": 2.5,
         "eps_growth_assumption_pct": 10.0,
         "target_pe": 12.658228,
-        "target_vnindex": 2242.03,
+        "target_vnindex": 2244.62,
         "upside_pct": 35.05
       },
       {
@@ -5236,7 +5236,7 @@
         "required_spread_pp": 1.5,
         "eps_growth_assumption_pct": 15.0,
         "target_pe": 14.492754,
-        "target_vnindex": 2683.64,
+        "target_vnindex": 2686.74,
         "upside_pct": 61.66
       }
     ],
@@ -5271,8 +5271,8 @@
       "vnindex": {
         "source": "DNSE Entrade Chart API",
         "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
-        "observed_date": "2026-12-11",
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "observed_date": "2026-12-14",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "points",
         "quality_status": "FRESH"
       },
@@ -5280,7 +5280,7 @@
         "source": "24HMoney (VN-Index P/E TTM)",
         "source_url": "https://24hmoney.vn/indices/vn-index",
         "observed_date": "2026-12-14",
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       },
@@ -5288,7 +5288,7 @@
         "source": "24HMoney (VN-Index P/B)",
         "source_url": "https://24hmoney.vn/indices/vn-index",
         "observed_date": "2026-12-14",
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       },
@@ -5296,7 +5296,7 @@
         "source": "UNAVAILABLE (No free reliable consensus source)",
         "source_url": "",
         "observed_date": null,
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "x",
         "quality_status": "MISSING"
       },
@@ -5304,7 +5304,7 @@
         "source": "UNAVAILABLE (No free reliable consensus source)",
         "source_url": "",
         "observed_date": null,
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "%",
         "quality_status": "MISSING"
       },
@@ -5312,7 +5312,7 @@
         "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
         "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
         "observed_date": "2026-12-14",
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH",
         "aggregation": "median",
@@ -5336,7 +5336,7 @@
         "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
         "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
         "observed_date": "2026-12-14",
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH",
         "aggregation": "median",
@@ -5347,7 +5347,7 @@
         "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
         "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
         "observed_date": "2026-12-14",
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH"
       },
@@ -5356,7 +5356,7 @@
         "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
         "source_url": "https://worldperatio.com/area/vietnam/",
         "observed_date": "2026-12-11",
-        "updated_at": "2026-12-14T14:19:37+07:00",
+        "updated_at": "2026-12-14T17:58:25+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       }
@@ -5371,6 +5371,26 @@
   "news": [
     {
       "news_id": "N001",
+      "title": "Giá vàng miếng SJC nằm im trong phiên đầu tuần",
+      "source": "VnEconomy",
+      "link": "https://vneconomy.vn/gia-vang-mieng-sjc-nam-im-trong-phien-dau-tuan.htm",
+      "published_at": "Mon, 14 Dec 2026 09:28:18 GMT",
+      "category": "commodity",
+      "impact": "medium",
+      "event_summary": "Giá vàng miếng SJC gần như không biến động trong phiên sáng 14/12, trong khi giá vàng nhẫn “4 số 9” diễn biến trái chiều, với mức giảm phổ biến 500 nghìn –1 triệu đồng/lượng tại một số doanh nghiệp. Đáng chú ý, chênh lệch mua, bán tại PNJ l",
+      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
+      "beneficiaries": [
+        "Thép",
+        "Dầu khí"
+      ],
+      "pressured_sectors": [
+        "Hàng không"
+      ],
+      "expected_lag": "Chưa xác định",
+      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
+    },
+    {
+      "news_id": "N002",
       "title": "Dư nợ tín dụng TP.Hồ Chí Minh tăng 15,2%, đạt gần 6 triệu tỉ đồng trong 11 tháng",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/du-no-tin-dung-tpho-chi-minh-tang-152-dat-gan-6-trieu-ti-dong-trong-11-thang.htm",
@@ -5390,7 +5410,7 @@
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N002",
+      "news_id": "N003",
       "title": "Ba ngân hàng trung ương được dự báo tăng lãi suất trong tuần này",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/ba-ngan-hang-trung-uong-duoc-du-bao-tang-lai-suat-trong-tuan-nay.htm",
@@ -5410,7 +5430,7 @@
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N003",
+      "news_id": "N004",
       "title": "Giá vàng tuần này: Xu hướng tăng của USD vẫn là trở ngại lớn nhất",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/gia-vang-tuan-nay-xu-huong-tang-cua-usd-van-la-tro-ngai-lon-nhat.htm",
@@ -5430,7 +5450,7 @@
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N004",
+      "news_id": "N005",
       "title": "Vay vốn từ thị trường trái phiếu: Các chính phủ yếu có thể khó cạnh tranh với doanh nghiệp AI",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/vay-von-tu-thi-truong-trai-phieu-cac-chinh-phu-yeu-co-the-kho-canh-tranh-voi-doanh-nghiep-ai.htm",
@@ -5447,7 +5467,7 @@
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N005",
+      "news_id": "N006",
       "title": "Ngân hàng khó mở rộng hấp thụ trái phiếu Chính phủ trong ngắn hạn",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/ngan-hang-kho-mo-rong-hap-thu-trai-phieu-chinh-phu-trong-ngan-han.htm",
@@ -5467,7 +5487,7 @@
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N006",
+      "news_id": "N007",
       "title": "Techcombank mở rộng Merchant Hub tại 5 địa phương, kết nối hộ kinh doanh với hệ sinh thái",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/techcombank-mo-rong-merchant-hub-tai-5-dia-phuong-ket-noi-ho-kinh-doanh-voi-he-sinh-thai.htm",
@@ -5484,7 +5504,7 @@
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N007",
+      "news_id": "N008",
       "title": "Vàng giảm giá tuần này vì đà tăng bền bỉ của USD",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/vang-giam-gia-tuan-nay-vi-da-tang-ben-bi-cua-usd.htm",
@@ -5504,7 +5524,7 @@
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N008",
+      "news_id": "N009",
       "title": "Standard Chartered kết nối doanh nghiệp tại Việt Nam với các cơ hội tăng trưởng xuyên biên giới",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/standard-chartered-ket-noi-doanh-nghiep-tai-viet-nam-voi-cac-co-hoi-tang-truong-xuyen-bien-gioi.htm",
@@ -5521,7 +5541,7 @@
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
-      "news_id": "N009",
+      "news_id": "N010",
       "title": "Phát hành trái phiếu doanh nghiệp ra công chúng tăng gần 12 lần trong tháng 11, ngân hàng chiếm 69%",
       "source": "VnEconomy",
       "link": "https://vneconomy.vn/phat-hanh-trai-phieu-doanh-nghiep-ra-cong-chung-tang-gan-12-lan-trong-thang-11-ngan-hang-chiem-69.htm",
@@ -5536,26 +5556,6 @@
       ],
       "pressured_sectors": [
         "Bảo hiểm"
-      ],
-      "expected_lag": "Chưa xác định",
-      "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
-    },
-    {
-      "news_id": "N010",
-      "title": "Giá vàng tiến tới hoàn tất năm giảm mạnh nhất kể từ 2013",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/gia-vang-tien-toi-hoan-tat-nam-giam-manh-nhat-ke-tu-2013.htm",
-      "published_at": "Fri, 11 Dec 2026 08:27:57 GMT",
-      "category": "commodity",
-      "impact": "medium",
-      "event_summary": "Tuy nhiên, giới phân tích cho rằng đợt bán tháo này trên thị trường vàng có thể sắp đi đến hồi kết...",
-      "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
-      "beneficiaries": [
-        "Thép",
-        "Dầu khí"
-      ],
-      "pressured_sectors": [
-        "Hàng không"
       ],
       "expected_lag": "Chưa xác định",
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
@@ -5590,7 +5590,7 @@
         "yield_spread_10y_2y"
       ],
       "error": "ReadTimeout",
-      "elapsed_ms": 15099
+      "elapsed_ms": 15151
     },
     "treasury": {
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml",
@@ -5599,7 +5599,7 @@
       "total": 3,
       "failed_series": [],
       "error": null,
-      "elapsed_ms": 172
+      "elapsed_ms": 282
     },
     "eia": {
       "url": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls",
@@ -5608,7 +5608,7 @@
       "total": 1,
       "failed_series": [],
       "error": null,
-      "elapsed_ms": 373
+      "elapsed_ms": 327
     },
     "fed_h10": {
       "url": "https://www.federalreserve.gov/datadownload/Output.aspx",
@@ -5617,13 +5617,13 @@
       "total": 1,
       "failed_series": [],
       "error": null,
-      "elapsed_ms": 110
+      "elapsed_ms": 165
     },
     "data_status": "DEGRADED",
     "degraded_reasons": [
       "fred"
     ],
-    "run_slot": "12:17 ICT",
+    "run_slot": "manual",
     "valuation_error": null,
     "rss": {
       "total_items": 91,
@@ -5637,7 +5637,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 1300
+          "elapsed_ms": 1540
         },
         {
           "source": "VnEconomy",
@@ -5646,7 +5646,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 1284
+          "elapsed_ms": 1510
         },
         {
           "source": "CafeF",
@@ -5655,7 +5655,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 1576
+          "elapsed_ms": 2237
         },
         {
           "source": "CafeF",
@@ -5664,7 +5664,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 1629
+          "elapsed_ms": 2284
         },
         {
           "source": "Vietstock",
@@ -5682,7 +5682,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 285
+          "elapsed_ms": 210
         },
         {
           "source": "Google News VN",
@@ -5691,7 +5691,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 528
+          "elapsed_ms": 423
         },
         {
           "source": "Google News VN",
@@ -5700,7 +5700,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 551
+          "elapsed_ms": 391
         },
         {
           "source": "Google News VN",
@@ -5709,7 +5709,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 533
+          "elapsed_ms": 536
         },
         {
           "source": "Google News VN",
@@ -5718,7 +5718,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 397
+          "elapsed_ms": 349
         },
         {
           "source": "Google News VN",
@@ -5727,7 +5727,7 @@
           "items": 1,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 300
+          "elapsed_ms": 239
         },
         {
           "source": "Google News Global",
@@ -5736,7 +5736,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 589
+          "elapsed_ms": 587
         },
         {
           "source": "Báo Chính phủ",
@@ -5749,7 +5749,7 @@
     },
     "ai_status": "RULE_BASED_FALLBACK",
     "ai_model": "rule_engine",
-    "ai_input_hash": "975e3faac793ceac8aa10fd00253a1bd70cff7575730b79073e2ad592872f7d6",
+    "ai_input_hash": "710e767dd238740f7a88200e078727bf5c908b1f06811750f0d24b97bb6566a9",
     "factor_coverage": {
       "valid": 13,
       "total": 18,
