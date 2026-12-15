@@ -1,6 +1,6 @@
 {
   "schema_version": "market_valuation_v1.0",
-  "as_of": "2026-12-15T09:16:00+07:00",
+  "as_of": "2026-12-15T13:58:21+07:00",
   "vnindex": 1662.02,
   "pe_ttm": 10.33,
   "pb": 1.77,
@@ -8,9 +8,9 @@
   "earnings_yield_pct": 9.680542,
   "deposit_rate_12m_pct": 5.4,
   "big4_deposit_rate_12m_pct": 5.4,
-  "government_bond_10y_pct": 4.489,
+  "government_bond_10y_pct": 4.493,
   "deposit_spread_pp": 4.280542,
-  "bond_spread_pp": 5.191542,
+  "bond_spread_pp": 5.187542,
   "pe_median_hist": 13.87,
   "pe_percentile": 1.63,
   "pe_zscore": -2.285,
@@ -65,7 +65,7 @@
       "mean": 3.6922,
       "std": 0.959,
       "percentile": 97.89,
-      "zscore": 1.563,
+      "zscore": 1.559,
       "status": "READY"
     },
     "big4_deposit_spread_3y_daily": {
@@ -92,10 +92,10 @@
   "spread_trend": {
     "deposit_spread_chg_20d_pp": null,
     "deposit_spread_chg_60d_pp": null,
-    "bond_spread_chg_20d_pp": 0.6571,
-    "bond_spread_chg_60d_pp": 1.721,
+    "bond_spread_chg_20d_pp": 0.6531,
+    "bond_spread_chg_60d_pp": 1.717,
     "interest_rate_trend": "STABLE",
-    "rate_delta_20d_pp": -0.074
+    "rate_delta_20d_pp": -0.07
   },
   "scenarios": [
     {
@@ -158,7 +158,7 @@
       "source": "DNSE Entrade Chart API",
       "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
       "observed_date": "2026-12-14",
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "points",
       "quality_status": "FRESH"
     },
@@ -166,7 +166,7 @@
       "source": "24HMoney (VN-Index P/E TTM)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
       "observed_date": "2026-12-15",
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
@@ -174,7 +174,7 @@
       "source": "24HMoney (VN-Index P/B)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
       "observed_date": "2026-12-15",
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
@@ -182,7 +182,7 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "x",
       "quality_status": "MISSING"
     },
@@ -190,7 +190,7 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "%",
       "quality_status": "MISSING"
     },
@@ -198,7 +198,7 @@
       "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
       "observed_date": "2026-12-15",
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -222,7 +222,7 @@
       "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
       "observed_date": "2026-12-15",
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -233,7 +233,7 @@
       "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
       "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
       "observed_date": "2026-12-15",
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH"
     },
@@ -242,7 +242,7 @@
       "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
       "source_url": "https://worldperatio.com/area/vietnam/",
       "observed_date": "2026-12-14",
-      "updated_at": "2026-12-15T09:16:15+07:00",
+      "updated_at": "2026-12-15T13:58:36+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     }
