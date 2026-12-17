@@ -12,7 +12,7 @@ brent,2026-12-11,83.04,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-13,83.38,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-14,84.45,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-15,82.13,USD/thùng,Yahoo Finance,FRESH
-brent,2026-12-16,83.95,USD/thùng,Yahoo Finance,FRESH
+brent,2026-12-16,85.04,USD/thùng,Yahoo Finance,FRESH
 china_hrc,2026-11-29,515.0,USD/tấn,Mysteel / TradingEconomics,MANUAL
 china_stimulus_index,2026-11-28,0.5,điểm,PBOC / Bộ Tài chính TQ,MANUAL
 coking_coal,2026-11-29,205.0,USD/tấn,TradingEconomics,MANUAL
@@ -29,7 +29,7 @@ copper,2026-12-11,5.464,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-13,5.457,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-14,5.28,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-15,5.287,USD/lb,Yahoo Finance,FRESH
-copper,2026-12-16,5.33,USD/lb,Yahoo Finance,FRESH
+copper,2026-12-16,5.361,USD/lb,Yahoo Finance,FRESH
 corn,2026-12-01,457.0,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-02,465.25,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-03,464.0,USc/bushel,Yahoo Finance,FRESH
@@ -43,7 +43,7 @@ corn,2026-12-11,444.0,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-13,444.0,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-14,444.25,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-15,442.0,USc/bushel,Yahoo Finance,FRESH
-corn,2026-12-16,441.25,USc/bushel,Yahoo Finance,FRESH
+corn,2026-12-16,439.25,USc/bushel,Yahoo Finance,FRESH
 dxy,2026-12-01,104.14,điểm,Yahoo Finance,FRESH
 dxy,2026-12-02,105.01,điểm,Yahoo Finance,FRESH
 dxy,2026-12-03,105.11,điểm,Yahoo Finance,FRESH
@@ -57,9 +57,10 @@ dxy,2026-12-11,105.51,điểm,Yahoo Finance,FRESH
 dxy,2026-12-13,105.54,điểm,Yahoo Finance,FRESH
 dxy,2026-12-14,105.94,điểm,Yahoo Finance,FRESH
 dxy,2026-12-15,105.84,điểm,Yahoo Finance,FRESH
-dxy,2026-12-16,106.26,điểm,Yahoo Finance,FRESH
+dxy,2026-12-16,106.49,điểm,Yahoo Finance,FRESH
 eia_brent_spot,2026-12-01,98.28,USD/thùng,U.S. EIA,FRESH
 eia_brent_spot,2026-12-08,101.36,USD/thùng,U.S. EIA,FRESH
+eia_brent_spot,2026-12-15,83.33,USD/thùng,U.S. EIA,FRESH
 fed_h10_broad_usd,2026-11-27,123.9881,điểm,Federal Reserve Board H.10,FRESH
 fed_h10_broad_usd,2026-12-04,124.5892,điểm,Federal Reserve Board H.10,FRESH
 fed_h10_broad_usd,2026-12-11,125.1602,điểm,Federal Reserve Board H.10,FRESH
@@ -76,7 +77,7 @@ gold,2026-12-11,3743.7,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-13,3738.2,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-14,3698.6,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-15,3706.5,USD/oz,Yahoo Finance,FRESH
-gold,2026-12-16,3665.0,USD/oz,Yahoo Finance,FRESH
+gold,2026-12-16,3682.6,USD/oz,Yahoo Finance,FRESH
 iron_ore_62,2026-11-29,104.0,USD/tấn,TradingEconomics,MANUAL
 shipping_wci,2026-11-28,3280.0,USD/FEU,Drewry WCI,MANUAL
 treasury_10y,2026-12-03,5.08,%,U.S. Treasury,FRESH
@@ -87,6 +88,7 @@ treasury_10y,2026-12-10,4.93,%,U.S. Treasury,FRESH
 treasury_10y,2026-12-11,4.88,%,U.S. Treasury,FRESH
 treasury_10y,2026-12-14,4.86,%,U.S. Treasury,FRESH
 treasury_10y,2026-12-15,4.84,%,U.S. Treasury,FRESH
+treasury_10y,2026-12-16,4.9,%,U.S. Treasury,FRESH
 treasury_2y,2026-12-03,4.86,%,U.S. Treasury,FRESH
 treasury_2y,2026-12-07,4.79,%,U.S. Treasury,FRESH
 treasury_2y,2026-12-08,4.83,%,U.S. Treasury,FRESH
@@ -95,6 +97,7 @@ treasury_2y,2026-12-10,4.78,%,U.S. Treasury,FRESH
 treasury_2y,2026-12-11,4.74,%,U.S. Treasury,FRESH
 treasury_2y,2026-12-14,4.72,%,U.S. Treasury,FRESH
 treasury_2y,2026-12-15,4.67,%,U.S. Treasury,FRESH
+treasury_2y,2026-12-16,4.71,%,U.S. Treasury,FRESH
 treasury_spread_10y_2y,2026-12-03,0.22,%,U.S. Treasury,FRESH
 treasury_spread_10y_2y,2026-12-07,0.22,%,U.S. Treasury,FRESH
 treasury_spread_10y_2y,2026-12-08,0.18,%,U.S. Treasury,FRESH
@@ -103,6 +106,7 @@ treasury_spread_10y_2y,2026-12-10,0.15,%,U.S. Treasury,FRESH
 treasury_spread_10y_2y,2026-12-11,0.14,%,U.S. Treasury,FRESH
 treasury_spread_10y_2y,2026-12-14,0.14,%,U.S. Treasury,FRESH
 treasury_spread_10y_2y,2026-12-15,0.17,%,U.S. Treasury,FRESH
+treasury_spread_10y_2y,2026-12-16,0.19,%,U.S. Treasury,FRESH
 urea_fertilizer,2026-11-29,365.0,USD/tấn,TradingEconomics,MANUAL
 us10y,2026-11-30,4.92,%,Yahoo Finance,FRESH
 us10y,2026-12-01,5.05,%,Yahoo Finance,FRESH
@@ -116,7 +120,7 @@ us10y,2026-12-10,4.93,%,Yahoo Finance,FRESH
 us10y,2026-12-11,4.88,%,Yahoo Finance,FRESH
 us10y,2026-12-14,4.86,%,Yahoo Finance,FRESH
 us10y,2026-12-15,4.84,%,Yahoo Finance,FRESH
-us10y,2026-12-16,4.87,%,Yahoo Finance,FRESH
+us10y,2026-12-16,4.89,%,Yahoo Finance,FRESH
 us_tariff_risk_index,2026-11-30,1.0,điểm,USTR / Tổng hợp Thương mại,MANUAL
 usd_vnd_buy_cash,2026-12-01,25760.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_cash,2026-12-02,25960.0,VND,Vietcombank XML,FRESH
@@ -134,6 +138,7 @@ usd_vnd_buy_cash,2026-12-13,25840.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_cash,2026-12-14,25770.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_cash,2026-12-15,25830.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_cash,2026-12-16,25850.0,VND,Vietcombank XML,FRESH
+usd_vnd_buy_cash,2026-12-17,25860.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_transfer,2026-12-01,25790.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_transfer,2026-12-02,25990.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_transfer,2026-12-03,26110.0,VND,Vietcombank XML,FRESH
@@ -150,6 +155,7 @@ usd_vnd_buy_transfer,2026-12-13,25870.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_transfer,2026-12-14,25800.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_transfer,2026-12-15,25860.0,VND,Vietcombank XML,FRESH
 usd_vnd_buy_transfer,2026-12-16,25880.0,VND,Vietcombank XML,FRESH
+usd_vnd_buy_transfer,2026-12-17,25890.0,VND,Vietcombank XML,FRESH
 usd_vnd_sell,2026-12-01,26170.0,VND,Vietcombank XML,FRESH
 usd_vnd_sell,2026-12-02,26370.0,VND,Vietcombank XML,FRESH
 usd_vnd_sell,2026-12-03,26490.0,VND,Vietcombank XML,FRESH
@@ -166,6 +172,7 @@ usd_vnd_sell,2026-12-13,26250.0,VND,Vietcombank XML,FRESH
 usd_vnd_sell,2026-12-14,26180.0,VND,Vietcombank XML,FRESH
 usd_vnd_sell,2026-12-15,26240.0,VND,Vietcombank XML,FRESH
 usd_vnd_sell,2026-12-16,26260.0,VND,Vietcombank XML,FRESH
+usd_vnd_sell,2026-12-17,26270.0,VND,Vietcombank XML,FRESH
 vn_cpi_yoy,2026-11-30,3.88,%,Tổng cục Thống kê (GSO),MANUAL
 vn_credit_growth_ytd,2026-11-25,12.8,%,Ngân hàng Nhà nước (SBV),MANUAL
 vn_gdp_yoy,2026-09-30,7.4,%,Tổng cục Thống kê (GSO),MANUAL
