@@ -1,9 +1,9 @@
 {
   "schema_version": "market_valuation_v1.0",
-  "as_of": "2026-12-17T08:33:59+07:00",
+  "as_of": "2026-12-17T12:56:52+07:00",
   "vnindex": 1657.6,
   "pe_ttm": 10.3,
-  "pb": 1.77,
+  "pb": null,
   "pe_forward": null,
   "earnings_yield_pct": 9.708738,
   "deposit_rate_12m_pct": 5.4,
@@ -11,29 +11,29 @@
   "government_bond_10y_pct": 4.501,
   "deposit_spread_pp": 4.308738,
   "bond_spread_pp": 5.207738,
-  "pe_median_hist": 13.87,
-  "pe_percentile": 0.81,
-  "pe_zscore": -2.291,
+  "pe_median_hist": 13.865,
+  "pe_percentile": 1.01,
+  "pe_zscore": -2.276,
   "pe_history_status": "READY",
   "historical_stats": {
     "pe_3y_daily": {
       "window": "3Y",
       "frequency": "daily",
       "source_note": "AriStock + 24HMoney (daily)",
-      "n_obs": 475,
+      "n_obs": 476,
       "required_obs": 250,
-      "median": 13.91,
-      "mean": 13.68,
-      "std": 1.4093,
-      "percentile": 0.63,
-      "zscore": -2.398,
+      "median": 13.905,
+      "mean": 13.6729,
+      "std": 1.4163,
+      "percentile": 0.84,
+      "zscore": -2.381,
       "status": "READY"
     },
     "pe_5y_daily": {
       "window": "5Y",
       "frequency": "daily",
       "source_note": "AriStock + 24HMoney (daily)",
-      "n_obs": 492,
+      "n_obs": 493,
       "required_obs": 750,
       "median": null,
       "mean": null,
@@ -59,26 +59,26 @@
       "window": "3Y",
       "frequency": "daily",
       "source_note": "E/P (daily) - WGB VN10Y (daily)",
-      "n_obs": 475,
+      "n_obs": 476,
       "required_obs": 250,
-      "median": 3.8557,
-      "mean": 3.6954,
-      "std": 0.9606,
+      "median": 3.8621,
+      "mean": 3.6986,
+      "std": 0.9621,
       "percentile": 98.11,
-      "zscore": 1.574,
+      "zscore": 1.569,
       "status": "READY"
     },
     "big4_deposit_spread_3y_daily": {
       "window": "3Y",
       "frequency": "daily_big4_proxy",
       "source_note": "E/P (daily) - AriStock Big4 12M",
-      "n_obs": 95,
+      "n_obs": 96,
       "required_obs": 60,
-      "median": 2.4273,
-      "mean": 2.6705,
-      "std": 1.0229,
-      "percentile": 97.89,
-      "zscore": 1.602,
+      "median": 2.4374,
+      "mean": 2.6875,
+      "std": 1.0311,
+      "percentile": 97.92,
+      "zscore": 1.572,
       "status": "READY"
     }
   },
@@ -92,8 +92,8 @@
   "spread_trend": {
     "deposit_spread_chg_20d_pp": null,
     "deposit_spread_chg_60d_pp": null,
-    "bond_spread_chg_20d_pp": 0.6212,
-    "bond_spread_chg_60d_pp": 1.7232,
+    "bond_spread_chg_20d_pp": 0.4947,
+    "bond_spread_chg_60d_pp": 1.7437,
     "interest_rate_trend": "STABLE",
     "rate_delta_20d_pp": -0.045
   },
@@ -137,7 +137,7 @@
     "status_by_metric": {
       "vnindex": "FRESH",
       "pe_ttm": "FRESH",
-      "pb": "FRESH",
+      "pb": "MISSING",
       "pe_forward": "MISSING",
       "eps_growth_pct": "MISSING",
       "deposit_rate_12m_pct": "FRESH",
@@ -147,42 +147,43 @@
     "stale_metrics": [],
     "fallback_metrics": [],
     "missing_metrics": [
+      "pb",
       "pe_forward",
       "eps_growth_pct"
     ],
     "history_rows_count": 3273,
-    "valid_pe_sessions": 493
+    "valid_pe_sessions": 494
   },
   "sources": {
     "vnindex": {
       "source": "DNSE Entrade Chart API",
       "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
       "observed_date": "2026-12-16",
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "points",
       "quality_status": "FRESH"
     },
     "pe_ttm": {
       "source": "24HMoney (VN-Index P/E TTM)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
-      "observed_date": "2026-12-16",
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "observed_date": "2026-12-17",
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     },
     "pb": {
       "source": "24HMoney (VN-Index P/B)",
       "source_url": "https://24hmoney.vn/indices/vn-index",
-      "observed_date": "2026-12-16",
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "observed_date": null,
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "x",
-      "quality_status": "FRESH"
+      "quality_status": "MISSING"
     },
     "pe_forward": {
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "x",
       "quality_status": "MISSING"
     },
@@ -190,7 +191,7 @@
       "source": "UNAVAILABLE (No free reliable consensus source)",
       "source_url": "",
       "observed_date": null,
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "%",
       "quality_status": "MISSING"
     },
@@ -198,7 +199,7 @@
       "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
       "observed_date": "2026-12-17",
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -222,7 +223,7 @@
       "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
       "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
       "observed_date": "2026-12-17",
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH",
       "aggregation": "median",
@@ -233,7 +234,7 @@
       "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
       "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
       "observed_date": "2026-12-17",
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "% p.a.",
       "quality_status": "FRESH"
     },
@@ -242,7 +243,7 @@
       "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
       "source_url": "https://worldperatio.com/area/vietnam/",
       "observed_date": "2026-12-16",
-      "updated_at": "2026-12-17T08:34:14+07:00",
+      "updated_at": "2026-12-17T12:57:07+07:00",
       "unit": "x",
       "quality_status": "FRESH"
     }
