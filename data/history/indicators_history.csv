@@ -24,7 +24,7 @@ brent,2026-12-27,87.64,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-28,88.78,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-29,86.63,USD/thùng,Yahoo Finance,FRESH
 brent,2026-12-30,85.87,USD/thùng,Yahoo Finance,FRESH
-brent,2026-12-31,87.27,USD/thùng,Yahoo Finance,FRESH
+brent,2026-12-31,88.89,USD/thùng,Yahoo Finance,FRESH
 china_hrc,2026-11-29,515.0,USD/tấn,Mysteel / TradingEconomics,MANUAL
 china_stimulus_index,2026-11-28,0.5,điểm,PBOC / Bộ Tài chính TQ,MANUAL
 coking_coal,2026-11-29,205.0,USD/tấn,TradingEconomics,MANUAL
@@ -53,7 +53,7 @@ copper,2026-12-27,5.491,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-28,5.464,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-29,5.449,USD/lb,Yahoo Finance,FRESH
 copper,2026-12-30,5.488,USD/lb,Yahoo Finance,FRESH
-copper,2026-12-31,6.423,USD/lb,Yahoo Finance,FRESH
+copper,2026-12-31,6.124,USD/lb,Yahoo Finance,FRESH
 corn,2026-12-01,457.0,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-02,465.25,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-03,464.0,USc/bushel,Yahoo Finance,FRESH
@@ -79,7 +79,7 @@ corn,2026-12-27,440.5,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-28,439.75,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-29,445.0,USc/bushel,Yahoo Finance,FRESH
 corn,2026-12-30,442.75,USc/bushel,Yahoo Finance,FRESH
-corn,2026-12-31,445.25,USc/bushel,Yahoo Finance,FRESH
+corn,2026-12-31,444.0,USc/bushel,Yahoo Finance,FRESH
 dxy,2026-12-01,104.14,điểm,Yahoo Finance,FRESH
 dxy,2026-12-02,105.01,điểm,Yahoo Finance,FRESH
 dxy,2026-12-03,105.11,điểm,Yahoo Finance,FRESH
@@ -105,7 +105,7 @@ dxy,2026-12-27,106.14,điểm,Yahoo Finance,FRESH
 dxy,2026-12-28,106.39,điểm,Yahoo Finance,FRESH
 dxy,2026-12-29,106.82,điểm,Yahoo Finance,FRESH
 dxy,2026-12-30,106.97,điểm,Yahoo Finance,FRESH
-dxy,2026-12-31,107.03,điểm,Yahoo Finance,FRESH
+dxy,2026-12-31,106.97,điểm,Yahoo Finance,FRESH
 eia_brent_spot,2026-12-01,98.28,USD/thùng,U.S. EIA,FRESH
 eia_brent_spot,2026-12-08,101.36,USD/thùng,U.S. EIA,FRESH
 eia_brent_spot,2026-12-15,83.33,USD/thùng,U.S. EIA,STALE
@@ -139,7 +139,7 @@ gold,2026-12-27,3635.2,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-28,3616.0,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-29,3557.2,USD/oz,Yahoo Finance,FRESH
 gold,2026-12-30,3521.6,USD/oz,Yahoo Finance,FRESH
-gold,2026-12-31,3588.0,USD/oz,Yahoo Finance,FRESH
+gold,2026-12-31,3575.3,USD/oz,Yahoo Finance,FRESH
 iron_ore_62,2026-11-29,104.0,USD/tấn,TradingEconomics,MANUAL
 shipping_wci,2026-11-28,3280.0,USD/FEU,Drewry WCI,MANUAL
 treasury_10y,2026-12-03,5.08,%,U.S. Treasury,FRESH
