@@ -1,11 +1,11 @@
 {
   "schema_version": "2.5",
-  "snapshot_id": "20261230-210943-60b251",
-  "updated_at": "2026-12-30 21:09:43 ICT (UTC+7)",
-  "generated_at_iso": "2026-12-30T21:09:43+07:00",
+  "snapshot_id": "20261231-083825-459577",
+  "updated_at": "2026-12-31 08:38:25 ICT (UTC+7)",
+  "generated_at_iso": "2026-12-31T08:38:25+07:00",
   "daily_brief": [
-    "Tỷ giá & Ngoại hối: USD/VND bán ra VCB 26140.0 VND · DXY 106.9 điểm",
-    "Brent futures: 85.18 USD/thùng (-4.69% so với phiên trước).",
+    "Tỷ giá & Ngoại hối: USD/VND bán ra VCB 26140.0 VND · DXY 106.97 điểm",
+    "Brent futures: 85.87 USD/thùng (-3.92% so với phiên trước).",
     "Ma trận truyền dẫn (Rule Engine): Nhóm tích cực nhất là Bảo hiểm (+4.16), Dầu khí (+3.31), Xây dựng/Đầu tư công (+2.97); nhóm chịu áp lực là Chứng khoán (-2.51), Hàng không (-2.99).",
     "Chu kỳ kinh tế (expansion): Tăng trưởng thực (PMI/GDP) mở rộng cùng tín dụng và đầu tư công tích cực; lạm phát vẫn trong vùng kiểm soát."
   ],
@@ -22,7 +22,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -39,7 +39,7 @@
       "series_id": "vn_interbank_on",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -53,7 +53,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -69,7 +69,7 @@
       "series_id": "vn_interbank_1w",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -83,7 +83,7 @@
       "change_unit": "tỷ VND",
       "unit": "tỷ VND",
       "observation_date": "2026-12-01",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -99,7 +99,7 @@
       "series_id": "vn_omo_net",
       "observation_period": "2026-12-01",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -113,7 +113,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-25",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -130,7 +130,7 @@
       "series_id": "vn_credit_growth_ytd",
       "observation_period": "2026-11-25",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -139,12 +139,12 @@
       "pillar": "fx",
       "frequency": "daily",
       "value": 26140.0,
-      "previous_value": 26150.0,
-      "change": -10.0,
+      "previous_value": 26140.0,
+      "change": 0.0,
       "change_unit": "VND",
       "unit": "VND",
-      "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "observation_date": "2026-12-31",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -157,10 +157,10 @@
         "Bán lẻ"
       ],
       "series_id": "usd_vnd_sell",
-      "observation_period": "2026-12-30",
+      "observation_period": "2026-12-31",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -171,12 +171,12 @@
       "pillar": "fx",
       "frequency": "daily",
       "value": 25760.0,
-      "previous_value": 25770.0,
-      "change": -10.0,
+      "previous_value": 25760.0,
+      "change": 0.0,
       "change_unit": "VND",
       "unit": "VND",
-      "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "observation_date": "2026-12-31",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -187,10 +187,10 @@
         "CNTT"
       ],
       "series_id": "usd_vnd_buy_transfer",
-      "observation_period": "2026-12-30",
+      "observation_period": "2026-12-31",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -201,12 +201,12 @@
       "pillar": "fx",
       "frequency": "daily",
       "value": 25730.0,
-      "previous_value": 25740.0,
-      "change": -10.0,
+      "previous_value": 25730.0,
+      "change": 0.0,
       "change_unit": "VND",
       "unit": "VND",
-      "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "observation_date": "2026-12-31",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Vietcombank XML",
       "source_url": "https://portal.vietcombank.com.vn/Personal/TG/Pages/ty-gia.aspx",
       "freshness_status": "FRESH",
@@ -217,10 +217,10 @@
         "Hàng không"
       ],
       "series_id": "usd_vnd_buy_cash",
-      "observation_period": "2026-12-30",
+      "observation_period": "2026-12-31",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -230,13 +230,13 @@
       "name": "Chỉ số DXY (USD Index)",
       "pillar": "fx",
       "frequency": "daily",
-      "value": 106.9,
+      "value": 106.97,
       "previous_value": 106.81,
-      "change": 0.08,
+      "change": 0.15,
       "change_unit": "%",
       "unit": "điểm",
       "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
       "freshness_status": "FRESH",
@@ -251,8 +251,8 @@
       "series_id": "dxy",
       "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -269,7 +269,7 @@
       "unit": "điểm",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
@@ -301,7 +301,7 @@
       "previous_value": 125.7082,
       "change": -0.2652,
       "observation_date": "2026-12-24",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
@@ -309,8 +309,8 @@
       "series_id": "fed_h10_broad_usd",
       "observation_period": "2026-12-24",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -324,7 +324,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -341,7 +341,7 @@
       "series_id": "vn_pmi",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -355,7 +355,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-09-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -372,7 +372,7 @@
       "series_id": "vn_gdp_yoy",
       "observation_period": "2026-09-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -386,7 +386,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -403,7 +403,7 @@
       "series_id": "vn_cpi_yoy",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -417,7 +417,7 @@
       "change_unit": "đpt",
       "unit": "%",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -434,7 +434,7 @@
       "series_id": "vn_policy_refinancing",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -448,7 +448,7 @@
       "change_unit": "đpt",
       "unit": "% KH",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -465,7 +465,7 @@
       "series_id": "vn_public_inv_pct",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -479,7 +479,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -496,7 +496,7 @@
       "series_id": "vn_property_policy_index",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -504,13 +504,13 @@
       "name": "Dầu thô Brent",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 85.18,
+      "value": 85.87,
       "previous_value": 89.37,
-      "change": -4.69,
+      "change": -3.92,
       "change_unit": "%",
       "unit": "USD/thùng",
       "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/BZ=F/",
       "freshness_status": "FRESH",
@@ -525,8 +525,8 @@
       "series_id": "brent",
       "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -543,7 +543,7 @@
       "unit": "USD/thùng",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
@@ -584,7 +584,7 @@
       "observation_period": "2026-12-15",
       "published_at": null,
       "retrieved_at": "2026-12-18T21:00:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -592,13 +592,13 @@
       "name": "Vàng quốc tế (COMEX)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 3548.5,
+      "value": 3521.6,
       "previous_value": 3564.2,
-      "change": -0.44,
+      "change": -1.2,
       "change_unit": "%",
       "unit": "USD/oz",
       "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/GC=F/",
       "freshness_status": "FRESH",
@@ -610,8 +610,8 @@
       "series_id": "gold",
       "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -621,13 +621,13 @@
       "name": "Giá Đồng (COMEX)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 5.513,
+      "value": 5.488,
       "previous_value": 5.378,
-      "change": 2.51,
+      "change": 2.05,
       "change_unit": "%",
       "unit": "USD/lb",
       "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/HG=F/",
       "freshness_status": "FRESH",
@@ -640,8 +640,8 @@
       "series_id": "copper",
       "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -651,13 +651,13 @@
       "name": "Giá Ngô (CBOT)",
       "pillar": "commodity",
       "frequency": "daily",
-      "value": 446.0,
+      "value": 442.75,
       "previous_value": 445.75,
-      "change": 0.06,
+      "change": -0.67,
       "change_unit": "%",
       "unit": "USc/bushel",
       "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/ZC=F/",
       "freshness_status": "FRESH",
@@ -669,8 +669,8 @@
       "series_id": "corn",
       "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -686,7 +686,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -701,7 +701,7 @@
       "series_id": "china_hrc",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -715,7 +715,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -729,7 +729,7 @@
       "series_id": "iron_ore_62",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -743,7 +743,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -757,7 +757,7 @@
       "series_id": "coking_coal",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -771,7 +771,7 @@
       "change_unit": "%",
       "unit": "USD/tấn",
       "observation_date": "2026-11-29",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -785,7 +785,7 @@
       "series_id": "urea_fertilizer",
       "observation_period": "2026-11-29",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -799,7 +799,7 @@
       "change_unit": "%",
       "unit": "USD/FEU",
       "observation_date": "2026-11-28",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -814,7 +814,7 @@
       "series_id": "shipping_wci",
       "observation_period": "2026-11-28",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     },
     {
@@ -822,13 +822,13 @@
       "name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
       "pillar": "global",
       "frequency": "daily",
-      "value": 5.08,
+      "value": 5.06,
       "previous_value": 5.06,
-      "change": 0.4,
+      "change": 0.0,
       "change_unit": "%",
       "unit": "%",
       "observation_date": "2026-12-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "source_name": "Yahoo Finance",
       "source_url": "https://finance.yahoo.com/quote/%5ETNX/",
       "freshness_status": "FRESH",
@@ -842,8 +842,8 @@
       "series_id": "us10y",
       "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "methodology_version": "legacy:1",
       "observation_status": "FRESH",
       "fetch_status": "LIVE"
@@ -860,7 +860,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
@@ -890,7 +890,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED (St. Louis Fed)",
       "source_url": "https://fred.stlouisfed.org/series/DGS2",
@@ -917,20 +917,20 @@
       "source_name": "U.S. Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "methodology_version": "treasury_10y:1",
-      "value": 5.07,
-      "previous_value": 5.04,
-      "change": 0.03,
-      "observation_date": "2026-12-29",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "value": 5.06,
+      "previous_value": 5.07,
+      "change": -0.01,
+      "observation_date": "2026-12-30",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
       "sensitive_sectors": [],
       "series_id": "treasury_10y",
-      "observation_period": "2026-12-29",
+      "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -943,20 +943,20 @@
       "source_name": "U.S. Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "methodology_version": "treasury_2y:1",
-      "value": 4.85,
+      "value": 4.83,
       "previous_value": 4.85,
-      "change": 0.0,
-      "observation_date": "2026-12-29",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "change": -0.02,
+      "observation_date": "2026-12-30",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
       "sensitive_sectors": [],
       "series_id": "treasury_2y",
-      "observation_period": "2026-12-29",
+      "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -969,20 +969,20 @@
       "source_name": "U.S. Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "methodology_version": "treasury_spread_10y_2y:1",
-      "value": 0.22,
-      "previous_value": 0.19,
-      "change": 0.03,
-      "observation_date": "2026-12-29",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "value": 0.23,
+      "previous_value": 0.22,
+      "change": 0.01,
+      "observation_date": "2026-12-30",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "freshness_status": "FRESH",
       "fetch_status": "LIVE",
       "signal": "neutral",
       "sensitive_sectors": [],
       "series_id": "treasury_spread_10y_2y",
-      "observation_period": "2026-12-29",
+      "observation_period": "2026-12-30",
       "published_at": null,
-      "retrieved_at": "2026-12-30T21:09:43+07:00",
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "retrieved_at": "2026-12-31T08:38:25+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -997,7 +997,7 @@
       "unit": "%",
       "observation_date": null,
       "fetched_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "fetch_status": "UNAVAILABLE",
       "source_name": "FRED Derived (DGS10 - DGS2)",
       "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
@@ -1022,7 +1022,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-28",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -1039,7 +1039,7 @@
       "series_id": "china_stimulus_index",
       "observation_period": "2026-11-28",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "FRESH"
     },
     {
@@ -1053,7 +1053,7 @@
       "change_unit": "điểm",
       "unit": "điểm",
       "observation_date": "2026-11-30",
-      "fetched_at": "2026-12-30T21:09:43+07:00",
+      "fetched_at": "2026-12-31T08:38:25+07:00",
       "published_at": null,
       "fetch_status": "MANUAL",
       "methodology_version": "legacy:1",
@@ -1070,7 +1070,7 @@
       "series_id": "us_tariff_risk_index",
       "observation_period": "2026-11-30",
       "retrieved_at": null,
-      "last_attempt_at": "2026-12-30T21:09:43+07:00",
+      "last_attempt_at": "2026-12-31T08:38:25+07:00",
       "observation_status": "STALE"
     }
   ],
@@ -1174,7 +1174,7 @@
       },
       {
         "date": "2026-12-30",
-        "value": 85.18
+        "value": 85.87
       }
     ],
     "china_hrc": [
@@ -1294,7 +1294,7 @@
       },
       {
         "date": "2026-12-30",
-        "value": 5.513
+        "value": 5.488
       }
     ],
     "corn": [
@@ -1396,7 +1396,7 @@
       },
       {
         "date": "2026-12-30",
-        "value": 446.0
+        "value": 442.75
       }
     ],
     "dxy": [
@@ -1498,7 +1498,7 @@
       },
       {
         "date": "2026-12-30",
-        "value": 106.9
+        "value": 106.97
       }
     ],
     "eia_brent_spot": [
@@ -1636,7 +1636,7 @@
       },
       {
         "date": "2026-12-30",
-        "value": 3548.5
+        "value": 3521.6
       }
     ],
     "iron_ore_62": [
@@ -1719,6 +1719,10 @@
       {
         "date": "2026-12-29",
         "value": 5.07
+      },
+      {
+        "date": "2026-12-30",
+        "value": 5.06
       }
     ],
     "treasury_2y": [
@@ -1789,6 +1793,10 @@
       {
         "date": "2026-12-29",
         "value": 4.85
+      },
+      {
+        "date": "2026-12-30",
+        "value": 4.83
       }
     ],
     "treasury_spread_10y_2y": [
@@ -1859,6 +1867,10 @@
       {
         "date": "2026-12-29",
         "value": 0.22
+      },
+      {
+        "date": "2026-12-30",
+        "value": 0.23
       }
     ],
     "urea_fertilizer": [
@@ -1954,7 +1966,7 @@
       },
       {
         "date": "2026-12-30",
-        "value": 5.08
+        "value": 5.06
       }
     ],
     "us_tariff_risk_index": [
@@ -2083,6 +2095,10 @@
       {
         "date": "2026-12-30",
         "value": 25730.0
+      },
+      {
+        "date": "2026-12-31",
+        "value": 25730.0
       }
     ],
     "usd_vnd_buy_transfer": [
@@ -2204,6 +2220,10 @@
       },
       {
         "date": "2026-12-30",
+        "value": 25760.0
+      },
+      {
+        "date": "2026-12-31",
         "value": 25760.0
       }
     ],
@@ -2327,6 +2347,10 @@
       {
         "date": "2026-12-30",
         "value": 26140.0
+      },
+      {
+        "date": "2026-12-31",
+        "value": 26140.0
       }
     ],
     "vn_cpi_yoy": [
@@ -2448,7 +2472,7 @@
         "polarity_note": "+2: US10Y rất cao gây áp lực định giá; -2: US10Y thấp hỗ trợ định giá",
         "observed_score": 2.0,
         "source_indicator_id": "us10y",
-        "source_value": 5.08,
+        "source_value": 5.06,
         "source_unit": "%",
         "observation_date": "2026-12-30",
         "freshness_status": "FRESH"
@@ -2460,7 +2484,7 @@
         "polarity_note": "+2: USD rất mạnh; -2: USD suy yếu hỗ trợ dòng vốn EM",
         "observed_score": 2.0,
         "source_indicator_id": "dxy",
-        "source_value": 106.9,
+        "source_value": 106.97,
         "source_unit": "điểm",
         "observation_date": "2026-12-30",
         "freshness_status": "FRESH"
@@ -2474,7 +2498,7 @@
         "source_indicator_id": "usd_vnd_sell",
         "source_value": 26140.0,
         "source_unit": "VND",
-        "observation_date": "2026-12-30",
+        "observation_date": "2026-12-31",
         "freshness_status": "FRESH"
       },
       "us_eu_demand": {
@@ -2484,9 +2508,9 @@
         "polarity_note": "+2: Cầu toàn cầu mở rộng khỏe; -2: Rủi ro suy thoái Mỹ/EU",
         "observed_score": 0.5,
         "source_indicator_id": "treasury_spread_10y_2y",
-        "source_value": 0.22,
+        "source_value": 0.23,
         "source_unit": "%",
-        "observation_date": "2026-12-29",
+        "observation_date": "2026-12-30",
         "freshness_status": "FRESH"
       },
       "vn_growth_pmi": {
@@ -2544,7 +2568,7 @@
         "polarity_note": "+2: Dầu Brent cao (>90 USD); -2: Dầu Brent thấp (<65 USD)",
         "observed_score": 1.4,
         "source_indicator_id": "brent",
-        "source_value": 85.18,
+        "source_value": 85.87,
         "source_unit": "USD/thùng",
         "observation_date": "2026-12-30",
         "freshness_status": "FRESH"
@@ -2650,7 +2674,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 5.08,
+              "source_value": 5.06,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -2726,7 +2750,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -2743,7 +2767,7 @@
               "factor_id": "usd_index",
               "factor_name": "Chỉ số sức mạnh USD (DXY)",
               "factor_score": 2.0,
-              "source_value": 106.9,
+              "source_value": 106.97,
               "source_unit": "điểm",
               "freshness_status": "FRESH",
               "weight": 1.0,
@@ -3041,7 +3065,7 @@
               "factor_id": "us_eu_demand",
               "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
               "factor_score": 0.5,
-              "source_value": 0.22,
+              "source_value": 0.23,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 2.5,
@@ -3386,7 +3410,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.1,
@@ -3403,7 +3427,7 @@
               "factor_id": "us_eu_demand",
               "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
               "factor_score": 0.5,
-              "source_value": 0.22,
+              "source_value": 0.23,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 2.2,
@@ -3476,7 +3500,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 5.08,
+              "source_value": 5.06,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.8,
@@ -3527,7 +3551,7 @@
               "factor_id": "us_eu_demand",
               "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
               "factor_score": 0.5,
-              "source_value": 0.22,
+              "source_value": 0.23,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 2.4,
@@ -3568,7 +3592,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.4,
@@ -3788,7 +3812,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -3847,7 +3871,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 5.08,
+              "source_value": 5.06,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.6,
@@ -3973,7 +3997,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -4153,7 +4177,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 5.08,
+              "source_value": 5.06,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -4229,7 +4253,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -4246,7 +4270,7 @@
               "factor_id": "usd_index",
               "factor_name": "Chỉ số sức mạnh USD (DXY)",
               "factor_score": 2.0,
-              "source_value": 106.9,
+              "source_value": 106.97,
               "source_unit": "điểm",
               "freshness_status": "FRESH",
               "weight": 1.0,
@@ -4544,7 +4568,7 @@
               "factor_id": "us_eu_demand",
               "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
               "factor_score": 0.5,
-              "source_value": 0.22,
+              "source_value": 0.23,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 2.5,
@@ -4889,7 +4913,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.1,
@@ -4906,7 +4930,7 @@
               "factor_id": "us_eu_demand",
               "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
               "factor_score": 0.5,
-              "source_value": 0.22,
+              "source_value": 0.23,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 2.2,
@@ -4979,7 +5003,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 5.08,
+              "source_value": 5.06,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.8,
@@ -5030,7 +5054,7 @@
               "factor_id": "us_eu_demand",
               "factor_name": "Cầu Xuất khẩu Mỹ/EU (Spread 10Y-2Y & Đồng)",
               "factor_score": 0.5,
-              "source_value": 0.22,
+              "source_value": 0.23,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 2.4,
@@ -5071,7 +5095,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.4,
@@ -5291,7 +5315,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 1.2,
@@ -5350,7 +5374,7 @@
               "factor_id": "us_yield_10y",
               "factor_name": "Lợi suất TPCP Mỹ 10Y (US10Y)",
               "factor_score": 2.0,
-              "source_value": 5.08,
+              "source_value": 5.06,
               "source_unit": "%",
               "freshness_status": "FRESH",
               "weight": 1.6,
@@ -5476,7 +5500,7 @@
               "factor_id": "oil_brent",
               "factor_name": "Giá Dầu thô Brent",
               "factor_score": 1.4,
-              "source_value": 85.18,
+              "source_value": 85.87,
               "source_unit": "USD/thùng",
               "freshness_status": "FRESH",
               "weight": 3.0,
@@ -5632,8 +5656,8 @@
         "coverage": 1.0,
         "status": "Tích cực",
         "evidence": [
-          "Spread 10Y-2Y: 0.22 %",
-          "Đồng: 5.513 USD/lb"
+          "Spread 10Y-2Y: 0.23 %",
+          "Đồng: 5.488 USD/lb"
         ]
       },
       {
@@ -5644,7 +5668,7 @@
         "status": "Theo dõi",
         "evidence": [
           "CPI YoY: 3.88 %",
-          "Brent: 85.18 USD/thùng"
+          "Brent: 85.87 USD/thùng"
         ]
       },
       {
@@ -5663,8 +5687,8 @@
         "status": "Áp lực cao",
         "evidence": [
           "USD/VND: 26140.0 VND",
-          "DXY: 106.9 điểm",
-          "US10Y: 5.08 %"
+          "DXY: 106.97 điểm",
+          "US10Y: 5.06 %"
         ]
       },
       {
@@ -5681,12 +5705,12 @@
     ],
     "confirming_evidence": [
       "Tăng trưởng Việt Nam (Mở rộng: PMI: 52.1 điểm, GDP YoY: 7.4 %)",
-      "Tăng trưởng Toàn cầu (Tích cực: Spread 10Y-2Y: 0.22 %, Đồng: 5.513 USD/lb)",
-      "Áp lực Lạm phát (Theo dõi: CPI YoY: 3.88 %, Brent: 85.18 USD/thùng)",
+      "Tăng trưởng Toàn cầu (Tích cực: Spread 10Y-2Y: 0.23 %, Đồng: 5.488 USD/lb)",
+      "Áp lực Lạm phát (Theo dõi: CPI YoY: 3.88 %, Brent: 85.87 USD/thùng)",
       "Sức khỏe Tín dụng & Tài khóa (Tích cực: Tín dụng YTD: 12.8 %, Đầu tư công: 68.5 % KH)"
     ],
     "conflicting_evidence": [
-      "Tỷ giá & Bên ngoài (Áp lực cao: USD/VND: 26140.0 VND, DXY: 106.9 điểm, US10Y: 5.08 %)"
+      "Tỷ giá & Bên ngoài (Áp lực cao: USD/VND: 26140.0 VND, DXY: 106.97 điểm, US10Y: 5.06 %)"
     ],
     "next_watch": [
       "Theo dõi sát tỷ giá USD/VND tại VCB và hành động phát hành tín phiếu/OMO của NHNN."
@@ -5695,9 +5719,9 @@
   "commodities_cycle": [
     {
       "group": "Dầu khí (Brent)",
-      "momentum": "Giảm mạnh (-4.69%)",
+      "momentum": "Giảm mạnh (-3.92%)",
       "trend": "down",
-      "spread_structure": "Brent: 85.18 USD/thùng",
+      "spread_structure": "Brent: 85.87 USD/thùng",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PVD, PVS, BSR, PLX, GAS, PVT",
       "reversal_condition": "OPEC+ nới sản lượng mạnh hoặc Brent phá vỡ vùng 70 / 95 USD/thùng."
@@ -5733,16 +5757,16 @@
       "group": "Nông sản / Ngô",
       "momentum": "Đi ngang / Tích lũy",
       "trend": "sideways",
-      "spread_structure": "Ngô CBOT: 446.0 USc/bushel",
+      "spread_structure": "Ngô CBOT: 442.75 USc/bushel",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "DBC, BAF, HAG, MML",
       "reversal_condition": "Thời tiết cực đoan tại Mỹ/Brazil làm giảm dự báo sản lượng vụ mùa."
     },
     {
       "group": "Đồng / Kim loại CN",
-      "momentum": "Tăng mạnh (+2.51%)",
+      "momentum": "Tăng mạnh (+2.05%)",
       "trend": "up",
-      "spread_structure": "Đồng COMEX: 5.513 USD/lb",
+      "spread_structure": "Đồng COMEX: 5.488 USD/lb",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PC1, MSR, KSV, TV2",
       "reversal_condition": "PMI sản xuất toàn cầu/Trung Quốc rơi dưới 49 kéo dài."
@@ -5751,7 +5775,7 @@
       "group": "Vàng (COMEX)",
       "momentum": "Neo vùng cao",
       "trend": "up",
-      "spread_structure": "Vàng COMEX: 3548.5 USD/oz",
+      "spread_structure": "Vàng COMEX: 3521.6 USD/oz",
       "confidence_label": "PRICE_TREND_ONLY",
       "sensitive_stocks": "PNJ (trang sức), Kênh phòng thủ tài sản",
       "reversal_condition": "Lợi suất thực Mỹ tăng vọt hoặc căng thẳng địa chính trị hạ nhiệt rõ rệt."
@@ -5759,20 +5783,20 @@
   ],
   "market_valuation": {
     "schema_version": "market_valuation_v1.0",
-    "as_of": "2026-12-30T21:09:43+07:00",
+    "as_of": "2026-12-31T08:38:25+07:00",
     "vnindex": 1574.46,
-    "pe_ttm": 9.79,
+    "pe_ttm": 9.81,
     "pb": 1.66,
     "pe_forward": null,
-    "earnings_yield_pct": 10.214505,
+    "earnings_yield_pct": 10.19368,
     "deposit_rate_12m_pct": 5.4,
     "big4_deposit_rate_12m_pct": 5.4,
-    "government_bond_10y_pct": 4.471,
-    "deposit_spread_pp": 4.814505,
-    "bond_spread_pp": 5.743505,
+    "government_bond_10y_pct": 4.47,
+    "deposit_spread_pp": 4.79368,
+    "bond_spread_pp": 5.72368,
     "pe_median_hist": 13.83,
     "pe_percentile": 1.19,
-    "pe_zscore": -2.462,
+    "pe_zscore": -2.449,
     "pe_history_status": "READY",
     "historical_stats": {
       "pe_3y_daily": {
@@ -5783,9 +5807,9 @@
         "required_obs": 250,
         "median": 13.875,
         "mean": 13.602,
-        "std": 1.5001,
+        "std": 1.5,
         "percentile": 1.04,
-        "zscore": -2.541,
+        "zscore": -2.528,
         "status": "READY"
       },
       "pe_5y_daily": {
@@ -5811,7 +5835,7 @@
         "mean": 13.727,
         "std": 1.5606,
         "percentile": 0.0,
-        "zscore": -2.523,
+        "zscore": -2.51,
         "status": "READY"
       },
       "bond_spread_3y_daily": {
@@ -5823,8 +5847,8 @@
         "median": 3.8769,
         "mean": 3.7206,
         "std": 0.9837,
-        "percentile": 99.79,
-        "zscore": 2.056,
+        "percentile": 99.58,
+        "zscore": 2.036,
         "status": "READY"
       },
       "big4_deposit_spread_3y_daily": {
@@ -5834,10 +5858,10 @@
         "n_obs": 105,
         "required_obs": 60,
         "median": 2.6189,
-        "mean": 2.8593,
-        "std": 1.1361,
-        "percentile": 98.1,
-        "zscore": 1.721,
+        "mean": 2.8591,
+        "std": 1.1358,
+        "percentile": 96.19,
+        "zscore": 1.703,
         "status": "READY"
       }
     },
@@ -5851,8 +5875,8 @@
     "spread_trend": {
       "deposit_spread_chg_20d_pp": null,
       "deposit_spread_chg_60d_pp": null,
-      "bond_spread_chg_20d_pp": 0.7968,
-      "bond_spread_chg_60d_pp": 2.1096,
+      "bond_spread_chg_20d_pp": 0.777,
+      "bond_spread_chg_60d_pp": 2.0898,
       "interest_rate_trend": "STABLE",
       "rate_delta_20d_pp": 0.0
     },
@@ -5863,8 +5887,8 @@
         "required_spread_pp": 3.5,
         "eps_growth_assumption_pct": 5.0,
         "target_pe": 11.235955,
-        "target_vnindex": 1897.35,
-        "upside_pct": 20.51
+        "target_vnindex": 1893.49,
+        "upside_pct": 20.26
       },
       {
         "name": "Base (Spread 2.5pp, EPS +10%)",
@@ -5872,8 +5896,8 @@
         "required_spread_pp": 2.5,
         "eps_growth_assumption_pct": 10.0,
         "target_pe": 12.658228,
-        "target_vnindex": 2239.31,
-        "upside_pct": 42.23
+        "target_vnindex": 2234.75,
+        "upside_pct": 41.94
       },
       {
         "name": "Constructive (Spread 1.5pp, EPS +15%)",
@@ -5881,8 +5905,8 @@
         "required_spread_pp": 1.5,
         "eps_growth_assumption_pct": 15.0,
         "target_pe": 14.492754,
-        "target_vnindex": 2680.39,
-        "upside_pct": 70.24
+        "target_vnindex": 2674.92,
+        "upside_pct": 69.89
       }
     ],
     "data_quality": {
@@ -5909,7 +5933,7 @@
         "pe_forward",
         "eps_growth_pct"
       ],
-      "history_rows_count": 3286,
+      "history_rows_count": 3287,
       "valid_pe_sessions": 503
     },
     "sources": {
@@ -5917,7 +5941,7 @@
         "source": "DNSE Entrade Chart API",
         "source_url": "https://services.entrade.com.vn/chart-api/v2/ohlcs/index",
         "observed_date": "2026-12-30",
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "points",
         "quality_status": "FRESH"
       },
@@ -5925,7 +5949,7 @@
         "source": "24HMoney (VN-Index P/E TTM)",
         "source_url": "https://24hmoney.vn/indices/vn-index",
         "observed_date": "2026-12-30",
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       },
@@ -5933,7 +5957,7 @@
         "source": "24HMoney (VN-Index P/B)",
         "source_url": "https://24hmoney.vn/indices/vn-index",
         "observed_date": "2026-12-30",
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       },
@@ -5941,7 +5965,7 @@
         "source": "UNAVAILABLE (No free reliable consensus source)",
         "source_url": "",
         "observed_date": null,
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "x",
         "quality_status": "MISSING"
       },
@@ -5949,15 +5973,15 @@
         "source": "UNAVAILABLE (No free reliable consensus source)",
         "source_url": "",
         "observed_date": null,
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "%",
         "quality_status": "MISSING"
       },
       "deposit_rate_12m_pct": {
         "source": "CafeF HTML Table (10 NH, tại quầy, cuối kỳ — Median)",
         "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
-        "observed_date": "2026-12-30",
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "observed_date": "2026-12-31",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH",
         "aggregation": "median",
@@ -5980,8 +6004,8 @@
       "big4_deposit_rate_12m_pct": {
         "source": "CafeF HTML Table (Big4: VCB/BID/CTG/Agribank — Median)",
         "source_url": "https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn",
-        "observed_date": "2026-12-30",
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "observed_date": "2026-12-31",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH",
         "aggregation": "median",
@@ -5991,17 +6015,17 @@
       "government_bond_10y_pct": {
         "source": "WorldGovernmentBonds (Vietnam 10Y G-Bond)",
         "source_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
-        "observed_date": "2026-12-30",
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "observed_date": "2026-12-31",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "% p.a.",
         "quality_status": "FRESH"
       },
       "pe_reference_worldperatio": {
-        "value": 10.88,
+        "value": 10.81,
         "source": "WorldPERatio (Reference Only — NOT used in pe_ttm/spreads)",
         "source_url": "https://worldperatio.com/area/vietnam/",
-        "observed_date": "2026-12-29",
-        "updated_at": "2026-12-30T21:09:58+07:00",
+        "observed_date": "2026-12-30",
+        "updated_at": "2026-12-31T08:38:41+07:00",
         "unit": "x",
         "quality_status": "FRESH"
       }
@@ -6016,93 +6040,81 @@
   "news": [
     {
       "news_id": "N001",
-      "title": "Triển khai cơ chế hỗ trợ doanh nghiệp vay vốn dựa trên tài sản trí tuệ và lãi suất",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/trien-khai-co-che-ho-tro-doanh-nghiep-vay-von-dua-tren-tai-san-tri-tue-va-lai-suat.htm",
-      "published_at": "Wed, 30 Dec 2026 09:05:18 GMT",
-      "category": "monetary",
+      "title": "Hộ kinh doanh có doanh thu dưới 10 tỷ đồng: Cách nhận giảm 30% thuế năm 2026",
+      "source": "CafeF",
+      "link": "https://cafef.vn/ho-kinh-doanh-co-doanh-thu-duoi-10-ty-dong-cach-nhan-giam-30-thue-nam-2026-188261231072711158.chn",
+      "published_at": "Thu, 31 Dec 26 08:29:00 +0700",
+      "category": "policy",
       "impact": "medium",
-      "event_summary": "Lần đầu tiên tại Việt Nam, các giải pháp tài chính được triển khai nhằm giúp doanh nghiệp tiếp cận vốn đổi mới công nghệ, mở rộng sản xuất, kinh doanh và khai thác giá trị tài sản trí tuệ thông qua hỗ trợ lãi suất vay và thí điểm cho vay dự",
+      "event_summary": "Hộ kinh doanh có doanh thu năm 2026 không quá 10 tỷ đồng được giảm 30% thuế thu nhập cá nhân khi kê khai số thuế được giảm, vượt ngưỡng này thì phải nộp lại.",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Ngân hàng",
-        "Chứng khoán"
+        "Ngân hàng"
       ],
-      "pressured_sectors": [
-        "Bảo hiểm"
-      ],
+      "pressured_sectors": [],
       "expected_lag": "Chưa xác định",
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N002",
-      "title": "Giá mua, bán vàng miếng SJC sụt 3 triệu đồng/lượng trong 3 phiên",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/gia-mua-ban-vang-mieng-sjc-sut-3-trieu-dongluong-trong-3-phien.htm",
-      "published_at": "Wed, 30 Dec 2026 08:37:57 GMT",
-      "category": "commodity",
+      "title": "Cục Quản lý xuất nhập cảnh giải đáp về thị thực điện tử",
+      "source": "CafeF",
+      "link": "https://cafef.vn/cuc-quan-ly-xuat-nhap-canh-giai-dap-ve-thi-thuc-dien-tu-188261231071743062.chn",
+      "published_at": "Thu, 31 Dec 26 08:04:00 +0700",
+      "category": "policy",
       "impact": "medium",
-      "event_summary": "Trong phiên 30/12, giá mua, bán vàng miếng SJC giảm phổ biến 2 triệu đồng/lượng mỗi chiều. Nhịp hạ giá ngay đầu phiên đã nâng tổng mức giảm giá vàng miếng SJC trong tuần (28-30/12) lên 3 triệu đồng/lượng...",
+      "event_summary": "Đại diện Đại sứ quán Pháp phản ánh tình trạng một số công dân nước này đăng ký thị thực điện tử (e-visa) thời hạn 3 tháng để nhập cảnh Việt Nam. Tuy nhiên, sau khi làm thủ tục qua sân bay, thị thực 3 tháng không được kích hoạt mà hệ thống l",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Thép",
-        "Dầu khí"
+        "Ngân hàng"
       ],
-      "pressured_sectors": [
-        "Hàng không"
-      ],
+      "pressured_sectors": [],
       "expected_lag": "Chưa xác định",
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N003",
-      "title": "Công ty Kiều hối Vietcombank nhận giải Sao Vàng đất Việt và hai giải thưởng quốc tế, khẳng định vị thế hàng đầu về kiều hối",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/cong-ty-kieu-hoi-vietcombank-nhan-giai-sao-vang-dat-viet-va-hai-giai-thuong-quoc-te-khang-dinh-vi-the-hang-dau-ve-kieu-hoi.htm",
-      "published_at": "Wed, 30 Dec 2026 08:00:00 GMT",
-      "category": "commodity",
+      "title": "Từ 1/1/2027, thay đổi quan trọng về thuế VAT tại Việt Nam, người dân cần biết",
+      "source": "CafeF",
+      "link": "https://cafef.vn/tu-1-1-2027-thay-doi-quan-trong-ve-thue-vat-tai-viet-nam-nguoi-dan-can-biet-188261231071350258.chn",
+      "published_at": "Thu, 31 Dec 26 07:13:00 +0700",
+      "category": "policy",
       "impact": "medium",
-      "event_summary": "Công ty Kiều hối Vietcombank được vinh danh trong Top 200 Giải thưởng Sao Vàng đất Việt 2026 và nhận hai giải thưởng của tạp chí Global Brands Magazine (Anh). Các giải thưởng ghi nhận vị thế của công ty trong nhóm đơn vị có doanh số chi trả",
+      "event_summary": "Từ ngày 1/1/2027, thuế giá trị gia tăng (VAT) đối với hàng hóa, dịch vụ đang được giảm 2% sẽ có thay đổi.",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Thép",
-        "Dầu khí"
+        "Ngân hàng"
       ],
-      "pressured_sectors": [
-        "Hàng không"
-      ],
+      "pressured_sectors": [],
       "expected_lag": "Chưa xác định",
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N004",
-      "title": "Bộ Công an, Bộ Tài chính và Ngân hàng Nhà nước ký kết quy chế phối hợp quản lý thị trường tài sản mã hóa",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/bo-cong-an-bo-tai-chinh-va-ngan-hang-nha-nuoc-ky-ket-quy-che-phoi-hop-quan-ly-thi-truong-tai-san-ma-hoa.htm",
-      "published_at": "Wed, 30 Dec 2026 07:31:05 GMT",
-      "category": "monetary",
+      "title": "Phường rộng gấp 73 lần tiêu chuẩn, nơi tỷ phú Phạm Nhật Vượng xây công trình lớn nhất Đông Nam Á, quy mô dân số hơn 53.000 người",
+      "source": "CafeF",
+      "link": "https://cafef.vn/phuong-rong-gap-73-lan-tieu-chuan-noi-ty-phu-pham-nhat-vuong-xay-cong-trinh-lon-nhat-dong-nam-a-quy-mo-dan-so-hon-53000-nguoi-188261230174530407.chn",
+      "published_at": "Thu, 31 Dec 26 07:00:00 +0700",
+      "category": "policy",
       "impact": "medium",
-      "event_summary": "Lễ ký kết Quy chế phối hợp giữa Bộ Tài chính, Bộ Công an, Ngân hàng Nhà nước Việt Nam trong công tác quản lý nhà nước đối với việc triển khai thí điểm thị trường tài sản mã hóa.",
+      "event_summary": "Phường này có diện tích tự nhiên hơn 400km2, quy mô dân số hơn 53.000 người.",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Ngân hàng",
-        "Chứng khoán"
+        "Ngân hàng"
       ],
-      "pressured_sectors": [
-        "Bảo hiểm"
-      ],
+      "pressured_sectors": [],
       "expected_lag": "Chưa xác định",
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N005",
-      "title": "Năm 2027, bạn sẽ tiết kiệm được nhiều hơn hay quản lý dòng tiền hiệu quả hơn?",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/nam-2027-ban-se-tiet-kiem-duoc-nhieu-hon-hay-quan-ly-dong-tien-hieu-qua-hon.htm",
-      "published_at": "Wed, 30 Dec 2026 06:02:46 GMT",
+      "title": "Hà Nội: Diện mạo cầu vượt Phạm Tu nối dài, các tuyến đường nhánh chuẩn bị thảm nhựa",
+      "source": "CafeF",
+      "link": "https://cafef.vn/ha-noi-dien-mao-cau-vuot-pham-tu-noi-dai-cac-tuyen-duong-nhanh-chuan-bi-tham-nhua-188261230173600136.chn",
+      "published_at": "Wed, 30 Dec 26 18:35:00 +0700",
       "category": "policy",
       "impact": "medium",
-      "event_summary": "Theo ACSS 2026, 89% người Việt được khảo sát dành trên 10% thu nhập hằng tháng để tiết kiệm. Kế hoạch tài chính năm 2027 mở ra cơ hội tổ chức lại nguồn tiền đã tích lũy, với những lựa chọn linh hoạt trong cách sử dụng tiền lãi từ Tiền gửi L",
+      "event_summary": "Sau nhiều năm gián đoạn, dự án nút giao Phạm Tu - đường 70 - Phúc La đang bước vào giai đoạn thi công cao điểm. Các nhịp cầu vượt đã khớp nối với đường dẫn phía Phạm Tu, nhiều hạng mục tại đảo vòng xuyến và các tuyến đường nhánh đang được l",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
         "Ngân hàng"
@@ -6113,13 +6125,13 @@
     },
     {
       "news_id": "N006",
-      "title": "Chứng chỉ Tiền Gửi Bảo Lộc của Techcombank: Lợi suất hấp dẫn, linh hoạt sử dụng vốn",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/chung-chi-tien-gui-bao-loc-cua-techcombank-loi-suat-hap-dan-linh-hoat-su-dung-von.htm",
-      "published_at": "Wed, 30 Dec 2026 03:49:26 GMT",
+      "title": "Ngoài xuất khẩu, Việt Nam ghi nhận thêm một chỉ tiêu kinh tế lập kỷ lục chưa từng có trong lịch sử, lần đầu vượt mốc 3 triệu tỷ đồng",
+      "source": "CafeF",
+      "link": "https://cafef.vn/ngoai-xuat-khau-viet-nam-ghi-nhan-them-mot-chi-tieu-kinh-te-lap-ky-luc-chua-tung-co-trong-lich-su-lan-dau-vuot-moc-3-trieu-ty-dong-188261229224141528.chn",
+      "published_at": "Wed, 30 Dec 26 15:53:00 +0700",
       "category": "policy",
       "impact": "medium",
-      "event_summary": "Với mức lợi suất hấp dẫn, Chứng chỉ tiền gửi Bảo Lộc của Techcombank không chỉ mang đến cơ hội tối ưu lợi nhuận từ nguồn tiền nhàn rỗi mà còn giúp khách hàng chủ động quản trị dòng tiền nhờ khả năng thanh khoản linh hoạt và trải nghiệm quản",
+      "event_summary": "Trong bối cảnh thế giới diễn biến nhanh, phức tạp, khó lường, đặc biệt là cú sốc nguồn cung năng lượng do xung đột tại Trung Đông, ngành Tài chính đã đạt được những kết quả quan trọng, khá toàn diện.",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
         "Ngân hàng"
@@ -6130,53 +6142,47 @@
     },
     {
       "news_id": "N007",
-      "title": "Chỉ còn 2 ngày để nhận cơ hội trúng giải Đặc biệt 10 lượng vàng SJC tại Vikki Digital Bank",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/chi-con-2-ngay-de-nhan-co-hoi-trung-giai-dac-biet-10-luong-vang-sjc-tai-vikki-digital-bank.htm",
-      "published_at": "Wed, 30 Dec 2026 03:48:51 GMT",
-      "category": "commodity",
+      "title": "Sắp hết thời hạn đăng ký người phụ thuộc, người nộp thuế cần lưu ý gì?",
+      "source": "CafeF",
+      "link": "https://cafef.vn/sap-het-thoi-han-dang-ky-nguoi-phu-thuoc-nguoi-nop-thue-can-luu-y-gi-188261230154334014.chn",
+      "published_at": "Wed, 30 Dec 26 15:43:00 +0700",
+      "category": "policy",
       "impact": "medium",
-      "event_summary": "Chỉ còn 2 ngày trước khi chương trình “TIẾT KIỆM Vikki - Trúng VÀNG Nguyên Ký” chính thức khép lại. Bên cạnh cơ hội sở hữu giải Đặc biệt 10 lượng vàng SJC 999.9, khách hàng còn có cơ hội nhận ngay e-voucher trị giá đến 10 triệu đồng khi gửi",
+      "event_summary": "Để được giảm trừ gia cảnh cho mỗi người phụ thuộc khi tính thuế thu nhập cá nhân năm 2026, người nộp thuế phải hoàn tất đăng ký và nộp hồ sơ trước ngày 31/12/2026.",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Thép",
-        "Dầu khí"
+        "Ngân hàng"
       ],
-      "pressured_sectors": [
-        "Hàng không"
-      ],
+      "pressured_sectors": [],
       "expected_lag": "Chưa xác định",
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N008",
-      "title": "Giá vàng tiếp tục trượt dốc, USD không ngừng tăng",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/gia-vang-tiep-tuc-truot-doc-usd-khong-ngung-tang.htm",
-      "published_at": "Wed, 30 Dec 2026 00:49:38 GMT",
-      "category": "fx",
+      "title": "Thiếu tướng Công an thông tin việc gỡ lệnh tạm hoãn xuất cảnh",
+      "source": "CafeF",
+      "link": "https://cafef.vn/thieu-tuong-cong-an-thong-tin-viec-go-lenh-tam-hoan-xuat-canh-188261230135741671.chn",
+      "published_at": "Wed, 30 Dec 26 15:30:00 +0700",
+      "category": "policy",
       "impact": "medium",
-      "event_summary": "Trong lúc chờ Cục Dự trữ Liên bang Mỹ (Fed) công bố biên bản cuộc họp tháng 12, quỹ vàng khổng lồ SPDR Gold Trust có động thái bán ròng...",
+      "event_summary": "Thiếu tướng Nguyễn Bá Tuấn - Cục phó Cục Quản lý Xuất nhập cảnh, Bộ Công an - cho biết ngay sau khi Nghị quyết 51 có hiệu lực từ ngày 25/12, cơ quan thuế đã thực hiện gỡ hơn 250.000 trường hợp tạm hoãn xuất cảnh. Hiện còn khoảng hơn 90.000 ",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
-        "Xuất khẩu Dệt may/Thủy sản"
-      ],
-      "pressured_sectors": [
-        "Hàng không",
         "Ngân hàng"
       ],
+      "pressured_sectors": [],
       "expected_lag": "Chưa xác định",
       "watch_confirmation": "Theo dõi diễn biến thực tế và bài viết gốc."
     },
     {
       "news_id": "N009",
-      "title": "Tự chủ công nghệ: Gỡ vướng cơ chế, mở rộng không gian cho doanh nghiệp",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/tu-chu-cong-nghe-go-vuong-co-che-mo-rong-khong-gian-cho-doanh-nghiep.htm",
-      "published_at": "Wed, 30 Dec 2026 08:33:37 GMT",
+      "title": "Tập đoàn Tân Á Đại Thành đề xuất nghiên cứu dự án lấn biển 700 ha, vốn hơn 105.000 tỷ đồng tại Phú Quốc",
+      "source": "CafeF",
+      "link": "https://cafef.vn/tap-doan-tan-a-dai-thanh-de-xuat-nghien-cuu-du-an-lan-bien-700-ha-von-hon-105000-ty-dong-tai-phu-quoc-188261230134244655.chn",
+      "published_at": "Wed, 30 Dec 26 15:00:00 +0700",
       "category": "policy",
       "impact": "medium",
-      "event_summary": "Nâng cao năng lực tự chủ công nghệ và thúc đẩy liên kết công tư đang đứng trước nhiều câu hỏi thực tiễn, từ khâu nghiên cứu đến thương mại hóa. Trong phiên thảo luận tại hội thảo khoa học do Ban Chính sách Chiến lược Trung ương phối hợp với",
+      "event_summary": "Tập đoàn Tân Á Đại Thành – Meyland đề xuất nghiên cứu dự án lấn biển quy mô khoảng 700 ha, tổng vốn đầu tư dự kiến hơn 105.000 tỷ đồng tại Phú Quốc (An Giang), hướng tới phát triển khu phức hợp đô thị, du lịch, nghỉ dưỡng và thương mại, dịc",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
         "Ngân hàng"
@@ -6187,13 +6193,13 @@
     },
     {
       "news_id": "N010",
-      "title": "Mặt trận Tổ quốc Việt Nam xác định 6 nhiệm vụ trọng tâm trong năm 2027",
-      "source": "VnEconomy",
-      "link": "https://vneconomy.vn/mat-tran-to-quoc-viet-nam-xac-dinh-6-nhiem-vu-trong-tam-trong-nam-2027.htm",
-      "published_at": "Wed, 30 Dec 2026 08:22:56 GMT",
+      "title": "Cơ quan Thuế gửi thông báo quan trọng đến cá nhân, hộ kinh doanh",
+      "source": "CafeF",
+      "link": "https://cafef.vn/co-quan-thue-gui-thong-bao-quan-trong-den-ca-nhan-ho-kinh-doanh-188261230134106698.chn",
+      "published_at": "Wed, 30 Dec 26 14:40:00 +0700",
       "category": "policy",
       "impact": "medium",
-      "event_summary": "Năm 2027, Mặt trận Tổ quốc Việt Nam tập trung triển khai 6 nhóm nhiệm vụ trọng tâm; trong đó chú trọng kiện toàn tổ chức bộ máy, nâng cao hiệu quả giám sát, phản biện xã hội, đổi mới các phong trào thi đua và đẩy mạnh chuyển đổi số, hướng m",
+      "event_summary": "Trong 3 tháng đầu năm 2027, hộ kinh doanh, cá nhân kinh doanh cần lưu ý nhiều thời hạn liên quan đến việc kê khai thuế theo tháng, thông báo doanh thu năm 2026 và quyết toán thuế thu nhập cá nhân.",
       "transmission_mechanism": "Cập nhật tự động theo chế độ Rule-Based Fallback (chưa qua diễn giải AI).",
       "beneficiaries": [
         "Ngân hàng"
@@ -6232,7 +6238,7 @@
         "yield_spread_10y_2y"
       ],
       "error": "ReadTimeout",
-      "elapsed_ms": 15035
+      "elapsed_ms": 15179
     },
     "treasury": {
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml",
@@ -6241,7 +6247,7 @@
       "total": 3,
       "failed_series": [],
       "error": null,
-      "elapsed_ms": 76
+      "elapsed_ms": 357
     },
     "eia": {
       "url": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls",
@@ -6252,7 +6258,7 @@
         "eia_brent_spot"
       ],
       "error": "HTTP 403",
-      "elapsed_ms": 52
+      "elapsed_ms": 155
     },
     "fed_h10": {
       "url": "https://www.federalreserve.gov/datadownload/Output.aspx",
@@ -6261,7 +6267,7 @@
       "total": 1,
       "failed_series": [],
       "error": null,
-      "elapsed_ms": 84
+      "elapsed_ms": 184
     },
     "data_status": "DEGRADED",
     "degraded_reasons": [
@@ -6270,30 +6276,30 @@
       "indicator:eia_brent_spot",
       "rss"
     ],
-    "run_slot": "20:17 ICT",
+    "run_slot": "07:37 ICT",
     "valuation_error": null,
     "rss": {
-      "total_items": 66,
+      "total_items": 71,
       "sources_ok": 10,
       "sources_total": 12,
       "feeds": [
         {
           "source": "VnEconomy",
           "url": "https://vneconomy.vn/tai-chinh.rss",
-          "http_status": 200,
-          "items": 10,
-          "status": "OK",
-          "error": null,
-          "elapsed_ms": 1227
+          "http_status": null,
+          "items": 0,
+          "status": "ERROR",
+          "error": "ReadTimeout",
+          "elapsed_ms": 3224
         },
         {
           "source": "VnEconomy",
           "url": "https://vneconomy.vn/tieu-diem.rss",
-          "http_status": 200,
-          "items": 10,
-          "status": "OK",
-          "error": null,
-          "elapsed_ms": 1207
+          "http_status": null,
+          "items": 0,
+          "status": "ERROR",
+          "error": "ReadTimeout",
+          "elapsed_ms": 3221
         },
         {
           "source": "CafeF",
@@ -6302,25 +6308,25 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 4914
+          "elapsed_ms": 1033
         },
         {
           "source": "CafeF",
           "url": "https://cafef.vn/tai-chinh-ngan-hang.rss",
-          "http_status": null,
-          "items": 0,
-          "status": "ERROR",
-          "error": "ReadTimeout",
-          "elapsed_ms": 3259
+          "http_status": 200,
+          "items": 10,
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1049
         },
         {
           "source": "Vietstock",
           "url": "https://vietstock.vn/761/kinh-te/vi-mo.rss",
-          "http_status": null,
-          "items": 0,
-          "status": "ERROR",
-          "error": "ReadTimeout",
-          "elapsed_ms": 3276
+          "http_status": 200,
+          "items": 10,
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 634
         },
         {
           "source": "CNBC Economy",
@@ -6329,7 +6335,7 @@
           "items": 10,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 220
+          "elapsed_ms": 344
         },
         {
           "source": "Google News VN",
@@ -6338,7 +6344,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 468
+          "elapsed_ms": 432
         },
         {
           "source": "Google News VN",
@@ -6347,7 +6353,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 454
+          "elapsed_ms": 451
         },
         {
           "source": "Google News VN",
@@ -6356,7 +6362,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 496
+          "elapsed_ms": 508
         },
         {
           "source": "Google News VN",
@@ -6365,7 +6371,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 358
+          "elapsed_ms": 306
         },
         {
           "source": "Google News VN",
@@ -6374,7 +6380,7 @@
           "items": 1,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 256
+          "elapsed_ms": 244
         },
         {
           "source": "Google News Global",
@@ -6383,7 +6389,7 @@
           "items": 6,
           "status": "OK",
           "error": null,
-          "elapsed_ms": 685
+          "elapsed_ms": 622
         },
         {
           "source": "Báo Chính phủ",
@@ -6396,7 +6402,7 @@
     },
     "ai_status": "RULE_BASED_FALLBACK",
     "ai_model": "rule_engine",
-    "ai_input_hash": "04cbebb7ce40276d3677c29d67a5daf6fb95ff3a9288d9d358a45eea5accdb59",
+    "ai_input_hash": "aa2b3d09425c7755040c843d624a6badc45f3d2ee9bad60e55d3a24f7d03b82c",
     "factor_coverage": {
       "valid": 11,
       "total": 18,
